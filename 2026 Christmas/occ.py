@@ -12,7 +12,7 @@ from OCP.BRepMesh import BRepMesh_IncrementalMesh
 from OCP.TopLoc import TopLoc_Location
 from OCP.BRep import BRep_Tool
 import numpy as np,json,base64
-reader=STEPControl_Reader();reader.ReadFile('export/Alpine-B.step');reader.TransferRoots()
+reader=STEPControl_Reader();reader.ReadFile('export/Alpine-C.step');reader.TransferRoots()
 S=reader.OneShape()
 def subs(p,t):
  it=TopExp_Explorer(p,t)
@@ -51,4 +51,17 @@ for i,(name,p) in enumerate(mesh.items()):
   a=bounds[name];b=bounds[n]
   if (a[:3]>=b[3:]-1e-6).any() or (b[:3]>=a[3:]-1e-6).any():continue
   c=BRepAlgoAPI_Common(p,q).Shape()
-  if vol(c)>.0001:print('interference',name,n,round(vol(c),5))
+  if vol(c)>.0001:raise ValueError('interference',name,n,round(vol(c),5))
+assert all(BRepCheck_Analyzer(p).IsValid() for p in mesh.values())
+from OCP.BRepExtrema import BRepExtrema_DistShapeShape
+def checkdist(n,q):
+ d=BRepExtrema_DistShapeShape(mesh[n],mesh[q]).Value()
+ print(n,'to',q,round(d,4),'mm')
+ return d
+assert checkdist('L Cord return','L Fir A top slot')>8
+assert checkdist('L Cord return','L Fir B bottom slot')>=1.99
+assert checkdist('L Cord return','L Double cane')<1e-5
+assert checkdist('Front cord','Load-bearing cane')<1e-5
+assert checkdist('Seat','Load-bearing cane')<1e-5
+assert checkdist('Seat','Backrest')<1e-5
+assert checkdist('L Fir B bottom slot','L Double cane')<1e-5

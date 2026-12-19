@@ -1,16 +1,17 @@
-"""Alpine Express B • editable mm model. Run python3 alpine.py. No dependencies."""
+"""Alpine Express C • editable mm model. Run python3 alpine.py. No dependencies."""
 from math import *
 import os, collections, json
 from pathlib import Path
 # Change measured dimensions here. Fit dimensions refer to FINISHED cookies.
 T=8.0                       # baked panel thickness
 GAP=1.5                     # total lateral slot clearance
-H=262.0                     # tree height above base
-SPAN=340.0                  # distance between vertical axles
-AXLE=8.0                    # measured pretzel diameter
-R=90.0                      # cable drum radius
-LIP=2.0
-CORD=2.0
+H=280.0                     # height above base
+SPAN=340.0                  # center-to-center
+SAG=36.0                    # center drop at rest for the example pose
+RUN=72.0                    # offset of each strand from tree center
+HALF=SPAN/2
+LEVEL=H+10-12-sqrt(12**2-6**2)+1
+SEAT_Z=LEVEL-SAG+1-sqrt(13**2-1)-90
 ROOT=Path('export'); ROOT.mkdir(exist_ok=True)
 X=(1,0,0);Y=(0,1,0);Z=(0,0,1)
 def add(a,b): return tuple(i+j for i,j in zip(a,b))
@@ -31,8 +32,8 @@ class Step:
   a=self.e("APPLICATION_CONTEXT('automotive design')")
   self.e("APPLICATION_PROTOCOL_DEFINITION('international standard','automotive_design',2000,"+a+")")
   p=self.e("PRODUCT_CONTEXT('',"+a+",'mechanical')")
-  q=self.e("PRODUCT('Alpine B','Alpine B','',("+p+"))")
-  f=self.e("PRODUCT_DEFINITION_FORMATION('B','',"+q+")")
+  q=self.e("PRODUCT('Alpine C','Alpine C','',("+p+"))")
+  f=self.e("PRODUCT_DEFINITION_FORMATION('C','',"+q+")")
   ctx=self.e("PRODUCT_DEFINITION_CONTEXT('part definition',"+a+",'design')")
   d=self.e("PRODUCT_DEFINITION('design','',"+f+","+ctx+")")
   self.pc,self.dc,self.parent=p,ctx,d
@@ -53,11 +54,11 @@ class Step:
  def write(self,path):
   e=self.e
   loc=self.axis((0,0,0),Z,X)
-  rep=e("SHAPE_REPRESENTATION('Alpine B',("+loc+"),"+self.ctx+")")
+  rep=e("SHAPE_REPRESENTATION('Alpine C',("+loc+"),"+self.ctx+")")
   e("SHAPE_DEFINITION_REPRESENTATION("+self.prod+","+rep+")")
   for i,(solid,key) in enumerate(zip(self.solids,self.names)):
    p=e("PRODUCT('"+key+"','"+key+"','',("+self.pc+"))")
-   f=e("PRODUCT_DEFINITION_FORMATION('B','',"+p+")")
+   f=e("PRODUCT_DEFINITION_FORMATION('C','',"+p+")")
    d=e("PRODUCT_DEFINITION('design','',"+f+","+self.dc+")")
    shape=e("PRODUCT_DEFINITION_SHAPE('','',"+d+")")
    orig=e("AXIS2_PLACEMENT_3D('',"+','.join([self.pt((0,0,0)),self.dr(Z),self.dr(X)])+")")
@@ -68,7 +69,7 @@ class Step:
    tf=e("ITEM_DEFINED_TRANSFORMATION('','',"+orig+","+loc+")")
    link=e("(REPRESENTATION_RELATIONSHIP('','',"+subrep+","+rep+")REPRESENTATION_RELATIONSHIP_WITH_TRANSFORMATION("+tf+")SHAPE_REPRESENTATION_RELATIONSHIP())")
    e("CONTEXT_DEPENDENT_SHAPE_REPRESENTATION("+link+","+rel+")")
-  path.write_text("ISO-10303-21;\nHEADER;\nFILE_DESCRIPTION(('Alpine B'),'2;1');\nFILE_NAME('Alpine-B.step','2026-12-19T12:00:00',('Alpine'),('Workshop'),'Alpine B','Python','');\nFILE_SCHEMA(('AUTOMOTIVE_DESIGN'));\nENDSEC;\nDATA;\n"+'\n'.join(self.lines)+"\nENDSEC;\nEND-ISO-10303-21;\n")
+  path.write_text("ISO-10303-21;\nHEADER;\nFILE_DESCRIPTION(('Alpine C'),'2;1');\nFILE_NAME('Alpine-C.step','2026-12-19T12:00:00',('Alpine'),('Workshop'),'Alpine C','Python','');\nFILE_SCHEMA(('AUTOMOTIVE_DESIGN'));\nENDSEC;\nDATA;\n"+'\n'.join(self.lines)+"\nENDSEC;\nEND-ISO-10303-21;\n")
  def solid(self,name,loops,o,u,v,h):
   # CCW outlines. Optional third coordinate is DXF bulge to next vertex.
   normal=unit(cross(u,v));dz=mul(normal,h);e=self.e;V={};F=[];counts=collections.Counter()
@@ -127,9 +128,6 @@ def rounded(points):
  return out
 def symround(q):return rounded(q+[(-x,y,r) for x,y,r in q[::-1]])
 def offsetpath(q,x,y):return [(a[0]+x,a[1]+y,*a[2:]) for a in q]
-def capsule(r):
- l=SPAN/2
- return [(-l,-r),(l,-r,1),(l,r),(-l,r,1)]
 def sample(q):
  pts=[]
  for i,a in enumerate(q):
@@ -155,19 +153,24 @@ def dxf(path,loops):
 # Reverse slots. Two millimetres of overlap in the empty region at the root.
 def fir(top):
  s=(T+GAP)/2
- side=[(26,0,1),(26,44,5),(65,37,3),(29,123,5),(48,117,3),(24,198,5),(37,194,3),(23,H,1)]
- q=side+([ (s,H,1),(s,H/2-1,1.5),(-s,H/2-1,1.5),(-s,H,1)] if top else [])+[(-x,y,r) for x,y,r in side[::-1]]
+ # Clear the transverse return under the double cane. Slot roots remain matched.
+ crown=H-32 if top else H
+ side=[(26,0,1),(26,44,5),(65,37,3),(29,123,5),(48,117,3),(24,198,5),(37,194,3),(23,crown,1)]
+ q=side+([ (s,crown,1),(s,H/2-1,1.5),(-s,H/2-1,1.5),(-s,crown,1)] if top else [])+[(-x,y,r) for x,y,r in side[::-1]]
  if not top:q.extend([(-s,0,1),(-s,H/2+1,1.5),(s,H/2+1,1.5),(s,0,1)])
  return rounded(q)
 def candy():
- # Flat double hook lying across wheel. Overall length 162, shaft 14.
- return [(-58,-2),(58,-2,-1),(58,-20,1),(58,-34,1),(58,12),(-58,12,1),(-58,-34,1),(-58,-20,-1)]
-# end tips sweep inward, main bows outward
+ # Inner and outer arcs share the same center. Return 60 degrees beyond bottom.
+ m=RUN+3
+ g=tan(pi/12);c=cos(pi/6)
+ return [(-m,12),(m,12,-1),(m,-12,-g),(m-12*c,-6,1),
+         (m-25*c,-12.5,g),(m,-25,1),(m,25),(-m,25,1),
+         (-m,-25,g),(-m+25*c,-12.5,1),(-m+12*c,-6,-g),(-m,-12,-1)]
 rider=symround([(4.5,17,4.2),(4.5,0,2),(16,0,2),(12,19,5),(12,32,4),(23,26,3),(28,35,4),(17,44,4),(5,46,4),(13,54,4),(13,63,5),(7,69,5)])
 ski=rounded([(-39,-5,2),(39,-5,4.9),(39,5,4.9),(-39,5,2)])
 seat=rect(62,26)
-# Flattened candy cane behind chair, hook faces outward.
-hook=[(-5,0),(5,0),(5,63,1),(-21,63,1),(-11,63,-1),(-5,63)]
+# Chair cane in YZ. Its lower foot carries the seat in compression.
+hook=[(-8,-14),(23,-14,tan(pi/8)),(25,-12),(25,90,1),(-25,90,1),(-13,90,-1),(13,90),(13,-4),(-8,-4,tan(pi/8)),(-10,-6),(-10,-12,tan(pi/8))]
 parts={};bodies=[];S=Step()
 def body(name,loops,o,u,v,h,group,key=None):
  if key:parts[key]=loops
@@ -178,43 +181,36 @@ def body(name,loops,o,u,v,h,group,key=None):
  limits=[round(f(q),4) for f in (min,max) for q in zip(*P)]
  bodies.append(dict(name=name,group=group,box=limits,volume=round((area(loops[0])-sum(area(q) for q in loops[1:]))*h,4)))
  S.solid(name,loops,o,u,v,h)
-def rod(name,a,b,r):
- w=unit(sub(b,a));u=unit(cross(w,X if abs(w[0])<.9 else Y));v=unit(cross(w,u))
- body(name,[circle(r)],a,u,v,dist(a,b),'chair')
+def end_path():
+ # Nominal 2 x 2 cord, radius 2 at the bend centerline
+ x=HALF+5;y=RUN-2;g=tan(pi/8)
+ return [(x,-y-3,g),(x+3,-y),(x+3,y,g),(x,y+3),
+         (x,y+1,-g),(x+1,y),(x+1,-y,-g),(x,-y-1)]
 def build():
- z=10+H; rp=R+CORD/2; cablez=z+23+CORD/2
  for sign,tag in [(-1,'L'),(1,'R')]:
-  cx=sign*SPAN/2
-  def horiz(name,q,b,t,group,key):body(tag+' '+name,q,(cx,0,b),X,Y,t,group,key)
-  horiz('Snow base',[circle(100)],0,10,'base','01-Base')
+  cx=sign*HALF
+  body(tag+' Snow base',[circle(100)],(cx,0,0),X,Y,10,'base','01-Base')
   body(tag+' Fir A top slot',[fir(True)],(cx,T/2,10),X,Z,T,'firA','02-Tree-A')
   body(tag+' Fir B bottom slot',[fir(False)],(cx-T/2,0,10),Y,Z,T,'firB','03-Tree-B')
-  horiz('Axle socket',[rect(60,60),circle((AXLE+.6)/2)],z,12,'socket','04-Socket')
-  horiz('Pretzel pin',[circle(AXLE/2)],z,28,'pin',None)
-  horiz('Thrust washer',[circle(15),circle((AXLE+4)/2)],z+12,4,'washer','05-Washer')
-  horiz('Lower flange',[circle(R+LIP),circle((AXLE+3)/2)],z+16,7,'flange','06-Flange')
-  horiz('Rope drum',[circle(R),circle((AXLE+3)/2)],z+23,7,'drum','07-Drum')
-  horiz('Peppermint crossbar',[candy()],z+30,5,'stripe','08-Crossbar')
- # A single endless rope, rectangular envelope to show the clearance at the lip.
- body('Closed cord - nominal',[capsule(R+CORD),capsule(R)],(0,0,cablez-CORD/2),X,Y,CORD,'loop')
- cy=-(R+LIP+2);cz=cablez-110
- body('Seat',[seat],(0,cy,cz-4),Y,(-1,0,0),4,'chair','09-Seat-back')
- body('Backrest',[seat],(-13,cy,cz+13),Y,Z,4,'chair','09-Seat-back')
- body('Marshmallow spacer',[rect(22,16)],(2,cy,cz),X,Y,18,'chair')
- body('Gingerbread skier',[rider],(13,cy,cz-17),Y,Z,4,'chair','10-Skier')
+  body(tag+' Double cane',[candy()],(cx-6,0,H+10-12),Y,Z,12,'bar','04-Double-cane')
+  body(tag+' Cord return',[end_path()],(0,0,LEVEL-1),mul(X,sign),mul(Y,sign),2,'loop')
+ # Four contiguous sections represent one unbroken length, including both turns.
+ q=[(-HALF-5,0),(-HALF+6,0),(-4,-SAG),(4,-SAG),(HALF-6,0),(HALF+5,0)]
+ ribbon=[(x,z-1) for x,z in q]+[(x,z+1) for x,z in reversed(q)]
+ body('Front cord',[ribbon],(0,-RUN+1,LEVEL),X,Z,2,'front')
+ body('Rear cord',[rect(SPAN+10,2)],(0,RUN,LEVEL-1),X,Y,2,'loop')
+ cy=-RUN;cz=SEAT_Z
+ body('Seat',[seat],(0,cy,cz-4),X,Y,4,'chair','05-Seat-back')
+ body('Backrest',[seat],(0,cy+13,cz+13),X,Z,4,'chair','05-Seat-back')
+ body('Marshmallow spacer',[rect(16,22)],(0,cy-2,cz),X,Y,18,'chair')
+ body('Gingerbread skier',[rider],(0,cy-13,cz-17),X,Z,4,'chair','06-Skier')
  for k in [-1,1]:
-  body('Ski '+str(k),[ski],(15,cy+10*k,cz-21),X,Y,4,'chair','11-Ski')
- body('Candy hanger trim',[hook],(-16,cy-3,cz+12),Y,Z,3,'chair','12-Hook')
- joint=(0,cy,cablez-.3)
- rod('Outboard tie',(0,-rp,cablez),joint,.65)
- for k in [-1,1]:
-  a=(-13.7,cy+k*26,cz-4.7);b=(13.7,cy+k*26,cz-4.7)
-  rear=(-13.7,cy+k*26,cz+26.7);front=(13.7,cy+k*26,cz+.7)
-  rod('Rear wrap '+str(k),a,rear,.5);rod('Front wrap '+str(k),b,front,.5)
-  rod('Sling rear '+str(k),rear,joint,.5);rod('Sling front '+str(k),front,joint,.5)
-  rod('Under seat '+str(k),a,b,.5)
- S.write(ROOT/'Alpine-B.step')
+  body('Ski '+str(k),[ski],(10*k,cy-15,cz-21),mul(Y,-1),X,4,'chair','07-Ski')
+ body('Load-bearing cane',[hook],(-4,cy,cz),Y,Z,8,'chair','08-Chair-hook')
+ S.write(ROOT/'Alpine-C.step')
  for key,loops in parts.items():dxf(ROOT/(key+'.dxf'),loops)
  (ROOT/'manifest.json').write_text(json.dumps(bodies,indent=1))
- print(len(bodies),'bodies,',len(parts),'profiles, loop length',2*SPAN+2*pi*rp)
+ L=SPAN+10+2*(2*(RUN-2)+2*pi)+30+2*hypot(HALF-10,SAG)
+ print(len(bodies),'bodies,',len(parts),'profiles, nominal cord centerline',round(L,2))
+ print('Station level, seat height',LEVEL,SEAT_Z)
 if __name__=='__main__':build()

@@ -1,22 +1,19 @@
-# Christmas 2026 · Gingerbread chairlift
+# Christmas 2026 · Design decisions
 
-## Brief
+Build a roughly 300 mm tall gingerbread lift. Only the rope may be non-edible. Review the CAD before printing any production cutters.
 
-Build an approximately 300 mm tall ski lift from flat gingerbread cookies. Everything in the finished scene except the rope should be edible. Print reusable dough cutters on a Bambu P1S after design review.
+## C · Fixed cane guides and a direct hook — current review
 
-## A · Static study (retired)
+- Remove both wheels, axle assemblies and all chair slings. Keep the crossed trees and one continuous loop.
+- Each fixed double cane has a 60° upturned return on each end. The return line runs across the outside of the tower below the bar. The original full-height panel A intersected the rope. Its new top is 32 mm lower. The transverse panel B carries the cane.
+- A single 8 mm thick hooked gingerbread hanger reaches around the rope and under the seat. The rider faces outward, with the skier, skis and seat centered across the hanger. This places the rope over the seat instead of directly over the backrest.
+- The stationary guide blocks the rigid hook at each tower. The intended motion is reversible travel on one straight run. Rehook by hand to change runs. A free hook may slide relative to the rope.
+- Before tooling, test one tip and a loaded hook with the actual cord. Check pulling effort, twist, slip, baked fit and fracture at the lower foot. Physical performance is unknown.
 
-Two parallel trees per tower supported a striped, fixed crossbar. Two separate cords could suspend a stationary chair. The bar obstructed travel around the end. The rectangular brackets and tree pairs also made the towers look like four trees. See the archive only for the earlier geometry.
+## B · Rotating wheel study — superseded
 
-## B · Continuous loop (current CAD review)
+The earlier layout used large horizontal cookie wheels, edible pins and a twine bridle. The wheels dominated the silhouette. The chair tie also had little clearance. See [B](archive/B-wheels/).
 
-Two interlocking panels make a single cruciform tree at each end. Each tower supports one horizontal return wheel. A striped gingerbread double cane rides flat on top so its ends remain clear of the passing hanger. The rope carries the chair via twine tied around the moving line. The little upright cane decorates the chair.
+## A · Fixed parallel tree pairs — superseded
 
-The design starts with one rider. Moving a single chair reveals binding, sag and tilt without doubling the load. Only try a second chair after the single chair can travel a full lap in both directions.
-
-## Review before tooling
-
-- Check the wheel-to-tree proportions and the seated rider in CAD.
-- Measure baked thickness, slot closure and cookie warp with a test strip.
-- Try one wheel, pin and loaded sling. Evaluate rim retention and friction with the actual cord and its join.
-- Make a dry assembly and check stability before committing to cutters. No physical validation yet.
+Two tree cookies per tower with parallel faces, rectangular spacers and two independent lines. Replaced by interlocking fir panels. See [A](archive/A-static/).

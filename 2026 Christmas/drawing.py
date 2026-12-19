@@ -1,56 +1,74 @@
+"""Dimensioned orthographic sections through CAD profiles, in mm."""
 from alpine import *
-out=['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 650" width="1000" height="650"><rect width="1000" height="650" fill="#f6f9f9"/>']
-def path(q,x,y,k,col='#dcebe8',stroke='#244354'):
+W=1200;H0=740
+ink='#153941';teal='#0c776b';muted='#507179';red='#d74f39';peach='#ff9c81';paper='#f8fbfb'
+g=[f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H0}" width="{W}" height="{H0}"><rect width="{W}" height="{H0}" fill="{paper}"/>']
+def line(x,y,x2,y2,w=1.3,c=muted,d='none'):
+ g.append(f'<line x1="{x}" y1="{y}" x2="{x2}" y2="{y2}" stroke="{c}" stroke-width="{w}" stroke-dasharray="{d}"/>')
+def txt(x,y,t,sz=16,c=ink,b=500,anchor='start'):
+ g.append(f'<text x="{x}" y="{y}" fill="{c}" font-family="Helvetica,Arial,sans-serif" font-size="{sz}" font-weight="{b}" text-anchor="{anchor}">{t}</text>')
+def geom(q,x,y,k,col,st=ink,w=1.7):
  pts=' '.join('%.2f,%.2f'%(x+k*a,y-k*b) for a,b in sample(q))
- out.append(f'<polygon points="{pts}" fill="{col}" stroke="{stroke}" stroke-width="1.4"/>')
-def line(x,y,x1,y1,c='#62818a',w=1,d=''):
- out.append(f'<path d="M{x} {y} L{x1} {y1}" stroke="{c}" stroke-width="{w}" stroke-dasharray="{d or "none"}"/>')
-def text(x,y,s,h=14,c='#163e48',a='start'):
- out.append(f'<text x="{x}" y="{y}" font-family="Arial,sans-serif" font-weight="600" font-size="{h}" fill="{c}" text-anchor="{a}">{s}</text>')
-def dim(x,x1,y,t):
- line(x,y,x1,y)
- for a in (x,x1):line(a,y-6,a,y+6)
- text((x+x1)/2,y-6,t,14,a='middle')
-text(30,40,'ALPINE   /   B     +     LOOP AND TOWER SECTIONS',21)
-text(963,40,'DESIGN REVIEW    ·    mm',13,'#137765','end')
-line(30,59,965,59)
-text(30,89,'01    ROPE PATH   /   TOP',14,'#137765')
-# Plan 1 px/mm
-for cx in [145,485]:
- path(circle(100),cx,214,1,'#e3ecee')
- path(circle(92),cx,214,1,'#c1d3df');path(circle(90),cx,214,1,'#ebf0f4')
- path(candy(),cx,214,1,'#eb8874')
- line(cx-106,214,cx+106,214,d='5,4');line(cx,110,cx,318,d='5,4')
-path(capsule(91),315,214,1,'none','#113640')
-for sy,d in [(123,-1),(305,1)]:
- line(270,sy,360,sy,'#144452',3)
- for k in [6,-6]:line(315+12*d,sy,315,sy+k,'#144452',3)
-dim(145,485,342,'340 axle spacing')
-text(315,181,'Ø182 pitch',14,a='middle')
-text(315,260,'1,252 nominal loop',14,a='middle')
-line(608,82,608,623)
-text(630,89,'02    CROSSED PANELS   /   FLAT',14,'#137765')
-path(fir(True),710,420,1.09,'#b5dcd4')
-path(fir(False),886,420,1.09,'#d5e9dc')
-text(710,452,'A   ·   top slot',14,a='middle');text(886,452,'B   ·   bottom slot',14,a='middle')
-text(630,497,'262 high  ×  8 thick',19)
-text(630,528,'Slot width = baked thickness + 1.5')
-text(630,550,'Both slots are 132 deep.')
-text(630,588,'Slide B down over A at 90°.')
-text(630,610,'Trim while warm. Dry-fit before icing.')
-line(30,364,585,364)
-text(30,396,'03    WHEEL   /   AXIAL SECTION',14,'#137765')
-def rr(x,z,w,h,c):path(rect(w,h),290+2.5*x,565-(z+h/2)*2.5,2.5,c)
-for sign in [1,-1]:
- for r,i,z,h,c in [(30,4.3,0,12,'#a2c8bf'),(15,6,12,4,'#ffd381'),(92,5.5,16,7,'#b2c8d9'),(90,5.5,23,7,'#d6e1e6')]:rr((r+i)*sign/2,z,r-i,h,c)
- rr(91*sign,23,2,2,'#174152')
-rr(0,30,116,5,'#eb8874');rr(0,0,8,28,'#eea080')
-line(290,435,290,584,d='4,3')
-text(63,449,'Ø184 flange under Ø180 drum')
-line(442,447,512,500)
-text(38,567,'2 mm ledge');line(108,552,62,510)
-text(382,560,'Ø8 pretzel axle');line(378,557,296,544)
-text(382,595,'Ø30 washer');line(375,592,321,533)
-text(31,629,'Rope and hanger pass outside the lower flange. Trial-fit the knot under load.',13)
-out.append('</svg>')
-Path('Review.svg').write_text(''.join(out))
+ g.append(f'<polygon points="{pts}" fill="{col}" stroke="{st}" stroke-width="{w}" stroke-linejoin="round"/>')
+def circ(x,y,r,c):
+ g.append(f'<circle cx="{x}" cy="{y}" r="{r}" fill="{c}"/>')
+def dim(x1,x2,y,t):
+ line(x1,y,x2,y)
+ for x in [x1,x2]:line(x,y-5,x,y+5)
+ txt((x1+x2)/2,y-9,t,15,muted,600,'middle')
+def title(x,y,t):txt(x,y,t,16,teal,700)
+txt(38,51,'Alpine Express',32,ink,700);txt(294,50,'Cane guides and chair hook',22)
+txt(1163,49,'REV C    /    mm',16,teal,700,'end')
+line(38,72,1162,72);line(738,98,738,702,1,'#b1c6c7')
+title(38,114,'01    TOWER   /   END VIEW')
+x=387;z=251;k=3.08
+# Show the carrier panel as a partial elevation.
+geom([(-26,-36),(26,-36),(23,12),(-23,12)],x,z,k,'#a7d8c9')
+geom(rect(8,16),x,z+28*k,k,'#61af9f')
+geom(candy(),x,z,k,peach)
+dim(x-k*100,x+k*100,153,'200 overall')
+for sign in [-1,1]:
+ xx=x+sign*k*RUN;yy=z+(H+10-12-LEVEL)*k
+ circ(xx,yy,k,ink)
+ line(xx,yy,xx-sign*23,yy+61,1.4,ink)
+ line(xx-sign*23,yy+61,xx-sign*54,yy+61,1.4,ink)
+txt(254,348,'Ø2 cord',16,ink,600,'middle')
+txt(520,348,'Ø2 cord',16,ink,600,'middle')
+txt(38,395,'The last 60° of each curl turns back up to retain the rope.',18)
+txt(38,424,'The taller tree panel carries the bar. The shorter panel clears the return.',16,muted)
+line(38,449,705,449,1,'#b1c6c7')
+title(38,482,'02    SINGLE ROPE   /   PLAN')
+xx=383;yy=610;k=1.06
+for sign in [-1,1]:
+ x=xx+sign*170*k
+ geom(rect(8,100),x,yy,k,'#a7d8c9')
+ geom(rect(94,8),x,yy,k,'#a7d8c9')
+ geom(rect(12,200),x,yy,k,peach)
+ geom(end_path(),xx,yy,k*sign,ink,ink,.35)
+for sign in [-1,1]:
+ line(xx-175*k,yy+sign*72*k,xx+175*k,yy+sign*72*k,2.8,ink)
+dim(xx-170*k,xx+170*k,573,'340 between trunks')
+txt(xx,614,'Pull to shuttle the chair',17,ink,600,'middle')
+line(xx-110*k,651,xx+110*k,651,2,teal)
+for sign in [-1,1]:
+ for u in [-1,1]:line(xx+sign*110*k,651,xx+sign*(110*k-10),651+u*5,2,teal)
+geom(rect(62,26),xx,yy+72*k,k,'#efc575')
+geom(rect(8,43),xx,yy+72*k,k,peach)
+title(775,114,'03    CHAIR   /   SIDE VIEW')
+x=968;z=515;k=2.94
+geom(hook,x,z,k,peach)
+y=z-k*(LEVEL-SAG-SEAT_Z)
+circ(x,y,k,ink)
+line(x,y,1075,y,1.4,ink);txt(1084,y+6,'Ø2 cord',16,ink,600)
+line(x+20*k,z-74*k,1075,z-74*k,1.3,ink);txt(1084,z-74*k+6,'8 thick',16,ink,600)
+def box(a,b,w,h,col):geom(rect(w,h),x+k*a,z-k*b,k,col)
+box(0,-2,26,4,'#eabc77');box(11,13,4,26,'#eabc77')
+box(-2,9,22,18,'#e6eaeb')
+box(-15,17.5,4,69,'#ce884a');box(-15,-19,78,4,teal)
+line(x-16*k,z-36*k,812,z-36*k);txt(803,z-36*k+5,'Skier',16,ink,600,'end')
+line(x+10*k,z+9*k,1076,z+9*k);txt(1085,z+9*k+5,'Foot',16,ink,600)
+dim(x-54*k,x+24*k,609,'78 ski')
+txt(775,655,'The cane cradles the seat from below.',18)
+txt(775,686,'Lift it across by hand to switch runs.',16,muted)
+g.append('</svg>')
+Path('Review-C.svg').write_text(''.join(g))

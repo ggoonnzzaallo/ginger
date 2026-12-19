@@ -4,7 +4,7 @@ for file in sorted(Path('export').glob('*.dxf')):
  s=file.read_text().splitlines();tags=list(zip(s[::2],s[1::2]))
  assert ('70','4') in tags
  loops=[i for i,t in enumerate(tags) if t==('0','LWPOLYLINE')]
- assert len(loops)==(2 if file.name[:2] in ['04','05','06','07'] else 1)
+ assert len(loops)==1
  for i in loops:
   j=next(k for k in range(i+1,len(tags)) if tags[k][0]=='0')
   tags1=tags[i:j];n=int(dict(tags1)['90'])

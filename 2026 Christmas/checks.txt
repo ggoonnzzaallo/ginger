@@ -1,91 +1,40 @@
-STEP import via OpenCascade. Columns: body, max bbox delta (mm), volume ratio to fine polygon approximation, valid solid.
+OpenCascade STEP reimport. Body name, maximum bbox error in mm, volume ratio to chord approximation, validity. No positive solid intersections above 0.0001 mm³ at center.
 L Snow base 0.0 1.0003 valid True
 L Fir A top slot 0.0 1.0 valid True
 L Fir B bottom slot 0.0 1.0 valid True
-L Axle socket 0.0 1.0 valid True
-L Pretzel pin 0.0 1.0003 valid True
-L Thrust washer 0.0 1.0003 valid True
-L Lower flange 0.0 1.0003 valid True
-L Rope drum 0.0 1.0003 valid True
-L Peppermint crossbar 0.0 1.0001 valid True
+L Double cane 0.0 1.0001 valid True
+L Cord return 0.0 1.0 valid True
 R Snow base 0.0 1.0003 valid True
 R Fir A top slot 0.0 1.0 valid True
 R Fir B bottom slot 0.0 1.0 valid True
-R Axle socket 0.0 1.0 valid True
-R Pretzel pin 0.0 1.0003 valid True
-R Thrust washer 0.0 1.0003 valid True
-R Lower flange 0.0 1.0003 valid True
-R Rope drum 0.0 1.0003 valid True
-R Peppermint crossbar 0.0 1.0001 valid True
-Closed cord - nominal 0.0 1.0001 valid True
+R Double cane 0.0 1.0001 valid True
+R Cord return 0.0 1.0 valid True
+Front cord 0.0 1.0 valid True
+Rear cord 0.0 1.0 valid True
 Seat 0.0 1.0 valid True
 Backrest 0.0 1.0 valid True
 Marshmallow spacer 0.0 1.0 valid True
 Gingerbread skier 0.0 1.0 valid True
 Ski -1 0.0 1.0 valid True
 Ski 1 0.0 1.0 valid True
-Candy hanger trim 0.0 1.0001 valid True
-Outboard tie 0.0 1.0003 valid True
-Rear wrap -1 0.0 1.0003 valid True
-Front wrap -1 0.0 1.0002 valid True
-Sling rear -1 0.0 1.0003 valid True
-Sling front -1 0.0 1.0003 valid True
-Under seat -1 0.0 1.0003 valid True
-Rear wrap 1 0.0 1.0003 valid True
-Front wrap 1 0.0 1.0002 valid True
-Sling rear 1 0.0 1.0003 valid True
-Sling front 1 0.0 1.0003 valid True
-Under seat 1 0.0 1.0003 valid True
-interference Outboard tie Closed cord - nominal 1.33394
-interference Sling rear -1 Outboard tie 0.14852
-interference Sling rear -1 Rear wrap -1 0.02864
-interference Sling front -1 Outboard tie 0.16132
-interference Sling front -1 Front wrap -1 0.02207
-interference Sling front -1 Sling rear -1 1.15605
-interference Under seat -1 Rear wrap -1 0.16667
-interference Under seat -1 Front wrap -1 0.16667
-interference Sling rear 1 Outboard tie 0.29105
-interference Sling rear 1 Sling rear -1 0.53925
-interference Sling rear 1 Sling front -1 0.53531
-interference Sling rear 1 Rear wrap 1 0.02864
-interference Sling front 1 Outboard tie 0.27068
-interference Sling front 1 Sling rear -1 0.53531
-interference Sling front 1 Sling front -1 0.70423
-interference Sling front 1 Front wrap 1 0.02207
-interference Sling front 1 Sling rear 1 1.15605
-interference Under seat 1 Rear wrap 1 0.16667
-interference Under seat 1 Front wrap 1 0.16667
-
-Seat tree radial margin lower estimate (mm) 16.43
-Backrest tree radial margin lower estimate (mm) 16.43
-Marshmallow spacer tree radial margin lower estimate (mm) 39.43
-Gingerbread skier tree radial margin lower estimate (mm) 20.55
-Ski -1 tree radial margin lower estimate (mm) 52.43
-Ski 1 tree radial margin lower estimate (mm) 32.43
-Candy hanger trim tree radial margin lower estimate (mm) 45.43
-Outboard tie tree radial margin lower estimate (mm) 86.94
-Rear wrap -1 tree radial margin lower estimate (mm) 72.93
-Front wrap -1 tree radial margin lower estimate (mm) 72.93
-Sling rear -1 tree radial margin lower estimate (mm) 57.32
-Sling front -1 tree radial margin lower estimate (mm) 46.95
-Under seat -1 tree radial margin lower estimate (mm) 72.93
-Rear wrap 1 tree radial margin lower estimate (mm) 20.93
-Front wrap 1 tree radial margin lower estimate (mm) 20.93
-Sling rear 1 tree radial margin lower estimate (mm) 31.32
-Sling front 1 tree radial margin lower estimate (mm) 20.95
-Under seat 1 tree radial margin lower estimate (mm) 20.93
-Minimum sampled clearance at wheel OD, excluding attachment to cord (mm) 1.514
-
+Load-bearing cane 0.0 1.0001 valid True
+L Cord return to L Fir A top slot 9.6077 mm
+L Cord return to L Fir B bottom slot 2.0 mm
+L Cord return to L Double cane 0.0 mm
+Front cord to Load-bearing cane 0.0 mm
+Seat to Load-bearing cane 0.0 mm
+Seat to Backrest 0.0 mm
+L Fir B bottom slot to L Double cane 0.0 mm
 01-Base.dxf 1 closed profiles
 02-Tree-A.dxf 1 closed profiles
 03-Tree-B.dxf 1 closed profiles
-04-Socket.dxf 2 closed profiles
-05-Washer.dxf 2 closed profiles
-06-Flange.dxf 2 closed profiles
-07-Drum.dxf 2 closed profiles
-08-Crossbar.dxf 1 closed profiles
-09-Seat-back.dxf 1 closed profiles
-10-Skier.dxf 1 closed profiles
-11-Ski.dxf 1 closed profiles
-12-Hook.dxf 1 closed profiles
+04-Double-cane.dxf 1 closed profiles
+05-Seat-back.dxf 1 closed profiles
+06-Skier.dxf 1 closed profiles
+07-Ski.dxf 1 closed profiles
+08-Chair-hook.dxf 1 closed profiles
+221 chair positions checked at 1 mm spacing, X = -110 to +110.
+Front sloping lengths sum to 328.00 mm. Drop at either limit 26.70 mm.
+Rigid XYZ translation only. No automatic turns or force simulation.
+Rope level 268.61, centered seat 130.65, centered drop 36.00.
 Viewer JS geometry and travel OK
