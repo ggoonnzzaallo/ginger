@@ -1,0 +1,91 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><title>Alpine D · Geometry review</title>
+<style>
+*{box-sizing:border-box}body{background:#e9eff0;color:#142f39;margin:0;font:14px system-ui;display:flex;flex-direction:column;height:100dvh}header,footer{background:#fffeff;padding:16px 4vw;position:relative}header,nav,.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}h1{font-size:20px;margin:0 auto 0 0;letter-spacing:-.6px}strong{color:#126d60;font-size:11px;letter-spacing:1px}button{font:600 13px system-ui;padding:9px 13px;background:#fff;border:1px solid #b6c5c9;border-radius:6px;color:inherit;cursor:pointer}button.on,#play{background:#164752;color:white;border-color:#164752}button:hover{outline:2px solid #7dbbad}button:disabled{opacity:.4}main{flex:1;position:relative;min-height:240px;background-image:radial-gradient(#bacbcc 0.6px,transparent 0.8px);background-size:18px 18px}canvas{width:100%;height:100%;position:absolute;touch-action:none;cursor:grab}aside{position:absolute;top:16px;left:4vw;right:4vw;pointer-events:none}#detail{margin:4px 0;font-size:13px}#views{position:absolute;bottom:12px;right:4vw;gap:5px}#views button{font-size:12px;padding:6px 11px}.row{flex-wrap:nowrap}input{flex:1;min-width:40px;accent-color:#0f7066}output{font:13px ui-monospace,monospace}small{color:#46626c;display:block;margin-top:10px}#play{min-width:95px}#error{position:absolute;left:4vw;top:38%;color:maroon} @media(max-width:670px){header,footer{padding:10px 3vw}nav{gap:4px}button{font-size:12px;padding:7px 8px}h1{font-size:17px}small{font-size:11px}#detail{font-size:12px}}
+</style>
+<header><h1>Alpine Express &nbsp;<strong>REV D &nbsp; / &nbsp; MM</strong></h1><nav id="modes"><button class=on>Assembly</button><button>Tree joint</button><button>Tower curls</button><button>Chair</button><button>Rider</button></nav></header>
+<main><canvas id=c></canvas><div id=error></div><aside><strong id=title></strong><div id=detail></div></aside><nav id=views><button>ISO</button><button>Front</button><button>Top</button><button>End</button><button>−</button><button>+</button></nav></main>
+<footer><div class=row><button id=play>▶ Shuttle</button><input type=range id=slider aria-label="Chair X position" min="-110" max="110" step="0.1" value="0"><output id=dist></output></div><small>Drag to orbit · Scroll to zoom · Shift-drag to pan · The rider faces +X on both strokes. Switch runs by hand. Motion assumes no slip or swing. Use Rider to separate the parts.</small></footer>
+<script>
+const objects=__CAD_DATA__, $=id=>document.getElementById(id),c=$('c'),gl=c.getContext('webgl',{antialias:true,alpha:true,preserveDrawingBuffer:true})
+if(!gl)$('error').textContent='WebGL unavailable. Open the STEP file in a CAD viewer.'
+const pr=gl.createProgram()
+function shader(kind,source){let sh=gl.createShader(kind);gl.shaderSource(sh,source);gl.compileShader(sh);if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(sh));gl.attachShader(pr,sh)}
+shader(gl.VERTEX_SHADER,`attribute vec3 p,n;uniform vec3 move,center,rt,up,eye;uniform vec2 s,rot,pan;uniform vec3 cord;varying float shade;
+void main(){
+mat3 m=mat3(rot.x,rot.y,0.,-rot.y,rot.x,0.,0.,0.,1.);
+vec3 q=p;
+if(cord.z>0.5 && abs(p.x)<4.01){q.x+=cord.x;q.z+=cord.y;}
+vec3 v=m*q+move-center;
+vec3 N=m*n;shade=.77+.24*dot(N,normalize(vec3(.35,-.55,.85)))+.09*dot(N,eye);
+gl_Position=vec4(vec2(dot(v,rt),dot(v,up))*s+pan,-dot(v,eye)/1300.,1.);}`)
+shader(gl.FRAGMENT_SHADER,`precision mediump float;uniform vec3 color;varying float shade;void main(){gl_FragColor=vec4(color*shade,1.);}`)
+gl.linkProgram(pr);gl.useProgram(pr);gl.enable(gl.DEPTH_TEST)
+const loc=k=>gl.getUniformLocation(pr,k),v3=(k,x)=>gl.uniform3fv(loc(k),x),v2=(k,x)=>gl.uniform2fv(loc(k),x)
+const pal={base:'b7cdd7',firA:'228776',firB:'69bba1',bar:'f26757',loop:'243446',front:'243446',chair:'bb7c48'}
+function data(t){return Uint8Array.from(atob(t),x=>x.charCodeAt(0)).buffer}
+function bind(key,k){let a=gl.getAttribLocation(pr,key);gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,3,gl.FLOAT,false,24,k)}
+const items=objects.map(([name,group,bb,vs,fs])=>{
+ let V=new Float32Array(data(vs)),T=new Uint16Array(data(fs)),buf=[],edges=new Map()
+ const vertex=i=>Array.from(V.subarray(i*3,i*3+3))
+ for(let i=0;i<T.length;i+=3){
+ let a=vertex(T[i]),b=vertex(T[i+1]),d=vertex(T[i+2]),u=b.map((x,k)=>x-a[k]),w=d.map((x,k)=>x-a[k]),N=u.map((_,k)=>u[(k+1)%3]*w[(k+2)%3]-w[(k+1)%3]*u[(k+2)%3]),l=Math.hypot(...N)
+ if(l<1e-9)continue;N=N.map(x=>x/l);buf.push(...a,...N,...b,...N,...d,...N)
+ for(let [p,q] of [[a,b],[b,d],[d,a]]){
+ let k=[p,q].map(a=>a.map(t=>t.toFixed(3)).join(',')).sort().join('/')
+ if(edges.has(k)){let e=edges.get(k);if(N.reduce((s,x,i)=>s+x*e[2][i],0)>.90)edges.delete(k)}
+ else edges.set(k,[p,q,N])
+ }}
+ let count=buf.length/6;for(let [a,b] of edges.values())buf.push(...a,0,0,0,...b,0,0,0)
+ let buffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buffer);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(buf),gl.STATIC_DRAW)
+ let hex=/ski/.test(name)?'167893':/Load-bearing/.test(name)?'e96d58':/torso/.test(name)?'f2b35e':/leg/.test(name)?'d9772d':group==='chair'?'539a87':pal[group]
+ return {name,group,buffer,count,lines:buf.length/6-count,col:hex.match(/../g).map(x=>parseInt(x,16)/255)}
+})
+const pi=Math.PI,cos=Math.cos,sin=Math.sin
+let split=1,mode=0,play=false,travel=0,zoom=1,yaw=.57,pitch=.27,pan=[0,0],prev=0,direction=1
+function rise(t){return 36*(1-Math.sqrt(1-t*t/(160*160+36*36)))}
+function draw(){
+ const W=c.clientWidth,H=c.clientHeight,px=Math.min(2,devicePixelRatio||1)
+ if(c.width!==Math.round(px*W)||c.height!==Math.round(px*H)){c.width=Math.round(px*W);c.height=Math.round(px*H)}
+ gl.viewport(0,0,c.width,c.height);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT)
+ let [target,width,height]=[[[0,0,150],625,440],[[-170,0,193],270,465],[[-170,0,266],245,142],[[4,-78,176],155,188],[[12,-79,154],181,165]][mode]
+ let mag=zoom*Math.min(W/width,Math.max(H-100,110)/height)
+ v3('center',target);v3('rt',[cos(yaw),sin(yaw),0]);v3('up',[-sin(pitch)*sin(yaw),sin(pitch)*cos(yaw),cos(pitch)]);v3('eye',[sin(yaw)*cos(pitch),-cos(yaw)*cos(pitch),sin(pitch)])
+ v2('s',[2*mag/W,2*mag/H]);v2('pan',[pan[0],pan[1]-.04])
+ for(let {name,group,buffer,count,lines,col} of items){
+ let a=0,m=[0,0,0],x=name.startsWith('L ')?-170:170
+ if(mode===1){if(x>0||!['firA','firB','base'].includes(group))continue;if(group==='firB')m[2]=86}
+ if(mode===2&&!(name==='L Double cane'||name==='L Cord return'||group==='front'||name==='Rear cord'))continue
+ if(mode===3&&group!=='chair'&&group!=='front')continue
+ if(mode===4){
+  if(group!=='chair'||name==='Load-bearing cane')continue
+  const side=name.startsWith('Near')?-1:1
+  if(name==='Head and torso')m=[0,0,38*split]
+  if(name.endsWith('leg'))m=[20*split,side*12*split,7*split]
+  if(name.endsWith('ski'))m=[20*split,side*12*split,-14*split]
+ }
+ if(mode===0&&group==='chair')m=[travel,0,rise(travel)]
+ v3('cord',[travel,rise(travel),mode===0&&group==='front'?1:0])
+ v3('move',m);v2('rot',[cos(a),sin(a)]);v3('color',col);gl.bindBuffer(gl.ARRAY_BUFFER,buffer);bind('p',0);bind('n',12)
+ gl.enable(gl.POLYGON_OFFSET_FILL);gl.polygonOffset(1,1);gl.drawArrays(gl.TRIANGLES,0,count);gl.disable(gl.POLYGON_OFFSET_FILL)
+ v3('color',[.12,.21,.235]);gl.drawArrays(gl.LINES,count,lines)
+ }
+ $('dist').textContent=mode===0?'X '+Math.round(travel)+' mm':mode===4?Math.round(split*100)+'%':'DETAIL'
+}
+function view(i){if(i<4){[yaw,pitch]=[[mode>=3?.84:mode===2?1.30:.57,mode===2?.15:mode>=3?.33:.27],[0,0],[0,pi/2],[pi/2,0]][i];zoom=1;pan=[0,0]}else zoom=Math.max(.28,Math.min(10,zoom*(i===4?.81:1.24)));draw()}
+function select(i){
+ mode=i;play=false;$('play').textContent='▶ Shuttle';$('play').disabled=$('slider').disabled=i!==0&&i!==4
+ const slider=$('slider');slider.min=i===4?0:-110;slider.max=i===4?100:110;slider.value=i===4?split*100:travel
+ slider.setAttribute('aria-label',i===4?'Separation of rider parts':'Chair X position')
+ if(i===4)$('play').textContent=split>0?'Assemble':'Explode'
+ ;[...$('modes').children].forEach((x,j)=>x.classList.toggle('on',j===i))
+ $('title').textContent=['01   /   SHUTTLE   ·   ONE LOOP','02   /   HALF-LAP   ·   B PARTLY LIFTED','03   /   FIXED DOUBLE CANE','04   /   FORWARD-FACING CHAIR','05   /   THREE-PIECE RIDER'][i]
+ $('detail').textContent=['340 between trees · 303 high · 220 example travel','A 248 high · B 280 high · 9.5 slots for 8 thick panels','200 span · 12 thick · 60° inward return · 2 mm cord','Arm at far side · Seat 62 × 26 · Skis parallel to the line','Slide to assemble · One 6 mm torso · Two identical 7 mm legs · 16 mm between centers'][i];view(0)}
+;[...$('modes').children].forEach((x,i)=>x.onclick=()=>select(i));[...$('views').children].forEach((x,i)=>x.onclick=()=>view(i))
+let drag=null;c.onpointerdown=e=>{drag=e;c.setPointerCapture(e.pointerId)};c.onpointerup=c.onpointercancel=()=>drag=null
+c.onpointermove=e=>{if(!drag)return;let x=e.clientX-drag.clientX,y=e.clientY-drag.clientY;if(e.shiftKey){pan[0]+=2*x/c.clientWidth;pan[1]-=2*y/c.clientHeight}else{yaw-=x*.009;pitch=Math.min(pi/2,Math.max(-pi/2,pitch+y*.009))}drag=e;draw()}
+c.onwheel=e=>{e.preventDefault();zoom=Math.max(.28,Math.min(10,zoom*Math.exp(-e.deltaY*.002)));draw()}
+$('slider').oninput=e=>{if(mode===4){split=Number(e.target.value)/100;$('play').textContent=split>0?'Assemble':'Explode'}else travel=Number(e.target.value);draw()}
+let frame=0;function tick(t){if(!play)return;travel+=direction*Math.min(60,t-prev)*.046;if(Math.abs(travel)>=110){travel=110*Math.sign(travel);direction=-Math.sign(travel)}prev=t;$('slider').value=travel;draw();frame=requestAnimationFrame(tick)}
+$('play').onclick=()=>{if(mode===4){split=split>0?0:1;select(4);return}play=!play;$('play').textContent=play?'Ⅱ Pause':'▶ Shuttle';if(play){prev=performance.now();cancelAnimationFrame(frame);frame=requestAnimationFrame(tick)}}
+new ResizeObserver(draw).observe(c);select(3)
+</script></html>

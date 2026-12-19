@@ -1,48 +1,46 @@
 # Alpine Express · Christmas 2026
 
-**Revision D · CAD review**  |  [STEP assembly](export/Alpine-D.step)  |  [Offline viewer](Alpine-D.html)  |  [DXF outlines](export/)  |  [Design log](DECISIONS.md)
+**Revision E · CAD review**  |  [STEP assembly](export/Alpine-E.step)  |  [Offline viewer](Alpine-E.html)  |  [DXF outlines](export/)  |  [Design log](DECISIONS.md)
 
-![Assembled chair and exploded view of the three-piece rider](Review-D.svg)
+![Center boom, tower key and seat bend](Review-E.svg)
 
-Two crossed fir towers carry a single loop through four curled candy-cane ends. The chair faces along the front strand toward the right tower (+X). Its single hook reaches under the seat from the far side. The skier has a combined head, arms and torso plus two identical bent legs. Each thigh rests on the bench and each boot sits on its own ski. Everything except the cord is intended to be edible.
+The striped boom runs down the middle of the chair, behind the skier and under the seat. A second flat cookie hooks directly over the rope. The two pieces cross above the skier, so the skis point along the front run. Everything except the single cord is intended to be edible.
 
-**Travel limit.** Pull and reverse on a straight run. The fixed guide blocks the chair hook at the tower, so a full lap needs manual transfer to the other strand. The hook rests on the cord by gravity. The cord may slip under it. The shuttle in the viewer illustrates placement only.
+Download the HTML and open it in a WebGL browser. Drag to rotate and scroll to zoom. **Assembly** shows the trees 400 mm apart, center to center. **Chair** shows the rider. Use **Boom joint**, **Rider** and **Tower curls** to pull those joints apart with the slider. Stripes show suggested icing only.
 
-Download the HTML and open it in a WebGL browser. Drag to rotate, scroll to zoom, or scrub the chair position. The viewer opens on **Chair**. Pick **Rider** and drag the slider to fit the pieces together. **Assembly** shows travel in both directions. The skier keeps facing right on the reverse stroke.
+**Motion limit.** Pull gently and reverse before either tower. The hook cannot pass through the fixed guides. Transfer it to the other strand by hand for a full circuit. The hook may also slip on the line. The viewer illustrates placement only.
 
-## Trial build
+## Trial assembly
 
-1. Bake a strip first and measure its thickness. These DXFs are finished geometry in millimetres. Allow for dough spread, check slots and trim while warm. Use clean parchment patterns or food-contact suitable cutters. No Rev D cutter has been released.
-2. Fit the top slot of A to the bottom slot of B at 90°. The 9.5 mm slots assume 8 mm baked thickness. Both feet sit flush. Set the two assemblies 340 mm apart, with A parallel to the long rope runs. Ice each tree to a base.
-3. Place the straight underside of each double cane directly on B, in the same plane as B. Ice the joint. Keep the four curls open. The shorter A panel leaves clearance for the rope behind the tree. Let all joints harden.
-4. Feed plain 2 mm cotton kitchen twine through the four openings in a rectangle. At each end, route the connecting section across the outside face of the bar, above the short panel. The nominal path is about 1,001 mm before adding a join. Start with approximately 1.25 m, fit to the baked parts and trim. Keep the join in the middle of the unloaded rear run, away from either curl. Leave slack to avoid pulling the towers over.
-5. Position the bench with its 62 mm edge perpendicular to the rope. The 26 mm depth runs along the rope. The hook lies across the rope, with its upright on the far side of the bench. Rest the seat on the hook foot, snug against the upright. Place the foot centerline 17 mm from the rear edge of the bench and 9 mm from the front. Ice the backrest upright on the rear 4 mm of the bench.
-6. Dry-fit the rider. Stand the torso on the seat, centered across the width, flat against the backrest. Ice the bottom edge to the seat and the back to the backrest. Face the flat 7 × 10 mm hip ends of both legs against the front of the torso. Set their centerlines 8 mm either side of the seat center, leaving a 9 mm gap between thighs. Ice each hip and thigh to the torso and bench, respectively. Both shins should hang clear of the leading edge.
-7. Set both skis parallel on parchment, 16 mm center to center, rounded tips facing right. Set each flat boot sole onto its ski with the heel 33 mm from the tail. Support the bench while the joints harden. Use minimal icing. Extra weight at the ski tips will tip the seat forward.
-8. Test the loaded chair over a catch. Aim for roughly 36 mm of sag at midspan. Pull gently. If the rope slips under the hook, slide the chair by hand. Stop if a tower rocks or the cord binds. Remove all twine before serving.
+1. Check a baked strip against the intended thickness. The DXFs show finished geometry in millimetres. Allow for spread, check the slots and trim while warm. Start with the small hook and boom to check the fit before baking the large panels. No production cutters released yet.
+2. Cross the trees at 90°. Fit the top slot of A to the bottom slot of B. Their 9.5 mm slots assume 8 mm thick panels and leave 2 mm of vertical relief. Both feet should sit flush. Ice to the bases with panel A parallel to the long runs. The two bases leave 200 mm of clear space between their edges.
+3. Drop the tongue under each double cane into the matching notch at the top of B. Both shoulders should sit on the tree, leaving 2 mm under the tongue. Ice the shoulders and key to prevent lift and rocking. Keep the curls clear. Let the joints harden.
+4. Thread a single 2 mm cord through the four curls in a rectangle, with the short returns outside the bars and above A. The nominal path is 1,122 mm before a join. Start with about 1.4 m, fit to the actual build and trim. Keep the join near the center of the rear run, clear of the curls. Leave slack.
+5. Hold the upper hook across the line with its lower notch facing up. Turn the center boom perpendicular to the hook, open side facing the right tower. Lower its top arm onto the hook so the two slots mesh. Center the joint and ice it. Each slot is 11.5 mm wide and 6 mm deep with rounded corners. Support both pieces while the icing hardens.
+6. Center the 62 mm width of the bench across the 8 mm boom. Its 26 mm depth runs along the rope. Set the rear edge 9 mm forward of the inside face of the upright. This leaves 3 mm of flat before the R6 bend. Ice the bench to the foot and the backrest to the rear 4 mm of the bench. Leave the gap behind the backrest open.
+7. Dry-fit the rider. Stand the torso on the seat, centered across the width, flat against the backrest. Ice the bottom edge to the seat and the back to the backrest. Face the flat 7 × 10 mm hip ends of both legs against the front of the torso. Set their centerlines 8 mm either side of the seat center, leaving a 9 mm gap between thighs. Ice each hip and thigh to the torso and bench, respectively. Both shins should hang clear of the leading edge.
+8. Set both skis parallel on parchment, 16 mm center to center, rounded tips facing right. Set each flat boot sole onto its ski with the heel 33 mm from the tail. Support the bench while the joints harden. Use minimal icing. Extra weight at the ski tips will tip the seat forward.
+9. Support the chair until cured. Test it low over a tray and check balance before hanging it on the lift. The CAD assumes 43 mm of sag at midspan. Stop if a tower rocks or the cord binds. Remove the cord before serving.
 
-## Cut list for one chair
+## Cut list for one chair and both towers
 
-| DXF | Qty | Finished thickness | Key dimensions in mm |
+| DXF | Qty | Finished thickness in mm | Key dimensions in mm |
 |---|---:|---:|---|
 | 01 Base | 2 | 10 | Ø200 |
 | 02 Tree A | 2 | 8 | 248 tall, 109 deep top slot |
-| 03 Tree B | 2 | 8 | 280 tall, 141 deep bottom slot |
-| 04 Double cane | 2 | 12 | 200 wide, 50 high, 13 web, 12 inner radius |
+| 03 Tree B | 2 | 8 | 280 tall, 141 deep bottom slot, 23 × 14 crown notch |
+| 04 Double cane | 2 | 12 | 200 wide, 54 high, 20 × 12 tongue |
 | 05 Seat and backrest | 2 | 4 | 62 × 26 |
 | 06 Head and torso | 1 | 6 | 53 high, arms included |
 | 07 Ski | 2 | 4 | 78 × 10 |
-| 08 Side hook | 1 | 8 | 72 wide, 129 high, 48 throat |
+| 08 Chair hook | 1 | 8 | 56 wide, 75 high, 18 inside radius |
 | 09 Bent leg | 2 | 7 | 35 long × 32 high, boot included |
+| 10 Center boom | 1 | 8 | 46 wide, 100 high, R6 inside foot |
 
-The top slot of A runs down from 248 to 139 mm above the foot, for 109 mm total. The bottom slot of B reaches 141 mm up, giving 2 mm of vertical relief.
+## CAD checks
 
-## CAD and checks
+Run `python3 alpine.py` for 21 STEP solids and ten DXF profiles. Four touching sections represent one cord with a 2 mm square envelope. Run `python3 drawing.py` for the SVG. Use `python3 audit.py` and `python3 motion.py` for profile and travel checks. Install NumPy and cadquery-ocp 7.9 for `python3 occ.py` to reimport the STEP, check contacts and generate viewer meshes. Then run `python3 page.py` and `node verify.cjs` for the viewer and its math checks. Callouts and viewer transforms assume the issued E dimensions.
 
-Run `python3 alpine.py` to regenerate the 20-body STEP and nine closed DXF profiles. The four touching cord sections represent one loop with a 2 mm square envelope. Run `python3 drawing.py` for the SVG. Run `python3 audit.py` and `python3 motion.py` to check profiles and nominal travel. Use NumPy and cadquery-ocp 7.9 for `python3 occ.py` to reimport solids, check contacts and export meshes. Then run `python3 page.py` to build the viewer and `node verify.cjs` for the viewer math test. Callouts and viewer transforms assume the issued D dimensions.
+[Checks](checks.txt) cover static interference, joint fit and 241 nominal positions. The uniced, uniform-density chair has an estimated center of mass within 0.2 mm of the rope in plan. Actual balance, strength, swing, friction and baked fit remain untested. The STEP is a static snapshot. The viewer approximates a constant-length shuttle.
 
-For uniform-density uniced pieces the estimated center of mass is 0.14 mm behind the rope contact and 0.29 mm toward the viewer. Real icing, cookie warp and density differences can change the balance. The vertical cane is deliberately off-center. Keep the foot close to the dimensions above and check balance with a dry assembly.
-
-[Checks](checks.txt) cover the centered pose, panel clearances and 221 nominal shuttle positions. They do not establish friction, strength, real sag, swing, knot passage, or printability. The assembly is an unconstrained STEP snapshot. The viewer uses a constant-length two-leg approximation. No physical test has been performed.
-
-[Previous studies](archive/) are retained for reference. Old cutters are superseded. Profiles 06 and 08 have changed since C. Profile 09 is new.
+[Earlier studies](archive/) include superseded cutters. Compared with D, profile 02 has slightly rounder top corners, 03, 04 and 08 have new joint geometry, and 10 is new.

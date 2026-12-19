@@ -1,4 +1,4 @@
-"""Alpine Express D • editable mm model. Run python3 alpine.py. No dependencies."""
+"""Alpine Express E • editable mm model. Run python3 alpine.py. No dependencies."""
 from math import *
 import os, collections, json
 from pathlib import Path
@@ -6,17 +6,29 @@ from pathlib import Path
 T=8.0                       # baked panel thickness
 GAP=1.5                     # total lateral slot clearance
 H=280.0                     # height above base
-SPAN=340.0                  # center-to-center
-SAG=36.0                    # center drop at rest for the example pose
+SPAN=400.0                  # center-to-center
+SAG=43.0                    # center drop at rest for the example pose
 RUN=72.0                    # offset of each strand from tree center
 HALF=SPAN/2
 LEVEL=H+10-12-sqrt(12**2-6**2)+1
 # Seat center relative to the overhead contact, estimated for uniform cookie density.
-SX=-4.0
-SY=-7.0
-BEND=31+SY
-ARM=BEND+12
-STEMZ=79.0
+SX=2.0
+SY=-1.0
+# The saddle stays flat until 3 mm past the far edge of the seat.
+EXTRA=3.
+FILLET=6.
+WEB=10.
+TURN=35.
+TOWER_RISE=4.
+CROWN=27.       # half-width over the support
+KEY=20.         # integral tongue width
+INSERT=12.      # insertion depth
+PLAY=1.5        # per-side clearance
+BOTTOM=2.       # slot depth allowance
+ROOT_R=3.
+BEND=18.
+ARM=BEND+WEB
+STEMZ=113.0
 SEAT_Z=LEVEL-SAG+1-sqrt(BEND**2-1)-STEMZ
 ROOT=Path('export'); ROOT.mkdir(exist_ok=True)
 X=(1,0,0);Y=(0,1,0);Z=(0,0,1)
@@ -38,8 +50,8 @@ class Step:
   a=self.e("APPLICATION_CONTEXT('automotive design')")
   self.e("APPLICATION_PROTOCOL_DEFINITION('international standard','automotive_design',2000,"+a+")")
   p=self.e("PRODUCT_CONTEXT('',"+a+",'mechanical')")
-  q=self.e("PRODUCT('Alpine D','Alpine D','',("+p+"))")
-  f=self.e("PRODUCT_DEFINITION_FORMATION('D','',"+q+")")
+  q=self.e("PRODUCT('Alpine E','Alpine E','',("+p+"))")
+  f=self.e("PRODUCT_DEFINITION_FORMATION('E','',"+q+")")
   ctx=self.e("PRODUCT_DEFINITION_CONTEXT('part definition',"+a+",'design')")
   d=self.e("PRODUCT_DEFINITION('design','',"+f+","+ctx+")")
   self.pc,self.dc,self.parent=p,ctx,d
@@ -60,11 +72,11 @@ class Step:
  def write(self,path):
   e=self.e
   loc=self.axis((0,0,0),Z,X)
-  rep=e("SHAPE_REPRESENTATION('Alpine D',("+loc+"),"+self.ctx+")")
+  rep=e("SHAPE_REPRESENTATION('Alpine E',("+loc+"),"+self.ctx+")")
   e("SHAPE_DEFINITION_REPRESENTATION("+self.prod+","+rep+")")
   for i,(solid,key) in enumerate(zip(self.solids,self.names)):
    p=e("PRODUCT('"+key+"','"+key+"','',("+self.pc+"))")
-   f=e("PRODUCT_DEFINITION_FORMATION('D','',"+p+")")
+   f=e("PRODUCT_DEFINITION_FORMATION('E','',"+p+")")
    d=e("PRODUCT_DEFINITION('design','',"+f+","+self.dc+")")
    shape=e("PRODUCT_DEFINITION_SHAPE('','',"+d+")")
    orig=e("AXIS2_PLACEMENT_3D('',"+','.join([self.pt((0,0,0)),self.dr(Z),self.dr(X)])+")")
@@ -75,7 +87,7 @@ class Step:
    tf=e("ITEM_DEFINED_TRANSFORMATION('','',"+orig+","+loc+")")
    link=e("(REPRESENTATION_RELATIONSHIP('','',"+subrep+","+rep+")REPRESENTATION_RELATIONSHIP_WITH_TRANSFORMATION("+tf+")SHAPE_REPRESENTATION_RELATIONSHIP())")
    e("CONTEXT_DEPENDENT_SHAPE_REPRESENTATION("+link+","+rel+")")
-  path.write_text("ISO-10303-21;\nHEADER;\nFILE_DESCRIPTION(('Alpine D'),'2;1');\nFILE_NAME('Alpine-D.step','2026-12-19T12:00:00',('Alpine'),('Workshop'),'Alpine D','Python','');\nFILE_SCHEMA(('AUTOMOTIVE_DESIGN'));\nENDSEC;\nDATA;\n"+'\n'.join(self.lines)+"\nENDSEC;\nEND-ISO-10303-21;\n")
+  path.write_text("ISO-10303-21;\nHEADER;\nFILE_DESCRIPTION(('Alpine E'),'2;1');\nFILE_NAME('Alpine-E.step','2026-12-19T12:00:00',('Alpine'),('Workshop'),'Alpine E','Python','');\nFILE_SCHEMA(('AUTOMOTIVE_DESIGN'));\nENDSEC;\nDATA;\n"+'\n'.join(self.lines)+"\nENDSEC;\nEND-ISO-10303-21;\n")
  def solid(self,name,loops,o,u,v,h):
   # CCW outlines. Optional third coordinate is DXF bulge to next vertex.
   normal=unit(cross(u,v));dz=mul(normal,h);e=self.e;V={};F=[];counts=collections.Counter()
@@ -161,16 +173,22 @@ def fir(top):
  s=(T+GAP)/2
  # Clear the transverse return under the double cane. Slot roots remain matched.
  crown=H-32 if top else H
- side=[(26,0,1),(26,44,5),(65,37,3),(29,123,5),(48,117,3),(24,198,5),(37,194,3),(23,crown,1)]
- q=side+([ (s,crown,1),(s,H/2-1,1.5),(-s,H/2-1,1.5),(-s,crown,1)] if top else [])+[(-x,y,r) for x,y,r in side[::-1]]
+ side=[(26,0,1),(26,44,5),(65,37,3),(29,123,5),(48,117,3),(24,198,5),(37,194,3),(23 if top else CROWN,crown,1.5)]
+ w=KEY/2+PLAY
+ d=crown-INSERT-BOTTOM
+ notch=[(w,crown,ROOT_R),(w,d,ROOT_R),(-w,d,ROOT_R),(-w,crown,ROOT_R)]
+ q=side+([ (s,crown,1),(s,H/2-1,1.5),(-s,H/2-1,1.5),(-s,crown,1)] if top else notch)+[(-x,y,r) for x,y,r in side[::-1]]
  if not top:q.extend([(-s,0,1),(-s,H/2+1,1.5),(s,H/2+1,1.5),(s,0,1)])
  return rounded(q)
 def candy():
  # Inner and outer arcs share the same center. Return 60 degrees beyond bottom.
  m=RUN+3
  g=tan(pi/12);c=cos(pi/6)
- return [(-m,12),(m,12,-1),(m,-12,-g),(m-12*c,-6,1),
-         (m-25*c,-12.5,g),(m,-25,1),(m,25),(-m,25,1),
+ h=KEY/2;g90=tan(pi/8);r=ROOT_R
+ key=[(-h-r,12,-g90),(-h,12-r),(-h,12-INSERT+r,g90),(-h+r,12-INSERT),
+      (h-r,12-INSERT,g90),(h,12-INSERT+r),(h,12-r,-g90),(h+r,12)]
+ return [(-m,12)]+key+[(m,12,-1),(m,-12,-g),(m-12*c,-6,1),
+         (m-25*c,-12.5,g),(m,-25,1),(m,25),(CROWN,25+TOWER_RISE),(-CROWN,25+TOWER_RISE),(-m,25,1),
          (-m,-25,g),(-m+25*c,-12.5,1),(-m+12*c,-6,-g),(-m,-12,-1)]
 # Unit axes on the rider: X forward, Y across the seat, Z upward.
 # Head, arms and torso stand upright against the backrest. Flat hip joint.
@@ -182,10 +200,31 @@ LEG_T=7
 SKI_CX=23
 ski=rounded([(-39,-5,2),(39,-5,4.9),(39,5,4.9),(-39,5,2)])
 seat=rect(62,26)
-# The cane stays transverse to the line. Seat and skier face right (+X).
-# The pole is at the far side, leaving a continuous shelf below the seat.
-tip=SY-24
-hook=[(tip+2,-14),(ARM-2,-14,tan(pi/8)),(ARM,-12),(ARM,STEMZ,1),(-ARM,STEMZ,1),(-BEND,STEMZ,-1),(BEND,STEMZ),(BEND,-4),(tip+2,-4,tan(pi/8)),(tip,-6),(tip,-12,tan(pi/8))]
+# Centered boom under the bench, perpendicular to the hook. XZ side profile.
+# Both parts are 8 mm cookies. Underside and topside notches bear at Z=76.
+TANGENT=SX-13-EXTRA
+INNER=TANGENT-FILLET
+OUTER=INNER-WEB
+SLOT=11.5
+HALF_SLOT=SLOT/2
+def center_boom():
+ u=HALF_SLOT
+ return rounded([(SX+11,-14,4.9),(SX+11,-4,4.9),(INNER,-4,FILLET),
+    (INNER,70,6),(-u,70,2),(-u,76,1.5),(u,76,1.5),(u,70,2),
+    (16,70,5),(16,86,6),(OUTER,86,16),(OUTER,-14,FILLET+WEB)])
+boom=center_boom()
+def chair_cane():
+ # Upward-open saddle straddles boom centerline. Tip curls past vertical.
+ u=HALF_SLOT
+ a=radians(TURN)
+ base=rounded([(-18,66,5),(ARM,66,12),(ARM,STEMZ,0),
+               (BEND,STEMZ,0),(BEND,82,5),(SY+u,82,2),
+               (SY+u,76,1.5),(SY-u,76,1.5),(SY-u,82,2),(-18,82,5)])
+ i=base.index((ARM,STEMZ))
+ return base[:i]+[(ARM,STEMZ,1),(-ARM,STEMZ,tan(a/4)),
+    (-ARM*cos(a),STEMZ-ARM*sin(a),1),(-BEND*cos(a),STEMZ-BEND*sin(a),-tan(a/4)),
+    (-BEND,STEMZ,-1)]+base[i+1:]
+hook=chair_cane()
 parts={};bodies=[];S=Step()
 def body(name,loops,o,u,v,h,group,key=None):
  if key:parts[key]=loops
@@ -222,8 +261,9 @@ def build():
   yy=cy+k*LEG_PITCH/2
   body(label+' leg',[leg],(SX,yy+LEG_T/2,cz),X,Z,LEG_T,'chair','09-Bent-leg')
   body(label+' ski',[ski],(SX+SKI_CX,yy,cz-26),X,Y,4,'chair','07-Ski')
+ body('Center boom',[boom],(0,cy+4,cz),X,Z,8,'chair','10-Center-boom')
  body('Load-bearing cane',[hook],(-4,-RUN,cz),Y,Z,8,'chair','08-Chair-hook')
- S.write(ROOT/'Alpine-D.step')
+ S.write(ROOT/'Alpine-E.step')
  for key,loops in parts.items():dxf(ROOT/(key+'.dxf'),loops)
  (ROOT/'manifest.json').write_text(json.dumps(bodies,indent=1))
  L=SPAN+10+2*(2*(RUN-2)+2*pi)+30+2*hypot(HALF-10,SAG)

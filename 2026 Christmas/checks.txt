@@ -18,12 +18,13 @@ Near leg 0.0 1.0 valid True
 Near ski 0.0 1.0 valid True
 Far leg 0.0 1.0 valid True
 Far ski 0.0 1.0 valid True
+Center boom 0.0 1.0 valid True
 Load-bearing cane 0.0 1.0001 valid True
 L Cord return to L Fir A top slot 9.6077 mm
 L Cord return to L Fir B bottom slot 2.0 mm
 L Cord return to L Double cane 0.0 mm
 Front cord to Load-bearing cane 0.0 mm
-Seat to Load-bearing cane 0.0 mm
+Seat to Center boom 0.0 mm
 Seat to Backrest 0.0 mm
 L Fir B bottom slot to L Double cane 0.0 mm
 Near leg to Seat 0.0 mm
@@ -34,21 +35,27 @@ Far leg to Head and torso 0.0 mm
 Far leg to Far ski 0.0 mm
 Head and torso to Seat 0.0 mm
 Head and torso to Backrest 0.0 mm
-Seat 6448 [ -4.    -7.   128.63]
-Backrest 6448 [-15.    -7.   143.63]
-Head and torso 9919 [-10.    -7.   154.63]
-Near leg 3839 [ 12.91 -15.   127.79]
-Near ski 3072 [ 18.58 -15.   106.63]
-Far leg 3839 [ 12.91   1.   127.79]
-Far ski 3072 [ 18.58   1.   106.63]
-Load-bearing cane 22808 [  0.    10.48 182.16]
-Uniform-density assembly, volume in mm^3 59444 CG relative to rope centerline X/Y and absolute Z [-1.4200e-01 -2.9300e-01  1.5275e+02]
+Seat 6448 [ 2.   -1.   93.64]
+Backrest 6448 [ -9.    -1.   108.64]
+Head and torso 9919 [ -4.    -1.   119.64]
+Near leg 3839 [18.91 -9.   92.8 ]
+Near ski 3072 [24.58 -9.   71.64]
+Far leg 3839 [18.91  7.   92.8 ]
+Far ski 3072 [24.58  7.   71.64]
+Center boom 13747 [-14.55  -1.   135.49]
+Load-bearing cane 14739 [  0.     3.58 197.6 ]
+Uniform-density assembly, volume in mm^3 65123 CG relative to rope centerline X/Y and absolute Z [1.74000e-01 3.60000e-02 1.29271e+02]
 Near leg to Seat 0.0 mm
-Near leg to Load-bearing cane 4.0 mm
+Near leg to Center boom 4.0311 mm
 Far leg to Seat 0.0 mm
-Far leg to Load-bearing cane 4.0 mm
-Near ski distance to right tree B at X = 110 mm 37.92 mm
-Far ski distance to right tree B at X = 110 mm 23.44 mm
+Far leg to Center boom 4.0311 mm
+Near ski distance to right tree B at X = 120 mm 27.17 mm
+Far ski distance to right tree B at X = 120 mm 16.06 mm
+L key clears during insertion at 0 and +/-1.49 mm lateral offset. +/-2 mm blocked when seated.
+R key clears during insertion at 0 and +/-1.49 mm lateral offset. +/-2 mm blocked when seated.
+Seat clears with 2.99 mm shift toward bend. At 4 mm the radius interferes as expected.
+Load-bearing cane to Center boom 0.0 mm
+Gravity seats the cross-lap. Raise boom 14 mm to separate before mounting rider.
 01-Base.dxf 1 closed profiles
 02-Tree-A.dxf 1 closed profiles
 03-Tree-B.dxf 1 closed profiles
@@ -58,8 +65,9 @@ Far ski distance to right tree B at X = 110 mm 23.44 mm
 07-Ski.dxf 1 closed profiles
 08-Chair-hook.dxf 1 closed profiles
 09-Bent-leg.dxf 1 closed profiles
-221 chair positions checked at 1 mm spacing, X = -110 to +110.
-Minimum bounding-box separation to fixed parts at sampled positions 2.9 mm (108, 'Far ski', 'R Fir B bottom slot')
-Sloping lengths sum to 328.00 mm. Drop at either limit 26.70 mm.
+10-Center-boom.dxf 1 closed profiles
+241 chair positions checked at 1 mm spacing, X = -120 to +120.
+Minimum bounding-box separation to fixed parts at sampled positions 12.0 mm (120, 'Far ski', 'R Fir B bottom slot')
+Sloping lengths sum to 389.61 mm. Drop at either limit 33.87 mm.
 Translation only. No slip, turns, free swing or force simulation.
 Viewer JS geometry and travel OK
