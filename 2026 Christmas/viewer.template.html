@@ -1,10 +1,10 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><title>Alpine G · Geometry review</title>
+<!doctype html><html lang=en><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><title>Alpine H · Geometry review</title>
 <style>
 *{box-sizing:border-box}body{background:#e9eff0;color:#142f39;margin:0;font:14px system-ui;display:flex;flex-direction:column;height:100dvh}header,footer{background:#fffeff;padding:16px 4vw;position:relative}header,nav,.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}h1{font-size:20px;margin:0 auto 0 0;letter-spacing:-.6px}strong{color:#126d60;font-size:11px;letter-spacing:1px}button{font:600 13px system-ui;padding:9px 13px;background:#fff;border:1px solid #b6c5c9;border-radius:6px;color:inherit;cursor:pointer}button.on,#play{background:#164752;color:white;border-color:#164752}button:hover{outline:2px solid #7dbbad}button:disabled{opacity:.4}main{flex:1;position:relative;min-height:240px;background-image:radial-gradient(#bacbcc 0.6px,transparent 0.8px);background-size:18px 18px}canvas{width:100%;height:100%;position:absolute;touch-action:none;cursor:grab}aside{position:absolute;top:16px;left:4vw;right:4vw;pointer-events:none}#detail{margin:4px 0;font-size:13px}#views{position:absolute;bottom:12px;right:4vw;gap:5px}#views button{font-size:12px;padding:6px 11px}.row{flex-wrap:nowrap}input{flex:1;min-width:40px;accent-color:#0f7066}output{font:13px ui-monospace,monospace}small{color:#46626c;display:block;margin-top:10px}#play{min-width:95px}#error{position:absolute;left:4vw;top:38%;color:maroon} @media(max-width:670px){header,footer{padding:10px 3vw}nav{gap:4px}button{font-size:12px;padding:7px 8px}h1{font-size:17px}small{font-size:11px}#detail{font-size:12px}}
 </style>
-<header><h1>Alpine Express &nbsp;<strong>REV G &nbsp; / &nbsp; CM</strong></h1><nav id="modes"><button class=on>Assembly</button><button>Tree joint</button><button>Tower lock</button><button>Chair</button><button>Rider</button><button>Seat fit</button></nav><button class="on" id="dims">Dimensions</button><button class="on" id="icing">Icing on</button></header>
+<header><h1>Alpine Express &nbsp;<strong>REV H &nbsp; / &nbsp; CM</strong></h1><nav id="modes"><button class=on>Assembly</button><button>Tree joint</button><button>Tower lock</button><button>Chair</button><button>Rider</button><button>Seat fit</button></nav><button class="on" id="dims">Dimensions</button><button class="on" id="icing">Icing on</button></header>
 <main><canvas id=c></canvas><svg id="scale" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none"></svg><div id=error></div><aside><strong id=title></strong><div id=detail></div></aside><nav id=views><button>ISO</button><button>Front</button><button>Top</button><button>End</button><button>−</button><button>+</button></nav></main>
-<footer><div class=row><button id=play>▶ Shuttle</button><input type=range id=slider aria-label="Chair X position" min="-140" max="140" step="0.1" value="0"><output id=dist></output></div><small>Drag to orbit · Scroll to zoom · Shift-drag to pan · Opposite chairs share a single loop. Reverse before the towers. Motion assumes no slip or swing. Use the sliders to inspect the joints. Icing is a decoration guide only.</small></footer>
+<footer><div id="sagPanel" style="display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:10px;font-size:12px"><label for="sag">Midpoint sag</label><input style="max-width:190px;min-width:76px" id="sag" type="range" min="50" max="130" value="50" step="5"><output id="sagLabel"></output><strong id="risk" style="font-size:12px"></strong></div><div class=row><button id=play>▶ Shuttle</button><input type=range id=slider aria-label="Chair X position" min="-140" max="140" step="0.1" value="0"><output id=dist></output></div><small>Drag to orbit · Scroll to zoom · Shift-drag to pan · Reverse before towers. Ratio above 1 predicts tipping of loose bases with two chairs at center. Sag adjusts loop length. Static model omits swing, icing and pulling.</small></footer>
 <script>
 const objects=__CAD_DATA__, $=id=>document.getElementById(id),c=$('c'),gl=c.getContext('webgl',{antialias:true,alpha:true,preserveDrawingBuffer:true})
 if(!gl)$('error').textContent='WebGL unavailable. Open the STEP file in a CAD viewer.'
@@ -25,15 +25,12 @@ void main(){
  float t=0.;
  if(kind<1.5){
  float u=(kind<1.2 ? local.y : -local.y)+72.;
- float z=local.z-152.55;
- if(u>=0.){
- vec2 d=vec2(u,z-37.5);
- t=z>=37.5 ? 37.5*atan(d.y,d.x)+.58*(length(d)-37.5):d.y+.58*(u-37.5);
- }else{
- vec2 d=vec2(-u,z-43.);
- t=z>=43.?58.905+32.*atan(d.x,d.y)+.58*(length(d)-32.):109.17-d.y+.58*(-u-32.);
- }
- if(z<1. && u<30.)t=u*.92-.55*z-64.;
+ float z=local.z-141.58565;
+ vec2 d=mat2(.96364,-.2672,.2672,.96364)*vec2(u,z-69.);
+ float theta=atan(d.y,d.x);
+ if(theta<0.)theta+=6.283185;
+ t=(d.y>=0.||(d.x<0.&&z>44.))?17.*theta+.58*(length(d)-17.):d.y+.58*(d.x-17.);
+ if(z<0. && u<30.)t=u*.92-.55*z-64.;
  }
  else{vec2 d=vec2(abs(local.y)-75.,local.z-276.);
  t=d.x>0.?75.+18.5*atan(-d.y,d.x)+29.+.52*(length(d)-18.5):abs(local.y)+.52*(local.z-294.5);}
@@ -63,13 +60,24 @@ const items=objects.map(([name,group,bb,vs,fs])=>{
  return {name,group,buffer,count,lines:buf.length/6-count,col:hex.match(/../g).map(x=>parseInt(x,16)/255)}
 })
 const pi=Math.PI,cos=Math.cos,sin=Math.sin
-let dims=true,stripes=true,split=1,mode=0,play=false,travel=-75,zoom=1,yaw=.57,pitch=.27,pan=[0,0],prev=0,direction=1
-function rise(t){return 50*(1-Math.sqrt(1-t*t/(220*220+50*50)))}
+let dims=true,stripes=true,split=1,mode=0,play=false,travel=-17,zoom=1,yaw=.57,pitch=.27,pan=[0,0],prev=0,direction=1
+let sag=50
+const parkedDrop=50*Math.sqrt(1-75*75/(220*220+50*50))
+function rise(t){return sag*(1-Math.sqrt(1-t*t/(220*220+sag*sag)))}
+function momentRatio(){return (220*265.686)/(sag*(75*477.972/72.416+69))}
+function showSag(){
+ $('sagLabel').textContent=(sag/10).toFixed(1)+' cm'
+ let ratio=momentRatio()
+ $('risk').textContent='At center · '+ratio.toFixed(2)+'× tipping ratio · '+((160.74-sag)/10).toFixed(1)+' cm under skis · '+(ratio>1?'Anchor both bases':'Low margin. Keep bases anchored')
+ $('risk').style.color=ratio>1?'#9a3629':'#69551f'
+}
+$('sag').oninput=e=>{sag=Number(e.target.value);showSag();draw()}
+showSag()
 function draw(){
  const W=c.clientWidth,H=c.clientHeight,px=Math.min(2,devicePixelRatio||1)
  if(c.width!==Math.round(px*W)||c.height!==Math.round(px*H)){c.width=Math.round(px*W);c.height=Math.round(px*H)}
  gl.viewport(0,0,c.width,c.height);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT)
- let [target,width,height]=[[[-10,0,150],810,550],[[-230,0,193],270,466],[[-230,0,278],245,198],[[-73,-72,180],145,155],[[-65,-78,172],152,146],[[-75,-78,163],131,118]][mode]
+ let [target,width,height]=[[[-10,0,150],810,660],[[-230,0,193],270,466],[[-230,0,278],245,198],[[-73,-72,173],145,164],[[-65,-78,161],152,146],[[-75,-78,152],131,118]][mode]
  let mag=zoom*Math.min(W/width,Math.max(H-100,120)/height)
  v3('center',target);v3('rt',[cos(yaw),sin(yaw),0]);v3('up',[-sin(pitch)*sin(yaw),sin(pitch)*cos(yaw),cos(pitch)]);v3('eye',[sin(yaw)*cos(pitch),-cos(yaw)*cos(pitch),sin(pitch)])
  v2('s',[2*mag/W,2*mag/H]);v2('pan',[pan[0],pan[1]-.04])
@@ -94,7 +102,7 @@ function draw(){
   if(name.endsWith('ski'))m=[0,0,-14*split]
  }
  const dir=group==='second'||group==='rear'?-1:1
- const dx=dir*(travel+75),dz=rise(travel)-rise(-75)
+ const dx=dir*(travel+75),dz=parkedDrop-sag+rise(travel)
  if(mode===0&&(group==='chair'||group==='second'))m=[dx,0,dz]
  v3('cord',[dx,dz,mode===0&&(group==='front'||group==='rear')?1:0])
  gl.uniform1f(loc('kind'),!stripes?0:name.endsWith('Load-bearing cane')?(dir===1?1:1.4):group==='bar'?3:0);v3('move',m);v2('rot',[cos(a),sin(a)]);v3('color',col);gl.bindBuffer(gl.ARRAY_BUFFER,buffer);bind('p',0);bind('n',12)
@@ -121,30 +129,30 @@ function draw(){
   }
   if(Math.abs(cos(pitch))>.55){
    if(Math.abs(cos(yaw))>.5){
-    dimension([-230,0,357],[230,0,357],[-230,0,305],[230,0,305],'46 cm')
-    dimension([-305,0,-62],[305,0,-62],[-305,0,3],[305,0,3],'61 cm')
+    dimension([-230,0,391],[230,0,391],[-230,0,305],[230,0,305],'46 cm')
+    dimension([-305,0,-85],[305,0,-85],[-305,0,3],[305,0,3],'61 cm')
    }
    const h=Math.abs(cos(yaw))>.5?[-357,0]:[0,-172]
    dimension([...h,0],[...h,305],[-230,0,0],[-230,0,305],'30.5 cm')
   }else{
    dimension([-305,-160,0],[305,-160,0],[-305,0,0],[305,0,0],'61 cm')
    dimension([-230,132,0],[230,132,0],[-230,0,0],[230,0,0],'46 cm')
-   dimension([-345,-112,0],[-345,112,0],[travel,-112,0],[-travel,112,0],'22.4 cm')
+   dimension([-345,-108.35,0],[-345,108.35,0],[travel,-108.35,0],[-travel,108.35,0],'21.7 cm')
   }
  }
  $('scale').innerHTML=markup
- $('dims').hidden=mode!==0
+ $('dims').hidden=mode!==0;$('sagPanel').style.display=mode===0?'flex':'none'
  $('dist').textContent=mode===0?'Front '+(travel/10).toFixed(1)+' cm':[2,4,5].includes(mode)?Math.round(split*100)+'%':'DETAIL'
 }
-function view(i){if(i<4){[yaw,pitch]=[[mode===5?1.36:mode>=3?1.04:mode===2?1.05:.36,mode===2?.41:mode===5?.76:mode>=3?.26:.22],[0,0],[0,pi/2],[pi/2,0]][i];zoom=1;pan=[0,0]}else zoom=Math.max(.28,Math.min(10,zoom*(i===4?.81:1.24)));draw()}
+function view(i){if(i<4){[yaw,pitch]=[[mode===5?1.36:mode>=3?1.24:mode===2?1.05:pi/4,mode===2?.41:mode===5?.76:mode>=3?.22:Math.asin(1/Math.sqrt(3))],[0,0],[0,pi/2],[pi/2,0]][i];zoom=1;pan=[0,0]}else zoom=Math.max(.28,Math.min(10,zoom*(i===4?.81:1.24)));draw()}
 function select(i){
  if(mode!==i)split=i===4||i===5?1:0;mode=i;play=false;$('play').textContent='▶ Shuttle';$('play').disabled=$('slider').disabled=i===1
  const slider=$('slider');slider.min=i>=2?0:-140;slider.max=i>=2?100:140;slider.value=i>=2?split*100:travel
  slider.setAttribute('aria-label',i>=2?'Separation of parts':'Chair X position')
  if(i>=2)$('play').textContent=split>0?'Assemble':'Explode'
  ;[...$('modes').children].forEach((x,j)=>x.classList.toggle('on',j===i))
- $('title').textContent=['01   /   TWO CHAIRS   ·   ONE LOOP','02   /   HALF-LAP   ·   B PARTLY LIFTED','03   /   TWO-AXIS TOWER LOCK','04   /   ONE-PIECE SIDE CANE','05   /   THREE-PIECE RIDER','06   /   SEAT LOCATORS'][i]
- $('detail').textContent=['61 × 22.4 cm overall · 30.5 cm high · Ø15 cm bases · 28 cm travel','29.2 and 28 cm panels · 1.2 cm slots for 0.8 cm cookies','A straddles the bar · B receives the 2 × 1.2 cm key · Slide to lift','11.1 cm hook to skis · 1.6 cm wide cane · 0.6 cm inside bend','2 cm boot drop · 5.6 cm skis · 0.8 cm thick cookies','5.4 × 3.4 cm bench · 1.2 cm slots · 2 cm between centers'][i];view(0)}
+ $('title').textContent=['01   /   TWO CHAIRS   ·   ONE LOOP','02   /   HALF-LAP   ·   B PARTLY LIFTED','03   /   TWO-AXIS TOWER LOCK','04   /   OPTION A   ·   CURLED TIP','05   /   THREE-PIECE RIDER','06   /   SEAT LOCATORS'][i]
+ $('detail').textContent=['61 × 21.7 cm overall · 30.5 cm high · Ø15 cm bases · 28 cm travel','29.2 and 28 cm panels · 1.2 cm slots for 0.8 cm cookies','A straddles the bar · B receives the 2 × 1.2 cm key · Slide to lift','12.2 cm hook to skis · 1.6 cm stem · 34° extra curl','2 cm boot drop · 5.6 cm skis · 0.8 cm thick cookies','5.4 × 3.4 cm bench · 1.2 cm slots · 2 cm between centers'][i];view(0)}
 ;[...$('modes').children].forEach((x,i)=>x.onclick=()=>select(i));[...$('views').children].forEach((x,i)=>x.onclick=()=>view(i))
 let drag=null;c.onpointerdown=e=>{drag=e;c.setPointerCapture(e.pointerId)};c.onpointerup=c.onpointercancel=()=>drag=null
 c.onpointermove=e=>{if(!drag)return;let x=e.clientX-drag.clientX,y=e.clientY-drag.clientY;if(e.shiftKey){pan[0]+=2*x/c.clientWidth;pan[1]-=2*y/c.clientHeight}else{yaw-=x*.009;pitch=Math.min(pi/2,Math.max(-pi/2,pitch+y*.009))}drag=e;draw()}

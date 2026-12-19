@@ -1,0 +1,18 @@
+OCCT cm^3 per chair / per tower 72.416 477.972
+Offsets X,Y,drop below line in mm / point pitch and free roll in degrees
+Nominal 0.0064 0.0162 63.2154 0.0058 0.0168
+Seat group 2 mm forward 1.3093 0.0162 63.2154 1.1865 0.0168
+Seat group 2 mm toward shank 0.0064 1.3191 63.2154 0.0058 1.3672
+Extra 5% chair mass on outer seat edge 0.0061 -1.6037 64.0596 0.0054 -1.6369
+Extra 5% chair mass near ski tips 1.9108 -0.3179 65.012 1.6835 -0.3192
+Hanger 10% heavier 0.0062 0.4704 62.414 0.0056 0.4948
+Uniform 7 mm / ideal pitch, roll -0.604 0.017
+Uniform 9 mm / ideal pitch, roll 0.625 0.017
+Uniform 10 mm / ideal pitch, roll 1.254 0.017
+At midspan with both chairs. Each run has two supporting slopes.
+Moment about inside base rim in units of one chair weight times mm
+Sag 50 mm, net inward force / chair weight 4.4 overturn 1169.02 restore 564.03 overturn / restore 2.073 ski height 110.74
+Sag 100 mm, net inward force / chair weight 2.2 overturn 584.51 restore 564.03 overturn / restore 1.036 ski height 60.74
+Sag 120 mm, net inward force / chair weight 1.833 overturn 487.09 restore 564.03 overturn / restore 0.864 ski height 40.74
+Nominal equal moments at sag (mm) 103.63
+No adhesion, extra ballast, applied pull, slip or dynamic loading modeled.

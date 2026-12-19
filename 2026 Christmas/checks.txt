@@ -1,4 +1,4 @@
-STEP reimport via OpenCascade. Rows give body name, maximum box error in mm, volume ratio to polygon estimate and solid validity. No pairwise overlap above 0.0001 cubic mm at the parked positions.
+STEP via OpenCascade. Rows show body name, maximum box error (mm), volume ratio to polygon estimate and validity. No pairwise overlap above 0.0001 cubic mm at the parked positions.
 L Snow base 0.0 1.0003 valid True
 L Fir A top slot 0.0 1.0 valid True
 L Fir B bottom slot 0.0 1.0 valid True
@@ -25,8 +25,8 @@ Return Far leg 0.0 1.0 valid True
 Far leg 0.0 1.0 valid True
 Return Far ski 0.0 1.0 valid True
 Far ski 0.0 1.0 valid True
-Return Load-bearing cane 0.0 1.0 valid True
-Load-bearing cane 0.0 1.0 valid True
+Return Load-bearing cane 0.0 1.0001 valid True
+Load-bearing cane 0.0 1.0001 valid True
 L Cord return to L Fir A top slot 2.9255 mm
 L Cord return to L Fir B bottom slot 15.5031 mm
 Front cord to L Double cane 0.0 mm
@@ -44,21 +44,21 @@ Head and torso to Seat 0.0 mm
 Head and torso to Backrest 0.0 mm
 Rear cord to Return Load-bearing cane 0.0 mm
 Rear cord to R Double cane 0.0 mm
-Seat 12127 [ -1.77  -6.5  148.55]
-Backrest 10840 [-12.5   -6.5  166.18]
-Head and torso 9526 [ -4.5   -6.5  171.42]
-Near leg 2958 [ 13.1  -16.5  148.92]
-Near ski 4384 [ 15.08 -16.5  128.55]
-Far leg 2958 [ 13.1    3.5  148.92]
-Far ski 4384 [ 15.08   3.5  128.55]
-Load-bearing cane 27527 [ -0.    10.93 187.25]
-Uniform-density assembly, volume in mm^3 74704 CG relative to rope centerline X/Y and absolute Z [ 1.32000e-01 -7.60000e-02  1.65967e+02]
+Seat 12127 [ -1.97  -7.2  137.59]
+Backrest 10840 [-12.7   -7.2  155.22]
+Head and torso 9526 [ -4.7   -7.2  160.45]
+Near leg 2958 [ 12.9  -17.2  137.96]
+Near ski 4384 [ 14.88 -17.2  117.59]
+Far leg 2958 [ 12.9    2.8  137.96]
+Far ski 4384 [ 14.88   2.8  117.59]
+Load-bearing cane 25239 [ -0.    13.5  179.11]
+Uniform-density assembly, volume in mm^3 72416 CG relative to rope centerline X/Y and absolute Z [6.00000e-03 1.60000e-02 1.55315e+02]
 Near leg to Seat 0.0 mm
-Near leg to Load-bearing cane 7.5 mm
+Near leg to Load-bearing cane 7.3 mm
 Far leg to Seat 0.0 mm
-Far leg to Load-bearing cane 7.5 mm
-Near ski distance to right tree B at X = 140 mm 58.42 mm
-Far ski distance to right tree B at X = 140 mm 47.39 mm
+Far leg to Load-bearing cane 7.3 mm
+Near ski distance to right tree B at X = 140 mm 58.97 mm
+Far ski distance to right tree B at X = 140 mm 47.78 mm
 L bar drops in along Z and is captured along y with 2 mm per side.
 L bar drops in along Z and is captured along x with 2.0 mm per side.
 R bar drops in along Z and is captured along y with 2 mm per side.
@@ -68,9 +68,9 @@ Near shin fits by vertical insertion and locates laterally.
 Near ski to Load-bearing cane 3.0 mm
 Far shin fits by vertical insertion and locates laterally.
 Far ski to Load-bearing cane 3.0 mm
-Head and torso to Load-bearing cane 5.3202 mm
-Uniced hanging volume per pair in cm^3 149.41
-Estimated volume change per chair vs F in percent -13.8
+Head and torso to Load-bearing cane 5.0736 mm
+Uniced hanging volume per pair in cm^3 144.83
+Estimated volume change per chair vs F in percent -16.4
 01-Base.dxf 1 closed profiles
 02-Tree-A.dxf 1 closed profiles
 03-Tree-B.dxf 1 closed profiles
@@ -82,13 +82,13 @@ Estimated volume change per chair vs F in percent -13.8
 09-Bent-leg.dxf 1 closed profiles
 10-Sleigh-back.dxf 1 closed profiles
 281 paired positions checked, front X = -140 to +140 mm and rear X = -front X.
-Minimum box clearance to fixed parts 32.1 mm (-140, 'Return Load-bearing cane', 'R Fir A top slot')
-Minimum box clearance between chairs 53.0 mm
+Minimum box clearance to fixed parts 32.15 mm (-140, 'Return Load-bearing cane', 'R Fir A top slot')
+Minimum box clearance between chairs 53.14 mm
 Sloped length per run 451.22 mm. Drop at either limit 39.21 mm.
 Translation only. No slip, turns, free swing or force simulation.
-Viewer JS geometry and travel OK
+Viewer JS travel, sag, clearance and torque ratio OK
 Uniform thickness trial in mm, COOKIE_MM=7
-Uniform-density assembly, volume in mm^3 65366 CG relative to rope centerline X/Y and absolute Z [-5.24000e-01 -7.60000e-02  1.64463e+02]
+Uniform-density assembly, volume in mm^3 63364 CG relative to rope centerline X/Y and absolute Z [-6.71000e-01  1.60000e-02  1.53795e+02]
 L bar drops in along Z and is captured along y with 2 mm per side.
 L bar drops in along Z and is captured along x with 2.5 mm per side.
 R bar drops in along Z and is captured along y with 2 mm per side.
@@ -97,9 +97,9 @@ Near shin fits by vertical insertion and locates laterally.
 Near ski to Load-bearing cane 4.0 mm
 Far shin fits by vertical insertion and locates laterally.
 Far ski to Load-bearing cane 4.0 mm
-Head and torso to Load-bearing cane 5.3202 mm
+Head and torso to Load-bearing cane 6.0736 mm
 Uniform thickness trial in mm, COOKIE_MM=9
-Uniform-density assembly, volume in mm^3 84042 CG relative to rope centerline X/Y and absolute Z [ 7.89000e-01 -7.60000e-02  1.67471e+02]
+Uniform-density assembly, volume in mm^3 81468 CG relative to rope centerline X/Y and absolute Z [6.84000e-01 1.60000e-02 1.56834e+02]
 L bar drops in along Z and is captured along y with 2 mm per side.
 L bar drops in along Z and is captured along x with 1.5 mm per side.
 R bar drops in along Z and is captured along y with 2 mm per side.
@@ -108,9 +108,9 @@ Near shin fits by vertical insertion and locates laterally.
 Near ski to Load-bearing cane 2.0 mm
 Far shin fits by vertical insertion and locates laterally.
 Far ski to Load-bearing cane 2.0 mm
-Head and torso to Load-bearing cane 5.3202 mm
+Head and torso to Load-bearing cane 4.0736 mm
 Uniform thickness trial in mm, COOKIE_MM=10
-Uniform-density assembly, volume in mm^3 93380 CG relative to rope centerline X/Y and absolute Z [ 1.44600e+00 -7.60000e-02  1.68976e+02]
+Uniform-density assembly, volume in mm^3 90520 CG relative to rope centerline X/Y and absolute Z [1.36200e+00 1.60000e-02 1.58354e+02]
 L bar drops in along Z and is captured along y with 2 mm per side.
 L bar drops in along Z and is captured along x with 1.0 mm per side.
 R bar drops in along Z and is captured along y with 2 mm per side.
@@ -119,4 +119,4 @@ Near shin fits by vertical insertion and locates laterally.
 Near ski to Load-bearing cane 1.0 mm
 Far shin fits by vertical insertion and locates laterally.
 Far ski to Load-bearing cane 1.0 mm
-Head and torso to Load-bearing cane 4.9149 mm
+Head and torso to Load-bearing cane 3.0736 mm

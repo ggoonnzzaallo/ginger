@@ -12,7 +12,7 @@ from OCP.BRepMesh import BRepMesh_IncrementalMesh
 from OCP.TopLoc import TopLoc_Location
 from OCP.BRep import BRep_Tool
 import numpy as np,json,base64
-reader=STEPControl_Reader();reader.ReadFile('export/Alpine-G.step');reader.TransferRoots()
+reader=STEPControl_Reader();reader.ReadFile('export/Alpine-H.step');reader.TransferRoots()
 S=reader.OneShape()
 def subs(p,t):
  it=TopExp_Explorer(p,t)
@@ -135,3 +135,9 @@ assert checkdist('Head and torso','Load-bearing cane')>2
 
 print('Uniced hanging volume per pair in cm^3',round(mass/500,2))
 print('Estimated volume change per chair vs F in percent',round((mass/86660-1)*100,1))
+# Exact OCCT inertial properties for the static hanging and tipping checks.
+values={}
+for n,p in mesh.items():
+ g=GProp_GProps();BRepGProp.VolumeProperties_s(p,g)
+ values[n]=[g.Mass(),*g.CentreOfMass().Coord()]
+with open('moments.json','w') as f:json.dump(values,f,indent=1)

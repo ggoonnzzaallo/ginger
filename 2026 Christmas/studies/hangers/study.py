@@ -4,7 +4,7 @@ import os, sys, importlib, json
 from pathlib import Path
 from math import *
 ROOT=Path(__file__).resolve().parent
-base=ROOT.parent.parent
+base=ROOT.parent.parent/'archive/G-side'
 if not (base/'alpine.py').exists():base=ROOT.parent/'v7'
 sys.path.insert(0,str(base))
 import alpine as d
