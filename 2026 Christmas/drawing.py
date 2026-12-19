@@ -1,0 +1,56 @@
+from alpine import *
+out=['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 650" width="1000" height="650"><rect width="1000" height="650" fill="#f6f9f9"/>']
+def path(q,x,y,k,col='#dcebe8',stroke='#244354'):
+ pts=' '.join('%.2f,%.2f'%(x+k*a,y-k*b) for a,b in sample(q))
+ out.append(f'<polygon points="{pts}" fill="{col}" stroke="{stroke}" stroke-width="1.4"/>')
+def line(x,y,x1,y1,c='#62818a',w=1,d=''):
+ out.append(f'<path d="M{x} {y} L{x1} {y1}" stroke="{c}" stroke-width="{w}" stroke-dasharray="{d or "none"}"/>')
+def text(x,y,s,h=14,c='#163e48',a='start'):
+ out.append(f'<text x="{x}" y="{y}" font-family="Arial,sans-serif" font-weight="600" font-size="{h}" fill="{c}" text-anchor="{a}">{s}</text>')
+def dim(x,x1,y,t):
+ line(x,y,x1,y)
+ for a in (x,x1):line(a,y-6,a,y+6)
+ text((x+x1)/2,y-6,t,14,a='middle')
+text(30,40,'ALPINE   /   B     +     LOOP AND TOWER SECTIONS',21)
+text(963,40,'DESIGN REVIEW    ·    mm',13,'#137765','end')
+line(30,59,965,59)
+text(30,89,'01    ROPE PATH   /   TOP',14,'#137765')
+# Plan 1 px/mm
+for cx in [145,485]:
+ path(circle(100),cx,214,1,'#e3ecee')
+ path(circle(92),cx,214,1,'#c1d3df');path(circle(90),cx,214,1,'#ebf0f4')
+ path(candy(),cx,214,1,'#eb8874')
+ line(cx-106,214,cx+106,214,d='5,4');line(cx,110,cx,318,d='5,4')
+path(capsule(91),315,214,1,'none','#113640')
+for sy,d in [(123,-1),(305,1)]:
+ line(270,sy,360,sy,'#144452',3)
+ for k in [6,-6]:line(315+12*d,sy,315,sy+k,'#144452',3)
+dim(145,485,342,'340 axle spacing')
+text(315,181,'Ø182 pitch',14,a='middle')
+text(315,260,'1,252 nominal loop',14,a='middle')
+line(608,82,608,623)
+text(630,89,'02    CROSSED PANELS   /   FLAT',14,'#137765')
+path(fir(True),710,420,1.09,'#b5dcd4')
+path(fir(False),886,420,1.09,'#d5e9dc')
+text(710,452,'A   ·   top slot',14,a='middle');text(886,452,'B   ·   bottom slot',14,a='middle')
+text(630,497,'262 high  ×  8 thick',19)
+text(630,528,'Slot width = baked thickness + 1.5')
+text(630,550,'Both slots are 132 deep.')
+text(630,588,'Slide B down over A at 90°.')
+text(630,610,'Trim while warm. Dry-fit before icing.')
+line(30,364,585,364)
+text(30,396,'03    WHEEL   /   AXIAL SECTION',14,'#137765')
+def rr(x,z,w,h,c):path(rect(w,h),290+2.5*x,565-(z+h/2)*2.5,2.5,c)
+for sign in [1,-1]:
+ for r,i,z,h,c in [(30,4.3,0,12,'#a2c8bf'),(15,6,12,4,'#ffd381'),(92,5.5,16,7,'#b2c8d9'),(90,5.5,23,7,'#d6e1e6')]:rr((r+i)*sign/2,z,r-i,h,c)
+ rr(91*sign,23,2,2,'#174152')
+rr(0,30,116,5,'#eb8874');rr(0,0,8,28,'#eea080')
+line(290,435,290,584,d='4,3')
+text(63,449,'Ø184 flange under Ø180 drum')
+line(442,447,512,500)
+text(38,567,'2 mm ledge');line(108,552,62,510)
+text(382,560,'Ø8 pretzel axle');line(378,557,296,544)
+text(382,595,'Ø30 washer');line(375,592,321,533)
+text(31,629,'Rope and hanger pass outside the lower flange. Trial-fit the knot under load.',13)
+out.append('</svg>')
+Path('Review.svg').write_text(''.join(out))
