@@ -1,8 +1,12 @@
 # Alpine Express · Christmas 2026
 
-**Rev I · CAD review**  |  [STEP](export/Alpine-I.step)  |  [Offline viewer](Alpine-I.html)  |  [DXFs](export/)  |  [Decision log](DECISIONS.md)
+**Rev I · Print release**  |  [STEP](export/Alpine-I.step)  |  [Offline viewer](Alpine-I.html)  |  [DXFs](export/)  |  [Decision log](DECISIONS.md)
 
-![Two chairs on one loop with dimensions in centimeters](Review-I.svg)
+[P1S print project](print/Alpine-I-P1S.3mf) · [Baking checklist](print/Alpine-I-BOM.pdf) · [Cutters and setup](print/) · [Dimensioned drawing](Review-I.svg)
+
+![Alpine Express with two skiers in isometric view](Isometric-I.svg)
+
+[White icing concept](Alpine-I-Icing.jpg) · Generated decoration preview. Follow the CAD for joint geometry and skier orientation.
 
 Allow **61 × 21.7 cm** at rest plus room for your hands. Height is **30.5 cm**, with the trees **46 cm apart** on 15 cm bases. Download the HTML and open it in a WebGL browser. Use **Shuttle** to see both chairs travel. Drag to rotate and scroll to zoom. **Chair** shows one complete assembly. **Rider**, **Seat fit** and **Tower lock** have sliders for inspecting joints.
 
@@ -30,7 +34,7 @@ The STEP parks the chairs 7.5 cm either side of center. The isometric preview an
 
 ## Cut list for 24 cookies
 
-The ten DXFs and the STEP use millimeters. The viewer uses centimeters. Aim for 8 mm finished thickness, measure a test piece, and allow for spread. Clear slots while warm and keep icing off sliding surfaces. These are review outlines. No production cutters issued.
+The ten DXFs and the STEP use millimeters. The viewer uses centimeters. Aim for 8 mm finished thickness, measure a test piece, and allow for spread. Clear slots while warm and keep icing off sliding surfaces. Print one cutter per shape. For part 06 use the [smoothed production torso](print/06-Head-torso.dxf) included in the print project. The review STEP and original DXFs remain available for comparison.
 
 | Profile | Count | Finished size in cm |
 |---|---:|---|

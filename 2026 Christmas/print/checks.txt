@@ -1,0 +1,6 @@
+0 1 4 cutters, 66 layer sections OK, matches STL
+0 2 3 cutters, 66 layer sections OK, matches STL
+0 3 3 cutters, 66 layer sections OK, matches STL
+1 1 4 cutters, 66 layer sections OK, matches STL
+2 2 3 cutters, 66 layer sections OK, matches STL
+3 3 3 cutters, 66 layer sections OK, matches STL
