@@ -1,74 +1,81 @@
-"""Dimensioned orthographic sections through CAD profiles, in mm."""
+"""Rev D. Parallel projections of the same profiles used to extrude STEP parts."""
 from alpine import *
-W=1200;H0=740
-ink='#153941';teal='#0c776b';muted='#507179';red='#d74f39';peach='#ff9c81';paper='#f8fbfb'
+W=1320;H0=810
+ink='#18333e';teal='#146e69';muted='#4b6870';paper='#f7faf9'
 g=[f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H0}" width="{W}" height="{H0}"><rect width="{W}" height="{H0}" fill="{paper}"/>']
 def line(x,y,x2,y2,w=1.3,c=muted,d='none'):
- g.append(f'<line x1="{x}" y1="{y}" x2="{x2}" y2="{y2}" stroke="{c}" stroke-width="{w}" stroke-dasharray="{d}"/>')
+ g.append(f'<line x1="{x:.2f}" y1="{y:.2f}" x2="{x2:.2f}" y2="{y2:.2f}" stroke="{c}" stroke-width="{w}" stroke-dasharray="{d}"/>')
 def txt(x,y,t,sz=16,c=ink,b=500,anchor='start'):
  g.append(f'<text x="{x}" y="{y}" fill="{c}" font-family="Helvetica,Arial,sans-serif" font-size="{sz}" font-weight="{b}" text-anchor="{anchor}">{t}</text>')
-def geom(q,x,y,k,col,st=ink,w=1.7):
- pts=' '.join('%.2f,%.2f'%(x+k*a,y-k*b) for a,b in sample(q))
+def poly(q,col,st=ink,w=1.6):
+ pts=' '.join('%.2f,%.2f'%(a,b) for a,b in q)
  g.append(f'<polygon points="{pts}" fill="{col}" stroke="{st}" stroke-width="{w}" stroke-linejoin="round"/>')
-def circ(x,y,r,c):
- g.append(f'<circle cx="{x}" cy="{y}" r="{r}" fill="{c}"/>')
-def dim(x1,x2,y,t):
- line(x1,y,x2,y)
- for x in [x1,x2]:line(x,y-5,x,y+5)
- txt((x1+x2)/2,y-9,t,15,muted,600,'middle')
 def title(x,y,t):txt(x,y,t,16,teal,700)
-txt(38,51,'Alpine Express',32,ink,700);txt(294,50,'Cane guides and chair hook',22)
-txt(1163,49,'REV C    /    mm',16,teal,700,'end')
-line(38,72,1162,72);line(738,98,738,702,1,'#b1c6c7')
-title(38,114,'01    TOWER   /   END VIEW')
-x=387;z=251;k=3.08
-# Show the carrier panel as a partial elevation.
-geom([(-26,-36),(26,-36),(23,12),(-23,12)],x,z,k,'#a7d8c9')
-geom(rect(8,16),x,z+28*k,k,'#61af9f')
-geom(candy(),x,z,k,peach)
-dim(x-k*100,x+k*100,153,'200 overall')
-for sign in [-1,1]:
- xx=x+sign*k*RUN;yy=z+(H+10-12-LEVEL)*k
- circ(xx,yy,k,ink)
- line(xx,yy,xx-sign*23,yy+61,1.4,ink)
- line(xx-sign*23,yy+61,xx-sign*54,yy+61,1.4,ink)
-txt(254,348,'Ø2 cord',16,ink,600,'middle')
-txt(520,348,'Ø2 cord',16,ink,600,'middle')
-txt(38,395,'The last 60° of each curl turns back up to retain the rope.',18)
-txt(38,424,'The taller tree panel carries the bar. The shorter panel clears the return.',16,muted)
-line(38,449,705,449,1,'#b1c6c7')
-title(38,482,'02    SINGLE ROPE   /   PLAN')
-xx=383;yy=610;k=1.06
-for sign in [-1,1]:
- x=xx+sign*170*k
- geom(rect(8,100),x,yy,k,'#a7d8c9')
- geom(rect(94,8),x,yy,k,'#a7d8c9')
- geom(rect(12,200),x,yy,k,peach)
- geom(end_path(),xx,yy,k*sign,ink,ink,.35)
-for sign in [-1,1]:
- line(xx-175*k,yy+sign*72*k,xx+175*k,yy+sign*72*k,2.8,ink)
-dim(xx-170*k,xx+170*k,573,'340 between trunks')
-txt(xx,614,'Pull to shuttle the chair',17,ink,600,'middle')
-line(xx-110*k,651,xx+110*k,651,2,teal)
-for sign in [-1,1]:
- for u in [-1,1]:line(xx+sign*110*k,651,xx+sign*(110*k-10),651+u*5,2,teal)
-geom(rect(62,26),xx,yy+72*k,k,'#efc575')
-geom(rect(8,43),xx,yy+72*k,k,peach)
-title(775,114,'03    CHAIR   /   SIDE VIEW')
-x=968;z=515;k=2.94
-geom(hook,x,z,k,peach)
-y=z-k*(LEVEL-SAG-SEAT_Z)
-circ(x,y,k,ink)
-line(x,y,1075,y,1.4,ink);txt(1084,y+6,'Ø2 cord',16,ink,600)
-line(x+20*k,z-74*k,1075,z-74*k,1.3,ink);txt(1084,z-74*k+6,'8 thick',16,ink,600)
-def box(a,b,w,h,col):geom(rect(w,h),x+k*a,z-k*b,k,col)
-box(0,-2,26,4,'#eabc77');box(11,13,4,26,'#eabc77')
-box(-2,9,22,18,'#e6eaeb')
-box(-15,17.5,4,69,'#ce884a');box(-15,-19,78,4,teal)
-line(x-16*k,z-36*k,812,z-36*k);txt(803,z-36*k+5,'Skier',16,ink,600,'end')
-line(x+10*k,z+9*k,1076,z+9*k);txt(1085,z+9*k+5,'Foot',16,ink,600)
-dim(x-54*k,x+24*k,609,'78 ski')
-txt(775,655,'The cane cradles the seat from below.',18)
-txt(775,686,'Lift it across by hand to switch runs.',16,muted)
+def dotp(x,y):
+ g.append(f'<circle cx="{x}" cy="{y}" r="3.5" fill="{ink}"/>')
+def label(p,x,y,t,side='start'):
+ e=x+(-9 if side=='start' else 9)
+ line(*p,e,y-6,1.5,ink);dotp(*p);txt(x,y,t,16,ink,600,side)
+# View from +X, -Y and above. Local origin is top center of the bench.
+def project(p):
+ x,y,z=p
+ return ox+k*(cos(a)*x+sin(a)*y),oy+k*(sin(b)*(sin(a)*x-cos(a)*y)-cos(b)*z)
+def solid(q,o,u,v,d,colors):
+ p=sample(q);normal=cross(u,v)
+ eye=(sin(a)*cos(b),-cos(a)*cos(b),sin(b))
+ P=[add(o,add(mul(u,x),mul(v,y))) for x,y in p]
+ F=[add(x,mul(normal,d)) for x in P]
+ # front-facing edge bands with exact silhouette breaks
+ visible=[dot(cross(sub(y,x),normal),eye)>1e-7 for x,y in zip(P,P[1:]+P[:1])]
+ start=visible.index(False);run=[]
+ for j in range(1,len(P)+1):
+  i=(start+j)%len(P)
+  if visible[i]:
+   if not run:run.append(i)
+   run.append((i+1)%len(P))
+  elif run:
+   poly([project(P[t]) for t in run]+[project(F[t]) for t in run[::-1]],colors[1])
+   run=[]
+ poly([project(x) for x in (F if dot(normal,eye)>0 else P)],colors[0])
+cookie=('#f8c477','#b87938');ginger=('#ed914c','#bd632f');mint=('#91cdbb','#4c9a91');cane=('#f47b66','#b6483c');blue=('#559fbe','#245673')
+def skier(separate=False):
+ dy=12 if separate else 0;dx=20 if separate else 0
+ for side in [1,-1]:
+  yy=side*(8+dy)
+  solid(ski,(23+dx,yy,-26-(14 if separate else 0)),X,Y,4,blue)
+ solid(seat,(0,0,-4),Y,(-1,0,0),4,mint)
+ solid(seat,(-13,0,13),Y,Z,4,mint)
+ solid(torso,(-9,0,38 if separate else 0),Y,Z,6,cookie)
+ for side in [1,-1]:
+  solid(leg,(dx,side*(8+dy)+3.5,7 if separate else 0),X,Z,7,ginger)
+def arrow(p,q):
+ x,y=p;u,v=q;line(x,y,u,v,2.3,teal)
+ for s in [-1,1]:line(u,v,u-13*cos(.32)+s*5*sin(.32),v-13*sin(.32)-s*5*cos(.32),2.3,teal)
+txt(40,50,'Alpine Express',31,ink,700);txt(294,50,'Seated skier',23)
+txt(1279,49,'REV D    /    mm',16,teal,700,'end')
+line(40,73,1280,73);line(640,98,640,775,1,'#b1c6c7')
+title(40,113,'01    CHAIR   /   ASSEMBLED')
+a=.81;b=.32;ox=281;oy=558;k=3.53
+rope=LEVEL-SAG-SEAT_Z
+base=-SX
+def coord(x):return project((x+base,-SY,rope+max(abs(x)-4,0)*SAG/160))
+line(*coord(-49),*coord(0),6,ink)
+solid(hook,(-4-SX,-SY,0),Y,Z,8,cane)
+line(*coord(0),*coord(4),6,ink);line(*coord(4),*coord(93),6,ink)
+skier()
+label(project((8,37,76)),499,295,'Side cane')
+label(project((-9,-28,22)),145,382,'Backrest','end')
+arrow((424,511),(558,555))
+txt(40,755,'Skis and seat face right along the rope.',20,ink,600)
+title(675,113,'02    RIDER   /   EXPLODED')
+a=.86;b=.31;ox=895;oy=460;k=3.38
+skier(True)
+label(project((-3,6,77)),1098,190,'Head + torso')
+label(project((32,23.5,14)),1140,366,'2 bent legs')
+label(project((53,24,-36)),1170,548,'2 skis')
+line(674,681,1278,681,1,'#b1c6c7')
+txt(675,715,'Each hip has a 7 × 10 mm icing face.',19,ink,600)
+txt(675,745,'Set the thighs on the seat, 16 mm apart on center.',17,muted)
+txt(675,770,'Ice the flat soles to the skis once the hips hold.',17,muted)
 g.append('</svg>')
-Path('Review-C.svg').write_text(''.join(g))
+Path('Review-D.svg').write_text(''.join(g))

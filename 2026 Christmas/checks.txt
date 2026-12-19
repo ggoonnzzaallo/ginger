@@ -1,4 +1,4 @@
-OpenCascade STEP reimport. Body name, maximum bbox error in mm, volume ratio to chord approximation, validity. No positive solid intersections above 0.0001 mm³ at center.
+STEP import via OpenCascade. Each row gives body name, max bounding-box error (mm), volume ratio to chord approximation and solid validity. No pairwise solid overlap over 0.0001 mm³ in centered pose.
 L Snow base 0.0 1.0003 valid True
 L Fir A top slot 0.0 1.0 valid True
 L Fir B bottom slot 0.0 1.0 valid True
@@ -13,10 +13,11 @@ Front cord 0.0 1.0 valid True
 Rear cord 0.0 1.0 valid True
 Seat 0.0 1.0 valid True
 Backrest 0.0 1.0 valid True
-Marshmallow spacer 0.0 1.0 valid True
-Gingerbread skier 0.0 1.0 valid True
-Ski -1 0.0 1.0 valid True
-Ski 1 0.0 1.0 valid True
+Head and torso 0.0 1.0 valid True
+Near leg 0.0 1.0 valid True
+Near ski 0.0 1.0 valid True
+Far leg 0.0 1.0 valid True
+Far ski 0.0 1.0 valid True
 Load-bearing cane 0.0 1.0001 valid True
 L Cord return to L Fir A top slot 9.6077 mm
 L Cord return to L Fir B bottom slot 2.0 mm
@@ -25,16 +26,40 @@ Front cord to Load-bearing cane 0.0 mm
 Seat to Load-bearing cane 0.0 mm
 Seat to Backrest 0.0 mm
 L Fir B bottom slot to L Double cane 0.0 mm
+Near leg to Seat 0.0 mm
+Near leg to Head and torso 0.0 mm
+Near leg to Near ski 0.0 mm
+Far leg to Seat 0.0 mm
+Far leg to Head and torso 0.0 mm
+Far leg to Far ski 0.0 mm
+Head and torso to Seat 0.0 mm
+Head and torso to Backrest 0.0 mm
+Seat 6448 [ -4.    -7.   128.63]
+Backrest 6448 [-15.    -7.   143.63]
+Head and torso 9919 [-10.    -7.   154.63]
+Near leg 3839 [ 12.91 -15.   127.79]
+Near ski 3072 [ 18.58 -15.   106.63]
+Far leg 3839 [ 12.91   1.   127.79]
+Far ski 3072 [ 18.58   1.   106.63]
+Load-bearing cane 22808 [  0.    10.48 182.16]
+Uniform-density assembly, volume in mm^3 59444 CG relative to rope centerline X/Y and absolute Z [-1.4200e-01 -2.9300e-01  1.5275e+02]
+Near leg to Seat 0.0 mm
+Near leg to Load-bearing cane 4.0 mm
+Far leg to Seat 0.0 mm
+Far leg to Load-bearing cane 4.0 mm
+Near ski distance to right tree B at X = 110 mm 37.92 mm
+Far ski distance to right tree B at X = 110 mm 23.44 mm
 01-Base.dxf 1 closed profiles
 02-Tree-A.dxf 1 closed profiles
 03-Tree-B.dxf 1 closed profiles
 04-Double-cane.dxf 1 closed profiles
 05-Seat-back.dxf 1 closed profiles
-06-Skier.dxf 1 closed profiles
+06-Head-torso.dxf 1 closed profiles
 07-Ski.dxf 1 closed profiles
 08-Chair-hook.dxf 1 closed profiles
+09-Bent-leg.dxf 1 closed profiles
 221 chair positions checked at 1 mm spacing, X = -110 to +110.
-Front sloping lengths sum to 328.00 mm. Drop at either limit 26.70 mm.
-Rigid XYZ translation only. No automatic turns or force simulation.
-Rope level 268.61, centered seat 130.65, centered drop 36.00.
+Minimum bounding-box separation to fixed parts at sampled positions 2.9 mm (108, 'Far ski', 'R Fir B bottom slot')
+Sloping lengths sum to 328.00 mm. Drop at either limit 26.70 mm.
+Translation only. No slip, turns, free swing or force simulation.
 Viewer JS geometry and travel OK

@@ -12,7 +12,7 @@ from OCP.BRepMesh import BRepMesh_IncrementalMesh
 from OCP.TopLoc import TopLoc_Location
 from OCP.BRep import BRep_Tool
 import numpy as np,json,base64
-reader=STEPControl_Reader();reader.ReadFile('export/Alpine-C.step');reader.TransferRoots()
+reader=STEPControl_Reader();reader.ReadFile('export/Alpine-D.step');reader.TransferRoots()
 S=reader.OneShape()
 def subs(p,t):
  it=TopExp_Explorer(p,t)
@@ -65,3 +65,30 @@ assert checkdist('Front cord','Load-bearing cane')<1e-5
 assert checkdist('Seat','Load-bearing cane')<1e-5
 assert checkdist('Seat','Backrest')<1e-5
 assert checkdist('L Fir B bottom slot','L Double cane')<1e-5
+for k in ('Near','Far'):
+ for n in ('Seat','Head and torso',k+' ski'):
+  assert checkdist(k+' leg',n)<1e-5
+for n in ('Seat','Backrest'):assert checkdist('Head and torso',n)<1e-5
+mass=0;mom=np.zeros(3)
+for name,group,*_ in output:
+ if group!='chair':continue
+ p=mesh[name];g=GProp_GProps();BRepGProp.VolumeProperties_s(p,g)
+ r=np.array(g.CentreOfMass().Coord())-[0,-72,0]
+ print(name,round(g.Mass()),np.round(r,2))
+ mom+=r*g.Mass();mass+=g.Mass()
+print('Uniform-density assembly, volume in mm^3',round(mass),'CG relative to rope centerline X/Y and absolute Z',np.round(mom/mass,3))
+assert abs(mom[0]/mass)<1 and abs(mom[1]/mass)<1
+for k in ('Near','Far'):
+ assert checkdist(k+' leg','Seat')<1e-5
+ assert checkdist(k+' leg','Load-bearing cane')>0.1
+# Closest approach at the right end where both forward ski tips reach the tower.
+from OCP.gp import gp_Trsf, gp_Vec
+from alpine import SAG, HALF
+import math
+dz=SAG*(1-math.sqrt(1-110**2/((HALF-10)**2+SAG**2)))
+tf=gp_Trsf();tf.SetTranslation(gp_Vec(110,0,dz))
+for label in ('Near ski','Far ski'):
+ p=mesh[label].Moved(TopLoc_Location(tf))
+ d=BRepExtrema_DistShapeShape(p,mesh['R Fir B bottom slot']).Value()
+ print(label,'distance to right tree B at X = 110 mm',round(d,2),'mm')
+ assert d>0

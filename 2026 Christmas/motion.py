@@ -1,22 +1,24 @@
-"""Rev C nominal shuttle. Millimetres. No dynamics, slip or material assumptions."""
+"""Rev D nominal shuttle in mm. Chair always faces +X, including on reverse."""
 import json, math
 from alpine import SPAN, SAG, HALF, LEVEL, RUN, SEAT_Z
 items=json.load(open('export/manifest.json'))
-c=[p for p in items if p['group']=='chair']
+moving=[p for p in items if p['group']=='chair']
+fixed=[p for p in items if p['group'] in ('base','firA','firB','bar')]
 travel=110
-half=HALF-10
-a=math.hypot(half,SAG)
+a=math.hypot(HALF-10,SAG)
+nearest=1e6
 for x in range(-travel,travel+1):
  drop=SAG*math.sqrt(1-(x/a)**2)
- legs=math.hypot(half+x,drop)+math.hypot(half-x,drop)
+ legs=math.hypot(HALF-10+x,drop)+math.hypot(HALF-10-x,drop)
  assert abs(legs-2*a)<1e-8
- for obj in c:
-  lo,hi=obj['box'][:3],obj['box'][3:]
-  # Every rigid cookie remains in front of A and on the inboard side of B and its cap.
-  assert hi[1] < -4 and hi[2]+SAG-drop < LEVEL+13
-  assert max(abs(lo[0]+x),abs(hi[0]+x)) < HALF-6
-  assert lo[2]+SAG-drop>10
+ for obj in moving:
+  p=[v+s for v,s in zip(obj['box'],[x,0,SAG-drop]*2)]
+  for station in fixed:
+   q=station['box']
+   sep=math.sqrt(sum(max(0,p[i]-q[i+3],q[i]-p[i+3])**2 for i in range(3)))
+   if sep<nearest:nearest=sep;pair=(x,obj['name'],station['name'])
+   assert sep>0,(x,obj['name'],station['name'])
 print('221 chair positions checked at 1 mm spacing, X = -110 to +110.')
-print('Front sloping lengths sum to %.2f mm. Drop at either limit %.2f mm.'%(2*a,drop))
-print('Rigid XYZ translation only. No automatic turns or force simulation.')
-print('Rope level %.2f, centered seat %.2f, centered drop %.2f.'%(LEVEL,SEAT_Z,SAG))
+print('Minimum bounding-box separation to fixed parts at sampled positions',round(nearest,2),'mm',pair)
+print('Sloping lengths sum to %.2f mm. Drop at either limit %.2f mm.'%(2*a,drop))
+print('Translation only. No slip, turns, free swing or force simulation.')
