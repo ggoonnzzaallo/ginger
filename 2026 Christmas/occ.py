@@ -12,7 +12,7 @@ from OCP.BRepMesh import BRepMesh_IncrementalMesh
 from OCP.TopLoc import TopLoc_Location
 from OCP.BRep import BRep_Tool
 import numpy as np,json,base64
-reader=STEPControl_Reader();reader.ReadFile('export/Alpine-F.step');reader.TransferRoots()
+reader=STEPControl_Reader();reader.ReadFile('export/Alpine-G.step');reader.TransferRoots()
 S=reader.OneShape()
 def subs(p,t):
  it=TopExp_Explorer(p,t)
@@ -69,11 +69,18 @@ for k in ('Near','Far'):
  for n in ('Seat','Head and torso',k+' ski'):
   assert checkdist(k+' leg',n)<1e-5
 for n in ('Seat','Backrest'):assert checkdist('Head and torso',n)<1e-5
+from alpine import PARK, DROP, T
+assert checkdist('Rear cord','Return Load-bearing cane')<1e-5
+assert checkdist('Rear cord','R Double cane')<1e-5
+assert len(mesh)==28
+for n in list(mesh):
+ if n.startswith('Return '):
+  assert abs(vol(mesh[n])-vol(mesh[n[7:]]))<1e-5
 mass=0;mom=np.zeros(3)
 for name,group,*_ in output:
  if group!='chair':continue
  p=mesh[name];g=GProp_GProps();BRepGProp.VolumeProperties_s(p,g)
- r=np.array(g.CentreOfMass().Coord())-[0,-72,0]
+ r=np.array(g.CentreOfMass().Coord())-[PARK,-72,0]
  print(name,round(g.Mass()),np.round(r,2))
  mom+=r*g.Mass();mass+=g.Mass()
 print('Uniform-density assembly, volume in mm^3',round(mass),'CG relative to rope centerline X/Y and absolute Z',np.round(mom/mass,3))
@@ -86,8 +93,8 @@ for k in ('Near','Far'):
 from OCP.gp import gp_Trsf, gp_Vec
 from alpine import SAG, HALF
 import math
-dz=SAG*(1-math.sqrt(1-140**2/((HALF-10)**2+SAG**2)))
-tf=gp_Trsf();tf.SetTranslation(gp_Vec(140,0,dz))
+dz=DROP-SAG*math.sqrt(1-140**2/((HALF-6-T/2)**2+SAG**2))
+tf=gp_Trsf();tf.SetTranslation(gp_Vec(140-PARK,0,dz))
 for label in ('Near ski','Far ski'):
  p=mesh[label].Moved(TopLoc_Location(tf))
  d=BRepExtrema_DistShapeShape(p,mesh['R Fir B bottom slot']).Value()
@@ -111,7 +118,7 @@ for side in ('L','R'):
   for d in (limit+.5,-limit-.5):
    assert overlap(shift(key,**{axis:d}),fixed)>1
   print(side,'bar drops in along Z and is captured along',axis,'with',limit,'mm per side.')
-assert abs(TANGENT-(33+SY)-3)<1e-6
+assert abs(TANGENT-(27+SY)-3)<1e-6
 cane=mesh['Load-bearing cane']
 assert overlap(shift(mesh['Seat'],y=2.99),cane)<1.e-4
 assert overlap(shift(mesh['Seat'],y=4),cane)>0.01
@@ -125,3 +132,6 @@ for side in ('Near','Far'):
  print(side,'shin fits by vertical insertion and locates laterally.')
  assert checkdist(side+' ski','Load-bearing cane')>.1
 assert checkdist('Head and torso','Load-bearing cane')>2
+
+print('Uniced hanging volume per pair in cm^3',round(mass/500,2))
+print('Estimated volume change per chair vs F in percent',round((mass/86660-1)*100,1))

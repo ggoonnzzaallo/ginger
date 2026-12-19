@@ -1,12 +1,12 @@
 # Christmas 2026 · Design decisions
 
-## F · One-piece hanger, two-axis tower joint and a single dough thickness
+## G · Two compact chairs
 
-- Raise A from 248 to 292 mm above the base. The 12 mm open slot captures both panel B and the bar across their thickness. B keeps the tongue from sliding along the bar. Increase the key pocket to 24 × 15 mm for icing clearance. Keep the 17 to 13 mm taper. The return cord bends around A.
-- Use a single 8 mm target throughout, including the bar, bench, skis and rider. The bar is thinner through its depth than E. The hanger has no overhead splice. Check both with real cookies before committing to molds.
-- Return to a far-side hanger. Keep the 35° curl, R6 inside corner and 3 mm extra landing. The hook and foot bake in one plane. The complete hanging assembly drops from roughly 16.7 to 15.3 cm tall.
-- Add a scalloped back, rounded seat and two 12 mm slots at 22 mm pitch. The first trial left a gap under the thighs at 9 and 10 mm. Moving the pocket roots forward kept a landing under the hips. Thigh reach to the inside shin is now 12 mm versus 20 mm in E. The boot drop is 20 mm versus 22 mm.
-- Move the tree centers from 40 to 46 cm. Reduce the bases from Ø20 to Ø15 cm. Branches project roughly 6.3 cm from center. The actual trunk foot is 5.2 cm wide. Test the smaller bases under load before adding tension.
-- Keep the skier facing along the line and retain a hand-reversed shuttle. The stationary curls prevent automatic passage of a rigid hook.
+- Keep the crossed tree panels, two-axis lock, 15 cm bases, 46 cm span and single rope from [Rev F](archive/F-side/README.md).
+- Keep one continuous flat hanger. Shorten it from 141.5 to 107 mm. Widen the upright and crook from 9 to 16 mm. Two circular arcs meet at the top above the rope. Give the return a short inward curl with a rounded tip and wrap diagonal icing stripes around the bend.
+- Retain a short 9 mm shelf beneath the bench, widening toward the elbow outside the skis. The foot and the 8 mm dough thickness still need a bake and load trial.
+- A full-size chair with the heavier cane used about 94.3 cm³. Reducing the bench width from 66 to 54 mm, the torso height from 53 to 43 mm and the ski length from 78 mm in D and 68 mm in F to 56 mm brings the G assembly to 74.7 cm³. Keep the slots 12 mm wide and move them to 20 mm centers. The vertical boot drop stays at 20 mm for shelf clearance.
+- Rotate the rear chair 180° on the opposite strand and offset the two by 150 mm along the lift. The minimum separation of their bounding boxes over 281 samples is 53 mm. This assumes no swinging. The uniced center of mass is within 0.2 mm of the support in plan at 8 mm thickness.
+- The full pair increases hanging volume to 149.4 cm³. Load one at a time during the physical trial. Neither the loop nor the fixed guides positively drive the chair. Reverse at the ends.
 
-[Rev E and earlier decisions](archive/E-center/DECISIONS.md) · [Rev E drawing](archive/E-center/Review-E.svg) · [Rev D side hanger](archive/D-side/Review-D.svg)
+[Earlier decisions](archive/F-side/DECISIONS.md) · [Previous drawing](archive/F-side/Review-F.svg)

@@ -1,4 +1,4 @@
-"""Alpine Express F • editable mm model. Run python3 alpine.py. No dependencies."""
+"""Alpine Express G • editable mm model. Run python3 alpine.py. No dependencies."""
 from math import *
 import os, collections, json
 from pathlib import Path
@@ -13,12 +13,17 @@ HALF=SPAN/2
 LEVEL=H+T-12-sqrt(12**2-4**2)+1
 # Seat center relative to the overhead contact, estimated for uniform cookie density.
 SX=-0.5
-SY=-3.5
+SY=-6.5
 # The saddle stays flat until 3 mm past the far edge of the seat.
 EXTRA=3.
 FILLET=6.
-WEB=9.
-TURN=35.
+WEB=16.
+FOOT=9.
+LEFT_R=24.
+TOP=67.
+CURL_R=19.
+RETURN=2.
+TURN=17.
 TOWER_RISE=4.
 CROWN=27.       # half-width over the support
 KEY=20.         # integral tongue width
@@ -28,10 +33,12 @@ BOTTOM=3.       # slot depth allowance
 ROOT_R=3.
 BASE_R=75.
 FORK_H=H+12.
-BEND=33+SY+EXTRA+FILLET
+BEND=27+SY+EXTRA+FILLET
 ARM=BEND+WEB
-STEMZ=77.0
-SEAT_Z=T-8+LEVEL-SAG+1-sqrt(BEND**2-1)-STEMZ
+STEMZ=TOP-BEND
+PARK=-75.
+DROP=SAG*sqrt(1-PARK**2/((HALF-6-T/2)**2+SAG**2))
+SEAT_Z=T-8+LEVEL-DROP+1-sqrt(LEFT_R**2-1)-(TOP-LEFT_R)
 ROOT=Path('export'); ROOT.mkdir(exist_ok=True)
 X=(1,0,0);Y=(0,1,0);Z=(0,0,1)
 def add(a,b): return tuple(i+j for i,j in zip(a,b))
@@ -52,8 +59,8 @@ class Step:
   a=self.e("APPLICATION_CONTEXT('automotive design')")
   self.e("APPLICATION_PROTOCOL_DEFINITION('international standard','automotive_design',2000,"+a+")")
   p=self.e("PRODUCT_CONTEXT('',"+a+",'mechanical')")
-  q=self.e("PRODUCT('Alpine F','Alpine F','',("+p+"))")
-  f=self.e("PRODUCT_DEFINITION_FORMATION('F','',"+q+")")
+  q=self.e("PRODUCT('Alpine G','Alpine G','',("+p+"))")
+  f=self.e("PRODUCT_DEFINITION_FORMATION('G','',"+q+")")
   ctx=self.e("PRODUCT_DEFINITION_CONTEXT('part definition',"+a+",'design')")
   d=self.e("PRODUCT_DEFINITION('design','',"+f+","+ctx+")")
   self.pc,self.dc,self.parent=p,ctx,d
@@ -74,11 +81,11 @@ class Step:
  def write(self,path):
   e=self.e
   loc=self.axis((0,0,0),Z,X)
-  rep=e("SHAPE_REPRESENTATION('Alpine F',("+loc+"),"+self.ctx+")")
+  rep=e("SHAPE_REPRESENTATION('Alpine G',("+loc+"),"+self.ctx+")")
   e("SHAPE_DEFINITION_REPRESENTATION("+self.prod+","+rep+")")
   for i,(solid,key) in enumerate(zip(self.solids,self.names)):
    p=e("PRODUCT('"+key+"','"+key+"','',("+self.pc+"))")
-   f=e("PRODUCT_DEFINITION_FORMATION('F','',"+p+")")
+   f=e("PRODUCT_DEFINITION_FORMATION('G','',"+p+")")
    d=e("PRODUCT_DEFINITION('design','',"+f+","+self.dc+")")
    shape=e("PRODUCT_DEFINITION_SHAPE('','',"+d+")")
    orig=e("AXIS2_PLACEMENT_3D('',"+','.join([self.pt((0,0,0)),self.dr(Z),self.dr(X)])+")")
@@ -89,7 +96,7 @@ class Step:
    tf=e("ITEM_DEFINED_TRANSFORMATION('','',"+orig+","+loc+")")
    link=e("(REPRESENTATION_RELATIONSHIP('','',"+subrep+","+rep+")REPRESENTATION_RELATIONSHIP_WITH_TRANSFORMATION("+tf+")SHAPE_REPRESENTATION_RELATIONSHIP())")
    e("CONTEXT_DEPENDENT_SHAPE_REPRESENTATION("+link+","+rel+")")
-  path.write_text("ISO-10303-21;\nHEADER;\nFILE_DESCRIPTION(('Alpine F'),'2;1');\nFILE_NAME('Alpine-F.step','2026-12-19T12:00:00',('Alpine'),('Workshop'),'Alpine F','Python','');\nFILE_SCHEMA(('AUTOMOTIVE_DESIGN'));\nENDSEC;\nDATA;\n"+'\n'.join(self.lines)+"\nENDSEC;\nEND-ISO-10303-21;\n")
+  path.write_text("ISO-10303-21;\nHEADER;\nFILE_DESCRIPTION(('Alpine G'),'2;1');\nFILE_NAME('Alpine-G.step','2026-12-19T12:00:00',('Alpine'),('Workshop'),'Alpine G','Python','');\nFILE_SCHEMA(('AUTOMOTIVE_DESIGN'));\nENDSEC;\nDATA;\n"+'\n'.join(self.lines)+"\nENDSEC;\nEND-ISO-10303-21;\n")
  def solid(self,name,loops,o,u,v,h):
   # CCW outlines. Optional third coordinate is DXF bulge to next vertex.
   normal=unit(cross(u,v));dz=mul(normal,h);e=self.e;V={};F=[];counts=collections.Counter()
@@ -195,36 +202,43 @@ def candy():
          (-m,-25,g),(-m+25*c,-12.5,1),(-m+12*c,-6,-g),(-m,-12,-1)]
 # Unit axes on the rider: X forward, Y across the seat, Z upward.
 # Head, arms and torso stand upright against the backrest. Flat hip joint.
-torso=symround([(16,0,1.5),(16,10,2),(13,16,2),(23,10,3.5),(28,19,4),(17,28,4),(5,30,4),(13,38,4),(13,47,5),(7,53,5)])
-# One profile used twice. Each thigh sits on the bench and turns down at the knee.
-# The seat has two open-ended 12 mm pockets around the shins.
-# The 10 mm center tooth separates them. Set the thigh against the torso.
-LEG_PITCH=22
+torso=symround([(14,0,1.5),(14,8,2),(11,13,2),(19,8,3),(23,15,3.5),
+                (14,23,3),(4,24,3),(11,30,4),(11,38,4),(6,43,4)])
+# Keep full-size slot clearance and vertical space above skis.
+LEG_PITCH=20
 LEG_T=T
 HIP=-16+2*T
-SKI_CX=19+HIP
-leg=rounded([(0,0,0),(12,0,2.5),(12,-20,2),(27,-20,2),(27,-13,3),(22,-13,1.5),(22,10,5),(0,10,0)])
-ski=rounded([(-34,-5,2),(34,-5,4.9),(34,5,4.9),(-34,5,2)])
-# Local U is across bench and V points backward. Front edge X=18, rear X=-16.
-seat=rounded([(-33,-18,7),(-17,-18,2),(-17,-5,3),(-5,-5,3),(-5,-18,2),
-              (5,-18,2),(5,-5,3),(17,-5,3),(17,-18,2),(33,-18,7),(33,16,2),(-33,16,2)])
-# Scrolled shoulders and a low center crest leave room for the skier's head.
-back=symround([(31,0,1),(31,19,5),(36,31,6),(31,38,4),(24,38,4),
-               (19,28,5),(12,27,4),(5,31,4)])
-# One continuous transverse hanger. R6 and R15 share a bend center.
-TIP=SY-29
+SKI_CX=16+HIP
+leg=rounded([(0,0,0),(12,0,2.5),(12,-20,2),(25,-20,2),(25,-13,3),
+             (20,-13,1.5),(20,9,4),(0,9,0)])
+ski=rounded([(-28,-5,2),(28,-5,4.9),(28,5,4.9),(-28,5,2)])
+seat=rounded([(-27,-18,5),(-16,-18,2),(-16,-5,3),(-4,-5,3),(-4,-18,2),
+              (4,-18,2),(4,-5,3),(16,-5,3),(16,-18,2),(27,-18,5),(27,16,2),(-27,16,2)])
+back=symround([(25,0,1),(25,16,4),(30,25,5),(26,31,3),(20,31,3),
+               (16,23,4),(10,22,3),(4,25,3)])
+# Two tangent quarter circles give a compact crook with a shorter return.
+# The upper stem is 16 wide. Flare the foot outside the ski corridor.
+TIP=SY-10
 TANGENT=BEND-FILLET
 def chair_cane():
- a=radians(TURN)
- base=rounded([(TIP,-8-WEB,4.4),(ARM,-8-WEB,FILLET+WEB),(ARM,STEMZ,0),
+ g=tan(pi/8);a=radians(TURN);small=tan(a/4)
+ base=rounded([(TIP,-8-FOOT,4.4),(SY+17,-8-FOOT,7),
+               (SY+29,-8-WEB,7),(ARM,-8-WEB,16),(ARM,STEMZ,0),
                (BEND,STEMZ,0),(BEND,-8,FILLET),(TIP,-8,4.4)])
  i=base.index((ARM,STEMZ))
- return base[:i]+[(ARM,STEMZ,1),(-ARM,STEMZ,tan(a/4)),
-    (-ARM*cos(a),STEMZ-ARM*sin(a),1),(-BEND*cos(a),STEMZ-BEND*sin(a),-tan(a/4)),
-    (-BEND,STEMZ,-1)]+base[i+1:]
+ z=TOP-LEFT_R
+ cx=CURL_R-LEFT_R;cz=z-RETURN
+ def nose(r,b):return (cx-r*cos(a),cz-r*sin(a),b)
+ return base[:i]+[(ARM,STEMZ,g),(0,TOP+WEB,g),(-LEFT_R-WEB,z),
+   (-LEFT_R-WEB,cz,small),nose(CURL_R+WEB,1),nose(CURL_R,-small),
+   (-LEFT_R,cz),(-LEFT_R,z,-g),(0,TOP,-g)]+base[i+1:]
 hook=chair_cane()
 parts={};bodies=[];S=Step()
 def body(name,loops,o,u,v,h,group,key=None):
+ if group=='chair':
+  o=add(o,(PARK,0,0))
+  def halfturn(a):return (-a[0],-a[1],a[2])
+  body('Return '+name,loops,halfturn(o),halfturn(u),halfturn(v),h,'second')
  if key:parts[key]=loops
  dz=mul(unit(cross(u,v)),h)
  for q in loops:assert area(q)>0,name
@@ -257,10 +271,10 @@ def build():
   body(tag+' Double cane',[candy()],(cx-T/2,0,H+T-12),Y,Z,T,'bar','04-Double-cane')
   body(tag+' Cord return',[end_path()],(0,0,LEVEL-1),mul(X,sign),mul(Y,sign),2,'loop')
  # Four contiguous sections represent one unbroken length, including both turns.
- q=[(-HALF-5,0),(-HALF+6,0),(-T/2,-SAG),(T/2,-SAG),(HALF-6,0),(HALF+5,0)]
+ q=[(-HALF-5,0),(-HALF+6,0),(PARK-T/2,-DROP),(PARK+T/2,-DROP),(HALF-6,0),(HALF+5,0)]
  ribbon=[(x,z-1) for x,z in q]+[(x,z+1) for x,z in reversed(q)]
  body('Front cord',[ribbon],(0,-RUN+1,LEVEL),X,Z,2,'front')
- body('Rear cord',[rect(SPAN+10,2)],(0,RUN,LEVEL-1),X,Y,2,'loop')
+ body('Rear cord',[ribbon],(0,RUN-1,LEVEL),mul(X,-1),Z,2,'rear')
  cy=-RUN+SY;cz=SEAT_Z
  body('Seat',[seat],(SX,cy,cz-T),Y,(-1,0,0),T,'chair','05-Seat')
  body('Backrest',[back],(SX-16,cy,cz),Y,Z,T,'chair','10-Sleigh-back')
@@ -270,10 +284,10 @@ def build():
   body(label+' leg',[leg],(SX+HIP,yy+LEG_T/2,cz),X,Z,LEG_T,'chair','09-Bent-leg')
   body(label+' ski',[ski],(SX+SKI_CX,yy,cz-20-T),X,Y,T,'chair','07-Ski')
  body('Load-bearing cane',[hook],(-T/2,-RUN,cz+8-T),Y,Z,T,'chair','08-Chair-hook')
- S.write(ROOT/'Alpine-F.step')
+ S.write(ROOT/'Alpine-G.step')
  for key,loops in parts.items():dxf(ROOT/(key+'.dxf'),loops)
  (ROOT/'manifest.json').write_text(json.dumps(bodies,indent=1))
- L=SPAN+10+2*(2*(RUN-2)+2*pi)+22+T+2*hypot(HALF-6-T/2,SAG)
+ L=2*(2*(RUN-2)+2*pi)+2*(22+T+2*hypot(HALF-6-T/2,SAG))
  L+=4*(hypot(RETURN_X-7,RUN_IN-RUN_OUT)-(RUN_IN-RUN_OUT))
  print(len(bodies),'bodies,',len(parts),'profiles, nominal cord centerline',round(L,2))
  print('Station level, seat height',LEVEL,SEAT_Z)

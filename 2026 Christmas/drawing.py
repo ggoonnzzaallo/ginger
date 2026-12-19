@@ -22,7 +22,7 @@ def dim(a,b,c,d,label,w=106):
  X=(x+u)/2;Y=(y+v)/2
  s.append(f'<rect x="{X-w/2}" y="{Y-17}" width="{w}" height="34" rx="7" fill="{paper}"/>')
  txt(X,Y+8,label,25,green,700,'middle')
-palette=dict(firA='178371',firB='78c8ab',bar='ed5846',base='d3e3ed',loop='213b4a',front='213b4a',chair='61b7a9')
+palette=dict(rear='213b4a',second='61b7a9',firA='178371',firB='78c8ab',bar='ed5846',base='d3e3ed',loop='213b4a',front='213b4a',chair='61b7a9')
 def view(mode,x0,y0,w,h,center,scale,a,b):
  global P
  R=np.array([[cos(a),sin(a),0],[sin(b)*sin(a),-sin(b)*cos(a),-cos(b)],[sin(a)*cos(b),-cos(a)*cos(b),sin(b)]])
@@ -61,9 +61,18 @@ def view(mode,x0,y0,w,h,center,scale,a,b):
    if not len(r):continue
    pts=(r+y1,c+x1);z[pts]=Z[r,c];part[pts]=idx;normals[pts]=norm
    value=rgb
-   if group=='bar' or name.startswith('Load-'):
+   if group=='bar' or 'Load-' in name:
     vec=V[F[j]];U=vec[0]+p[r,c,None]*(vec[1]-vec[0])+q[r,c,None]*(vec[2]-vec[0])
     phase=(U[:,1]+.58*U[:,2]) if group=='bar' else U[:,2]-.61*U[:,1]
+    if 'Load-' in name:
+     u=U[:,1]*(1 if group=='chair' else -1)+72
+     altitude=U[:,2]-152.55077
+     # Wrap stripes around both tangent quarters of the crook.
+     right=37.5*np.arctan2(altitude-37.5,u)+.58*(np.hypot(u,altitude-37.5)-37.5)
+     left=37.5*pi/2+32*np.arctan2(-u,altitude-43)+.58*(np.hypot(u,altitude-43)-32)
+     phase=np.where(u>=0,np.where(altitude>=37.5,right,altitude-37.5+.58*(u-37.5)),
+                    np.where(altitude>=43,left,(37.5+32)*pi/2+43-altitude+.58*(-u-32)))
+     phase=np.where((altitude<1)&(u<30),u*.92-.55*altitude-64,phase)
     f=(phase+1)%17
     value=np.where(((f<6)|((f>8)&(f<9.4)))[:,None],[255,248,225],rgb)
    shade=.79+np.dot(norm,[-.12,-.27,.21])
@@ -78,24 +87,24 @@ def view(mode,x0,y0,w,h,center,scale,a,b):
  out=io.BytesIO();Image.fromarray(pix).save(out,format='PNG')
  s.append(f'<image x="{x0}" y="{y0}" width="{w}" height="{h}" xlink:href="data:image/png;base64,'+base64.b64encode(out.getvalue()).decode()+'"/>')
 txt(52,62,'Alpine Express',40,ink,700)
-txt(386,60,'Gingerbread chairlift',26,grey)
-txt(1388,58,'REV F    /    CENTIMETERS',18,green,700,'end')
+txt(386,60,'Two chairs on one loop',26,grey)
+txt(1388,58,'REV G    /    CENTIMETERS',18,green,700,'end')
 line(52,89,1388,89)
-view(0,105,110,1270,780,[0,0,153],1.84,.44,.21)
+view(0,105,110,1270,780,[0,0,153],1.89,.59,.175)
 dim([-230,0,341],[230,0,341],[-230,0,305],[230,0,305],'46 cm centers',192)
 dim([-305,0,-42],[305,0,-42],[-305,0,4],[305,0,4],'61 cm overall',183)
 dim([-362,0,0],[-362,0,305],[-230,0,0],[-230,0,305],'30.5 cm',118)
 txt(54,963,'Ø15 cm bases',24,ink,700)
-txt(405,963,'22 cm deep',24,ink,700)
+txt(405,963,'22.4 cm deep',24,ink,700)
 txt(727,963,'20 cm crossbars',24,ink,700)
 txt(1386,963,'0.8 cm cookie thickness',24,ink,700,'end')
 line(52,994,1388,994)
 for x,title in [(52,'01   /   TWO-AXIS LOCK'),(527,'02   /   SINGLE CANE'),(996,'03   /   LEG LOCATORS')]:txt(x,1038,title,20,green,700)
 view(1,42,1056,440,336,[-230,0,290],1.98,1.02,.35)
-view(2,504,1056,430,336,[4,-76,151],1.82,1.11,.27)
-view(3,970,1056,425,336,[0,-76,121],3.95,1.31,.74)
+view(2,504,1056,430,336,[-73,-75,180],2.46,1.29,.24)
+view(3,970,1056,425,336,[-75,-78,172],4.27,1.31,.74)
 for x in [494,956]:line(x,1019,x,1498,'#c0d4d0')
-for x,top,bot in [(52,'The fork traps the bar front to back.','The key stops sideways movement.'),(527,'15.3 cm from hook to skis.','The foot curves under the seat.'),(996,'1.2 cm slots on 2.2 cm centers.','Drop the legs in and ice the hips.')]:
+for x,top,bot in [(52,'The fork traps the bar front to back.','The key stops sideways movement.'),(527,'11.1 cm from hook to skis.','The foot curves under the seat.'),(996,'1.2 cm slots on 2 cm centers.','Drop the legs in and ice the hips.')]:
  txt(x,1444,top,21,ink,600);txt(x,1479,bot,21,grey)
 s.append('</svg>')
-Path('Review-F.svg').write_text(''.join(s))
+Path('Review-G.svg').write_text(''.join(s))
