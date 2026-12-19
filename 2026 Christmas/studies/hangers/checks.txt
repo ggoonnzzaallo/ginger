@@ -1,0 +1,648 @@
+A.log
+A offset -7.3 lean 15.423448753785731 hanger volume 24707
+28 bodies, 10 profiles, nominal cord centerline 1275.97
+Station level, seat height 265.68629150101526 141.58565219224857
+L Snow base 0.0 1.0003 valid True
+L Fir A top slot 0.0 1.0 valid True
+L Fir B bottom slot 0.0 1.0 valid True
+L Double cane 0.0 1.0001 valid True
+L Cord return 0.0 1.0 valid True
+R Snow base 0.0 1.0003 valid True
+R Fir A top slot 0.0 1.0 valid True
+R Fir B bottom slot 0.0 1.0 valid True
+R Double cane 0.0 1.0001 valid True
+R Cord return 0.0 1.0 valid True
+Front cord 0.0 1.0 valid True
+Rear cord 0.0 1.0 valid True
+Return Seat 0.0 1.0 valid True
+Seat 0.0 1.0 valid True
+Return Backrest 0.0 1.0 valid True
+Backrest 0.0 1.0 valid True
+Return Head and torso 0.0 1.0 valid True
+Head and torso 0.0 1.0 valid True
+Return Near leg 0.0 1.0 valid True
+Near leg 0.0 1.0 valid True
+Return Near ski 0.0 1.0 valid True
+Near ski 0.0 1.0 valid True
+Return Far leg 0.0 1.0 valid True
+Far leg 0.0 1.0 valid True
+Return Far ski 0.0 1.0 valid True
+Far ski 0.0 1.0 valid True
+Return Load-bearing cane 0.0 1.0001 valid True
+Load-bearing cane 0.0 1.0001 valid True
+L Cord return to L Fir A top slot 2.9255 mm
+L Cord return to L Fir B bottom slot 15.5031 mm
+Front cord to L Double cane 0.0 mm
+Front cord to Load-bearing cane 0.0 mm
+Seat to Load-bearing cane 0.0 mm
+Seat to Backrest 0.0 mm
+L Fir B bottom slot to L Double cane 0.0 mm
+Near leg to Seat 0.0 mm
+Near leg to Head and torso 0.0 mm
+Near leg to Near ski 0.0 mm
+Far leg to Seat 0.0 mm
+Far leg to Head and torso 0.0 mm
+Far leg to Far ski 0.0 mm
+Head and torso to Seat 0.0 mm
+Head and torso to Backrest 0.0 mm
+Rear cord to Return Load-bearing cane 0.0 mm
+Rear cord to R Double cane 0.0 mm
+Seat 12127 [ -1.77  -7.3  137.59]
+Backrest 10840 [-12.5   -7.3  155.22]
+Head and torso 9526 [ -4.5   -7.3  160.45]
+Near leg 2958 [ 13.1  -17.3  137.96]
+Near ski 4384 [ 15.08 -17.3  117.59]
+Far leg 2958 [ 13.1    2.7  137.96]
+Far ski 4384 [ 15.08   2.7  117.59]
+Load-bearing cane 24709 [  0.    13.88 178.77]
+Uniform-density assembly, volume in mm^3 71886 CG relative to rope centerline X/Y and absolute Z [ 1.38000e-01 -2.10000e-02  1.55021e+02]
+Near leg to Seat 0.0 mm
+Near leg to Load-bearing cane 7.5 mm
+Far leg to Seat 0.0 mm
+Far leg to Load-bearing cane 7.5 mm
+Near ski distance to right tree B at X = 140 mm 58.88 mm
+Far ski distance to right tree B at X = 140 mm 47.65 mm
+L bar drops in along Z and is captured along y with 2 mm per side.
+L bar drops in along Z and is captured along x with 2.0 mm per side.
+R bar drops in along Z and is captured along y with 2 mm per side.
+R bar drops in along Z and is captured along x with 2.0 mm per side.
+3 mm extra flat before the R6 bend.
+Near shin fits by vertical insertion and locates laterally.
+Near ski to Load-bearing cane 3.0 mm
+Far shin fits by vertical insertion and locates laterally.
+Far ski to Load-bearing cane 3.0 mm
+Head and torso to Load-bearing cane 7.9451 mm
+Uniced hanging volume per pair in cm^3 143.77
+Estimated volume change per chair vs F in percent -17.0
+281 paired positions checked, front X = -140 to +140 mm and rear X = -front X.
+Minimum box clearance to fixed parts 32.22 mm (-140, 'Return Load-bearing cane', 'R Fir A top slot')
+Minimum box clearance between chairs 53.35 mm
+Sloped length per run 451.22 mm. Drop at either limit 39.21 mm.
+Translation only. No slip, turns, free swing or force simulation.
+A7.log
+A offset -7.3 lean 15.423448753785731 hanger volume 24707
+28 bodies, 10 profiles, nominal cord centerline 1275.92
+Station level, seat height 264.68629150101526 139.57303277626983
+L Snow base 0.0 1.0003 valid True
+L Fir A top slot 0.0 1.0 valid True
+L Fir B bottom slot 0.0 1.0 valid True
+L Double cane 0.0 1.0001 valid True
+L Cord return 0.0 1.0 valid True
+R Snow base 0.0 1.0003 valid True
+R Fir A top slot 0.0 1.0 valid True
+R Fir B bottom slot 0.0 1.0 valid True
+R Double cane 0.0 1.0001 valid True
+R Cord return 0.0 1.0 valid True
+Front cord 0.0 1.0 valid True
+Rear cord 0.0 1.0 valid True
+Return Seat 0.0 1.0 valid True
+Seat 0.0 1.0 valid True
+Return Backrest 0.0 1.0 valid True
+Backrest 0.0 1.0 valid True
+Return Head and torso 0.0 1.0 valid True
+Head and torso 0.0 1.0 valid True
+Return Near leg 0.0 1.0 valid True
+Near leg 0.0 1.0 valid True
+Return Near ski 0.0 1.0 valid True
+Near ski 0.0 1.0 valid True
+Return Far leg 0.0 1.0 valid True
+Far leg 0.0 1.0 valid True
+Return Far ski 0.0 1.0 valid True
+Far ski 0.0 1.0 valid True
+Return Load-bearing cane 0.0 1.0001 valid True
+Load-bearing cane 0.0 1.0001 valid True
+L Cord return to L Fir A top slot 2.9255 mm
+L Cord return to L Fir B bottom slot 15.9605 mm
+Front cord to L Double cane 0.0 mm
+Front cord to Load-bearing cane 0.0 mm
+Seat to Load-bearing cane 0.0 mm
+Seat to Backrest 0.0 mm
+L Fir B bottom slot to L Double cane 0.0 mm
+Near leg to Seat 0.0 mm
+Near leg to Head and torso 0.0 mm
+Near leg to Near ski 0.0 mm
+Far leg to Seat 0.0 mm
+Far leg to Head and torso 0.0 mm
+Far leg to Far ski 0.0 mm
+Head and torso to Seat 0.0 mm
+Head and torso to Backrest 0.0 mm
+Rear cord to Return Load-bearing cane 0.0 mm
+Rear cord to R Double cane 0.0 mm
+Seat 10611 [ -1.77  -7.3  136.07]
+Backrest 9485 [-13.   -7.3 153.2]
+Head and torso 8335 [ -6.    -7.3  158.44]
+Near leg 2588 [ 11.1  -17.3  135.94]
+Near ski 3836 [ 13.08 -17.3  116.07]
+Far leg 2588 [ 11.1    2.7  135.94]
+Far ski 3836 [ 13.08   2.7  116.07]
+Load-bearing cane 21620 [  0.    13.88 177.76]
+Uniform-density assembly, volume in mm^3 62900 CG relative to rope centerline X/Y and absolute Z [-5.45000e-01 -2.10000e-02  1.53498e+02]
+Near leg to Seat 0.0 mm
+Near leg to Load-bearing cane 6.0 mm
+Far leg to Seat 0.0 mm
+Far leg to Load-bearing cane 6.0 mm
+Near ski distance to right tree B at X = 140 mm 60.77 mm
+Far ski distance to right tree B at X = 140 mm 49.92 mm
+L bar drops in along Z and is captured along y with 2 mm per side.
+L bar drops in along Z and is captured along x with 2.5 mm per side.
+R bar drops in along Z and is captured along y with 2 mm per side.
+R bar drops in along Z and is captured along x with 2.5 mm per side.
+3 mm extra flat before the R6 bend.
+Near shin fits by vertical insertion and locates laterally.
+Near ski to Load-bearing cane 4.0 mm
+Far shin fits by vertical insertion and locates laterally.
+Far ski to Load-bearing cane 4.0 mm
+Head and torso to Load-bearing cane 7.0 mm
+Uniced hanging volume per pair in cm^3 125.8
+Estimated volume change per chair vs F in percent -27.4
+281 paired positions checked, front X = -140 to +140 mm and rear X = -front X.
+Minimum box clearance to fixed parts 32.93 mm (-140, 'Return Load-bearing cane', 'R Fir A top slot')
+Minimum box clearance between chairs 53.35 mm
+Sloped length per run 452.20 mm. Drop at either limit 39.26 mm.
+Translation only. No slip, turns, free swing or force simulation.
+A9.log
+A offset -7.3 lean 15.423448753785731 hanger volume 24707
+28 bodies, 10 profiles, nominal cord centerline 1276.02
+Station level, seat height 266.68629150101526 143.598355682288
+L Snow base 0.0 1.0003 valid True
+L Fir A top slot 0.0 1.0 valid True
+L Fir B bottom slot 0.0 1.0 valid True
+L Double cane 0.0 1.0001 valid True
+L Cord return 0.0 1.0 valid True
+R Snow base 0.0 1.0003 valid True
+R Fir A top slot 0.0 1.0 valid True
+R Fir B bottom slot 0.0 1.0 valid True
+R Double cane 0.0 1.0001 valid True
+R Cord return 0.0 1.0 valid True
+Front cord 0.0 1.0 valid True
+Rear cord 0.0 1.0 valid True
+Return Seat 0.0 1.0 valid True
+Seat 0.0 1.0 valid True
+Return Backrest 0.0 1.0 valid True
+Backrest 0.0 1.0 valid True
+Return Head and torso 0.0 1.0 valid True
+Head and torso 0.0 1.0 valid True
+Return Near leg 0.0 1.0 valid True
+Near leg 0.0 1.0 valid True
+Return Near ski 0.0 1.0 valid True
+Near ski 0.0 1.0 valid True
+Return Far leg 0.0 1.0 valid True
+Far leg 0.0 1.0 valid True
+Return Far ski 0.0 1.0 valid True
+Far ski 0.0 1.0 valid True
+Return Load-bearing cane 0.0 1.0001 valid True
+Load-bearing cane 0.0 1.0001 valid True
+L Cord return to L Fir A top slot 2.9255 mm
+L Cord return to L Fir B bottom slot 15.0457 mm
+Front cord to L Double cane 0.0 mm
+Front cord to Load-bearing cane 0.0 mm
+Seat to Load-bearing cane 0.0 mm
+Seat to Backrest 0.0 mm
+L Fir B bottom slot to L Double cane 0.0 mm
+Near leg to Seat 0.0 mm
+Near leg to Head and torso 0.0 mm
+Near leg to Near ski 0.0 mm
+Far leg to Seat 0.0 mm
+Far leg to Head and torso 0.0 mm
+Far leg to Far ski 0.0 mm
+Head and torso to Seat 0.0 mm
+Head and torso to Backrest 0.0 mm
+Rear cord to Return Load-bearing cane 0.0 mm
+Rear cord to R Double cane 0.0 mm
+Seat 13643 [ -1.77  -7.3  139.1 ]
+Backrest 12195 [-12.    -7.3  157.23]
+Head and torso 10717 [ -3.    -7.3  162.47]
+Near leg 3328 [ 15.1  -17.3  139.97]
+Near ski 4932 [ 17.08 -17.3  119.1 ]
+Far leg 3328 [ 15.1    2.7  139.97]
+Far ski 4932 [ 17.08   2.7  119.1 ]
+Load-bearing cane 27797 [ -0.    13.88 179.78]
+Uniform-density assembly, volume in mm^3 80871 CG relative to rope centerline X/Y and absolute Z [ 8.20000e-01 -2.10000e-02  1.56545e+02]
+Near leg to Seat 0.0 mm
+Near leg to Load-bearing cane 9.0 mm
+Far leg to Seat 0.0 mm
+Far leg to Load-bearing cane 9.0 mm
+Near ski distance to right tree B at X = 140 mm 57.05 mm
+Far ski distance to right tree B at X = 140 mm 45.4 mm
+L bar drops in along Z and is captured along y with 2 mm per side.
+L bar drops in along Z and is captured along x with 1.5 mm per side.
+R bar drops in along Z and is captured along y with 2 mm per side.
+R bar drops in along Z and is captured along x with 1.5 mm per side.
+3 mm extra flat before the R6 bend.
+Near shin fits by vertical insertion and locates laterally.
+Near ski to Load-bearing cane 2.0 mm
+Far shin fits by vertical insertion and locates laterally.
+Far ski to Load-bearing cane 2.0 mm
+Head and torso to Load-bearing cane 6.9583 mm
+Uniced hanging volume per pair in cm^3 161.74
+Estimated volume change per chair vs F in percent -6.7
+281 paired positions checked, front X = -140 to +140 mm and rear X = -front X.
+Minimum box clearance to fixed parts 31.52 mm (-140, 'Return Load-bearing cane', 'R Fir A top slot')
+Minimum box clearance between chairs 53.35 mm
+Sloped length per run 450.25 mm. Drop at either limit 39.16 mm.
+Translation only. No slip, turns, free swing or force simulation.
+A10.log
+A offset -7.3 lean 15.423448753785731 hanger volume 24707
+28 bodies, 10 profiles, nominal cord centerline 1276.07
+Station level, seat height 267.68629150101526 145.6111439911395
+L Snow base 0.0 1.0003 valid True
+L Fir A top slot 0.0 1.0 valid True
+L Fir B bottom slot 0.0 1.0 valid True
+L Double cane 0.0 1.0001 valid True
+L Cord return 0.0 1.0 valid True
+R Snow base 0.0 1.0003 valid True
+R Fir A top slot 0.0 1.0 valid True
+R Fir B bottom slot 0.0 1.0 valid True
+R Double cane 0.0 1.0001 valid True
+R Cord return 0.0 1.0 valid True
+Front cord 0.0 1.0 valid True
+Rear cord 0.0 1.0 valid True
+Return Seat 0.0 1.0 valid True
+Seat 0.0 1.0 valid True
+Return Backrest 0.0 1.0 valid True
+Backrest 0.0 1.0 valid True
+Return Head and torso 0.0 1.0 valid True
+Head and torso 0.0 1.0 valid True
+Return Near leg 0.0 1.0 valid True
+Near leg 0.0 1.0 valid True
+Return Near ski 0.0 1.0 valid True
+Near ski 0.0 1.0 valid True
+Return Far leg 0.0 1.0 valid True
+Far leg 0.0 1.0 valid True
+Return Far ski 0.0 1.0 valid True
+Far ski 0.0 1.0 valid True
+Return Load-bearing cane 0.0 1.0001 valid True
+Load-bearing cane 0.0 1.0001 valid True
+L Cord return to L Fir A top slot 2.9255 mm
+L Cord return to L Fir B bottom slot 14.5883 mm
+Front cord to L Double cane 0.0 mm
+Front cord to Load-bearing cane 0.0 mm
+Seat to Load-bearing cane 0.0 mm
+Seat to Backrest 0.0 mm
+L Fir B bottom slot to L Double cane 0.0 mm
+Near leg to Seat 0.0 mm
+Near leg to Head and torso 0.0 mm
+Near leg to Near ski 0.0 mm
+Far leg to Seat 0.0 mm
+Far leg to Head and torso 0.0 mm
+Far leg to Far ski 0.0 mm
+Head and torso to Seat 0.0 mm
+Head and torso to Backrest 0.0 mm
+Rear cord to Return Load-bearing cane 0.0 mm
+Rear cord to R Double cane 0.0 mm
+Seat 15158 [ -1.77  -7.3  140.61]
+Backrest 13550 [-11.5   -7.3  159.24]
+Head and torso 11908 [ -1.5   -7.3  164.48]
+Near leg 3697 [ 17.1  -17.3  141.98]
+Near ski 5480 [ 19.08 -17.3  120.61]
+Far leg 3697 [ 17.1    2.7  141.98]
+Far ski 5480 [ 19.08   2.7  120.61]
+Load-bearing cane 30886 [  0.    13.88 180.79]
+Uniform-density assembly, volume in mm^3 89857 CG relative to rope centerline X/Y and absolute Z [ 1.50300e+00 -2.10000e-02  1.58069e+02]
+Near leg to Seat 0.0 mm
+Near leg to Load-bearing cane 10.0 mm
+Far leg to Seat 0.0 mm
+Far leg to Load-bearing cane 10.0 mm
+Near ski distance to right tree B at X = 140 mm 55.26 mm
+Far ski distance to right tree B at X = 140 mm 43.18 mm
+L bar drops in along Z and is captured along y with 2 mm per side.
+L bar drops in along Z and is captured along x with 1.0 mm per side.
+R bar drops in along Z and is captured along y with 2 mm per side.
+R bar drops in along Z and is captured along x with 1.0 mm per side.
+3 mm extra flat before the R6 bend.
+Near shin fits by vertical insertion and locates laterally.
+Near ski to Load-bearing cane 1.0 mm
+Far shin fits by vertical insertion and locates laterally.
+Far ski to Load-bearing cane 1.0 mm
+Head and torso to Load-bearing cane 5.9729 mm
+Uniced hanging volume per pair in cm^3 179.71
+Estimated volume change per chair vs F in percent 3.7
+281 paired positions checked, front X = -140 to +140 mm and rear X = -front X.
+Minimum box clearance to fixed parts 30.81 mm (-140, 'Return Load-bearing cane', 'R Fir A top slot')
+Minimum box clearance between chairs 53.35 mm
+Sloped length per run 449.27 mm. Drop at either limit 39.10 mm.
+Translation only. No slip, turns, free swing or force simulation.
+B.log
+B offset -7.4 lean 0.0 hanger volume 24896
+28 bodies, 10 profiles, nominal cord centerline 1275.97
+Station level, seat height 265.68629150101526 143.58004973118156
+L Snow base 0.0 1.0003 valid True
+L Fir A top slot 0.0 1.0 valid True
+L Fir B bottom slot 0.0 1.0 valid True
+L Double cane 0.0 1.0001 valid True
+L Cord return 0.0 1.0 valid True
+R Snow base 0.0 1.0003 valid True
+R Fir A top slot 0.0 1.0 valid True
+R Fir B bottom slot 0.0 1.0 valid True
+R Double cane 0.0 1.0001 valid True
+R Cord return 0.0 1.0 valid True
+Front cord 0.0 1.0 valid True
+Rear cord 0.0 1.0 valid True
+Return Seat 0.0 1.0 valid True
+Seat 0.0 1.0 valid True
+Return Backrest 0.0 1.0 valid True
+Backrest 0.0 1.0 valid True
+Return Head and torso 0.0 1.0 valid True
+Head and torso 0.0 1.0 valid True
+Return Near leg 0.0 1.0 valid True
+Near leg 0.0 1.0 valid True
+Return Near ski 0.0 1.0 valid True
+Near ski 0.0 1.0 valid True
+Return Far leg 0.0 1.0 valid True
+Far leg 0.0 1.0 valid True
+Return Far ski 0.0 1.0 valid True
+Far ski 0.0 1.0 valid True
+Return Load-bearing cane 0.0 1.0001 valid True
+Load-bearing cane 0.0 1.0001 valid True
+L Cord return to L Fir A top slot 2.9255 mm
+L Cord return to L Fir B bottom slot 15.5031 mm
+Front cord to L Double cane 0.0 mm
+Front cord to Load-bearing cane 0.0 mm
+Seat to Load-bearing cane 0.0 mm
+Seat to Backrest 0.0 mm
+L Fir B bottom slot to L Double cane 0.0 mm
+Near leg to Seat 0.0 mm
+Near leg to Head and torso 0.0 mm
+Near leg to Near ski 0.0 mm
+Far leg to Seat 0.0 mm
+Far leg to Head and torso 0.0 mm
+Far leg to Far ski 0.0 mm
+Head and torso to Seat 0.0 mm
+Head and torso to Backrest 0.0 mm
+Rear cord to Return Load-bearing cane 0.0 mm
+Rear cord to R Double cane 0.0 mm
+Seat 12127 [ -1.77  -7.4  139.58]
+Backrest 10840 [-12.5   -7.4  157.21]
+Head and torso 9526 [ -4.5   -7.4  162.45]
+Near leg 2958 [ 13.1  -17.4  139.95]
+Near ski 4384 [ 15.08 -17.4  119.58]
+Far leg 2958 [ 13.1    2.6  139.95]
+Far ski 4384 [ 15.08   2.6  119.58]
+Load-bearing cane 24899 [  0.    14.   179.24]
+Uniform-density assembly, volume in mm^3 72075 CG relative to rope centerline X/Y and absolute Z [ 1.37000e-01 -7.00000e-03  1.56554e+02]
+Near leg to Seat 0.0 mm
+Near leg to Load-bearing cane 7.5 mm
+Far leg to Seat 0.0 mm
+Far leg to Load-bearing cane 7.5 mm
+Near ski distance to right tree B at X = 140 mm 58.95 mm
+Far ski distance to right tree B at X = 140 mm 47.69 mm
+L bar drops in along Z and is captured along y with 2 mm per side.
+L bar drops in along Z and is captured along x with 2.0 mm per side.
+R bar drops in along Z and is captured along y with 2 mm per side.
+R bar drops in along Z and is captured along x with 2.0 mm per side.
+3 mm extra flat before the R6 bend.
+Near shin fits by vertical insertion and locates laterally.
+Near ski to Load-bearing cane 3.0 mm
+Far shin fits by vertical insertion and locates laterally.
+Far ski to Load-bearing cane 3.0 mm
+Head and torso to Load-bearing cane 7.8778 mm
+Uniced hanging volume per pair in cm^3 144.15
+Estimated volume change per chair vs F in percent -16.8
+281 paired positions checked, front X = -140 to +140 mm and rear X = -front X.
+Minimum box clearance to fixed parts 32.74 mm (-140, 'Return Load-bearing cane', 'R Fir A top slot')
+Minimum box clearance between chairs 54.8 mm
+Sloped length per run 451.22 mm. Drop at either limit 39.21 mm.
+Translation only. No slip, turns, free swing or force simulation.
+B7.log
+B offset -7.4 lean 0.0 hanger volume 24896
+28 bodies, 10 profiles, nominal cord centerline 1275.92
+Station level, seat height 264.68629150101526 141.56743031520278
+L Snow base 0.0 1.0003 valid True
+L Fir A top slot 0.0 1.0 valid True
+L Fir B bottom slot 0.0 1.0 valid True
+L Double cane 0.0 1.0001 valid True
+L Cord return 0.0 1.0 valid True
+R Snow base 0.0 1.0003 valid True
+R Fir A top slot 0.0 1.0 valid True
+R Fir B bottom slot 0.0 1.0 valid True
+R Double cane 0.0 1.0001 valid True
+R Cord return 0.0 1.0 valid True
+Front cord 0.0 1.0 valid True
+Rear cord 0.0 1.0 valid True
+Return Seat 0.0 1.0 valid True
+Seat 0.0 1.0 valid True
+Return Backrest 0.0 1.0 valid True
+Backrest 0.0 1.0 valid True
+Return Head and torso 0.0 1.0 valid True
+Head and torso 0.0 1.0 valid True
+Return Near leg 0.0 1.0 valid True
+Near leg 0.0 1.0 valid True
+Return Near ski 0.0 1.0 valid True
+Near ski 0.0 1.0 valid True
+Return Far leg 0.0 1.0 valid True
+Far leg 0.0 1.0 valid True
+Return Far ski 0.0 1.0 valid True
+Far ski 0.0 1.0 valid True
+Return Load-bearing cane 0.0 1.0001 valid True
+Load-bearing cane 0.0 1.0001 valid True
+L Cord return to L Fir A top slot 2.9255 mm
+L Cord return to L Fir B bottom slot 15.9605 mm
+Front cord to L Double cane 0.0 mm
+Front cord to Load-bearing cane 0.0 mm
+Seat to Load-bearing cane 0.0 mm
+Seat to Backrest 0.0 mm
+L Fir B bottom slot to L Double cane 0.0 mm
+Near leg to Seat 0.0 mm
+Near leg to Head and torso 0.0 mm
+Near leg to Near ski 0.0 mm
+Far leg to Seat 0.0 mm
+Far leg to Head and torso 0.0 mm
+Far leg to Far ski 0.0 mm
+Head and torso to Seat 0.0 mm
+Head and torso to Backrest 0.0 mm
+Rear cord to Return Load-bearing cane 0.0 mm
+Rear cord to R Double cane 0.0 mm
+Seat 10611 [ -1.77  -7.4  138.07]
+Backrest 9485 [-13.   -7.4 155.2]
+Head and torso 8335 [ -6.    -7.4  160.44]
+Near leg 2588 [ 11.1  -17.4  137.94]
+Near ski 3836 [ 13.08 -17.4  118.07]
+Far leg 2588 [ 11.1    2.6  137.94]
+Far ski 3836 [ 13.08   2.6  118.07]
+Load-bearing cane 21786 [ -0.    14.   178.23]
+Uniform-density assembly, volume in mm^3 63066 CG relative to rope centerline X/Y and absolute Z [-5.44000e-01 -7.00000e-03  1.55032e+02]
+Near leg to Seat 0.0 mm
+Near leg to Load-bearing cane 6.0 mm
+Far leg to Seat 0.0 mm
+Far leg to Load-bearing cane 6.0 mm
+Near ski distance to right tree B at X = 140 mm 60.83 mm
+Far ski distance to right tree B at X = 140 mm 49.95 mm
+L bar drops in along Z and is captured along y with 2 mm per side.
+L bar drops in along Z and is captured along x with 2.5 mm per side.
+R bar drops in along Z and is captured along y with 2 mm per side.
+R bar drops in along Z and is captured along x with 2.5 mm per side.
+3 mm extra flat before the R6 bend.
+Near shin fits by vertical insertion and locates laterally.
+Near ski to Load-bearing cane 4.0 mm
+Far shin fits by vertical insertion and locates laterally.
+Far ski to Load-bearing cane 4.0 mm
+Head and torso to Load-bearing cane 7.0 mm
+Uniced hanging volume per pair in cm^3 126.13
+Estimated volume change per chair vs F in percent -27.2
+281 paired positions checked, front X = -140 to +140 mm and rear X = -front X.
+Minimum box clearance to fixed parts 33.45 mm (-140, 'Return Load-bearing cane', 'R Fir A top slot')
+Minimum box clearance between chairs 54.8 mm
+Sloped length per run 452.20 mm. Drop at either limit 39.26 mm.
+Translation only. No slip, turns, free swing or force simulation.
+B9.log
+B offset -7.4 lean 0.0 hanger volume 24896
+28 bodies, 10 profiles, nominal cord centerline 1276.02
+Station level, seat height 266.68629150101526 145.59275322122096
+L Snow base 0.0 1.0003 valid True
+L Fir A top slot 0.0 1.0 valid True
+L Fir B bottom slot 0.0 1.0 valid True
+L Double cane 0.0 1.0001 valid True
+L Cord return 0.0 1.0 valid True
+R Snow base 0.0 1.0003 valid True
+R Fir A top slot 0.0 1.0 valid True
+R Fir B bottom slot 0.0 1.0 valid True
+R Double cane 0.0 1.0001 valid True
+R Cord return 0.0 1.0 valid True
+Front cord 0.0 1.0 valid True
+Rear cord 0.0 1.0 valid True
+Return Seat 0.0 1.0 valid True
+Seat 0.0 1.0 valid True
+Return Backrest 0.0 1.0 valid True
+Backrest 0.0 1.0 valid True
+Return Head and torso 0.0 1.0 valid True
+Head and torso 0.0 1.0 valid True
+Return Near leg 0.0 1.0 valid True
+Near leg 0.0 1.0 valid True
+Return Near ski 0.0 1.0 valid True
+Near ski 0.0 1.0 valid True
+Return Far leg 0.0 1.0 valid True
+Far leg 0.0 1.0 valid True
+Return Far ski 0.0 1.0 valid True
+Far ski 0.0 1.0 valid True
+Return Load-bearing cane 0.0 1.0001 valid True
+Load-bearing cane 0.0 1.0001 valid True
+L Cord return to L Fir A top slot 2.9255 mm
+L Cord return to L Fir B bottom slot 15.0457 mm
+Front cord to L Double cane 0.0 mm
+Front cord to Load-bearing cane 0.0 mm
+Seat to Load-bearing cane 0.0 mm
+Seat to Backrest 0.0 mm
+L Fir B bottom slot to L Double cane 0.0 mm
+Near leg to Seat 0.0 mm
+Near leg to Head and torso 0.0 mm
+Near leg to Near ski 0.0 mm
+Far leg to Seat 0.0 mm
+Far leg to Head and torso 0.0 mm
+Far leg to Far ski 0.0 mm
+Head and torso to Seat 0.0 mm
+Head and torso to Backrest 0.0 mm
+Rear cord to Return Load-bearing cane 0.0 mm
+Rear cord to R Double cane 0.0 mm
+Seat 13643 [ -1.77  -7.4  141.09]
+Backrest 12195 [-12.    -7.4  159.22]
+Head and torso 10717 [ -3.    -7.4  164.46]
+Near leg 3328 [ 15.1  -17.4  141.96]
+Near ski 4932 [ 17.08 -17.4  121.09]
+Far leg 3328 [ 15.1    2.6  141.96]
+Far ski 4932 [ 17.08   2.6  121.09]
+Load-bearing cane 28011 [  0.    14.   180.26]
+Uniform-density assembly, volume in mm^3 81085 CG relative to rope centerline X/Y and absolute Z [ 8.18000e-01 -7.00000e-03  1.58076e+02]
+Near leg to Seat 0.0 mm
+Near leg to Load-bearing cane 9.0 mm
+Far leg to Seat 0.0 mm
+Far leg to Load-bearing cane 9.0 mm
+Near ski distance to right tree B at X = 140 mm 57.12 mm
+Far ski distance to right tree B at X = 140 mm 45.45 mm
+L bar drops in along Z and is captured along y with 2 mm per side.
+L bar drops in along Z and is captured along x with 1.5 mm per side.
+R bar drops in along Z and is captured along y with 2 mm per side.
+R bar drops in along Z and is captured along x with 1.5 mm per side.
+3 mm extra flat before the R6 bend.
+Near shin fits by vertical insertion and locates laterally.
+Near ski to Load-bearing cane 2.0 mm
+Far shin fits by vertical insertion and locates laterally.
+Far ski to Load-bearing cane 2.0 mm
+Head and torso to Load-bearing cane 7.6176 mm
+Uniced hanging volume per pair in cm^3 162.17
+Estimated volume change per chair vs F in percent -6.4
+281 paired positions checked, front X = -140 to +140 mm and rear X = -front X.
+Minimum box clearance to fixed parts 32.03 mm (-140, 'Return Load-bearing cane', 'R Fir A top slot')
+Minimum box clearance between chairs 54.8 mm
+Sloped length per run 450.25 mm. Drop at either limit 39.16 mm.
+Translation only. No slip, turns, free swing or force simulation.
+B10.log
+B offset -7.4 lean 0.0 hanger volume 24896
+28 bodies, 10 profiles, nominal cord centerline 1276.07
+Station level, seat height 267.68629150101526 147.6055415300725
+L Snow base 0.0 1.0003 valid True
+L Fir A top slot 0.0 1.0 valid True
+L Fir B bottom slot 0.0 1.0 valid True
+L Double cane 0.0 1.0001 valid True
+L Cord return 0.0 1.0 valid True
+R Snow base 0.0 1.0003 valid True
+R Fir A top slot 0.0 1.0 valid True
+R Fir B bottom slot 0.0 1.0 valid True
+R Double cane 0.0 1.0001 valid True
+R Cord return 0.0 1.0 valid True
+Front cord 0.0 1.0 valid True
+Rear cord 0.0 1.0 valid True
+Return Seat 0.0 1.0 valid True
+Seat 0.0 1.0 valid True
+Return Backrest 0.0 1.0 valid True
+Backrest 0.0 1.0 valid True
+Return Head and torso 0.0 1.0 valid True
+Head and torso 0.0 1.0 valid True
+Return Near leg 0.0 1.0 valid True
+Near leg 0.0 1.0 valid True
+Return Near ski 0.0 1.0 valid True
+Near ski 0.0 1.0 valid True
+Return Far leg 0.0 1.0 valid True
+Far leg 0.0 1.0 valid True
+Return Far ski 0.0 1.0 valid True
+Far ski 0.0 1.0 valid True
+Return Load-bearing cane 0.0 1.0001 valid True
+Load-bearing cane 0.0 1.0001 valid True
+L Cord return to L Fir A top slot 2.9255 mm
+L Cord return to L Fir B bottom slot 14.5883 mm
+Front cord to L Double cane 0.0 mm
+Front cord to Load-bearing cane 0.0 mm
+Seat to Load-bearing cane 0.0 mm
+Seat to Backrest 0.0 mm
+L Fir B bottom slot to L Double cane 0.0 mm
+Near leg to Seat 0.0 mm
+Near leg to Head and torso 0.0 mm
+Near leg to Near ski 0.0 mm
+Far leg to Seat 0.0 mm
+Far leg to Head and torso 0.0 mm
+Far leg to Far ski 0.0 mm
+Head and torso to Seat 0.0 mm
+Head and torso to Backrest 0.0 mm
+Rear cord to Return Load-bearing cane 0.0 mm
+Rear cord to R Double cane 0.0 mm
+Seat 15158 [ -1.77  -7.4  142.61]
+Backrest 13550 [-11.5   -7.4  161.24]
+Head and torso 11908 [ -1.5   -7.4  166.47]
+Near leg 3697 [ 17.1  -17.4  143.98]
+Near ski 5480 [ 19.08 -17.4  122.61]
+Far leg 3697 [ 17.1    2.6  143.98]
+Far ski 5480 [ 19.08   2.6  122.61]
+Load-bearing cane 31123 [  0.    14.   181.27]
+Uniform-density assembly, volume in mm^3 90094 CG relative to rope centerline X/Y and absolute Z [ 1.49900e+00 -7.00000e-03  1.59599e+02]
+Near leg to Seat 0.0 mm
+Near leg to Load-bearing cane 10.0 mm
+Far leg to Seat 0.0 mm
+Far leg to Load-bearing cane 10.0 mm
+Near ski distance to right tree B at X = 140 mm 55.33 mm
+Far ski distance to right tree B at X = 140 mm 43.23 mm
+L bar drops in along Z and is captured along y with 2 mm per side.
+L bar drops in along Z and is captured along x with 1.0 mm per side.
+R bar drops in along Z and is captured along y with 2 mm per side.
+R bar drops in along Z and is captured along x with 1.0 mm per side.
+3 mm extra flat before the R6 bend.
+Near shin fits by vertical insertion and locates laterally.
+Near ski to Load-bearing cane 1.0 mm
+Far shin fits by vertical insertion and locates laterally.
+Far ski to Load-bearing cane 1.0 mm
+Head and torso to Load-bearing cane 7.0564 mm
+Uniced hanging volume per pair in cm^3 180.19
+Estimated volume change per chair vs F in percent 4.0
+281 paired positions checked, front X = -140 to +140 mm and rear X = -front X.
+Minimum box clearance to fixed parts 31.32 mm (-140, 'Return Load-bearing cane', 'R Fir A top slot')
+Minimum box clearance between chairs 54.8 mm
+Sloped length per run 449.27 mm. Drop at either limit 39.10 mm.
+Translation only. No slip, turns, free swing or force simulation.
