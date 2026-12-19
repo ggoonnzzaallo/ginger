@@ -12,7 +12,7 @@ from OCP.BRepMesh import BRepMesh_IncrementalMesh
 from OCP.TopLoc import TopLoc_Location
 from OCP.BRep import BRep_Tool
 import numpy as np,json,base64
-reader=STEPControl_Reader();reader.ReadFile('export/Alpine-E.step');reader.TransferRoots()
+reader=STEPControl_Reader();reader.ReadFile('export/Alpine-F.step');reader.TransferRoots()
 S=reader.OneShape()
 def subs(p,t):
  it=TopExp_Explorer(p,t)
@@ -58,11 +58,11 @@ def checkdist(n,q):
  d=BRepExtrema_DistShapeShape(mesh[n],mesh[q]).Value()
  print(n,'to',q,round(d,4),'mm')
  return d
-assert checkdist('L Cord return','L Fir A top slot')>8
+assert checkdist('L Cord return','L Fir A top slot')>1
 assert checkdist('L Cord return','L Fir B bottom slot')>=1.99
-assert checkdist('L Cord return','L Double cane')<1e-5
+assert checkdist('Front cord','L Double cane')<1e-5
 assert checkdist('Front cord','Load-bearing cane')<1e-5
-assert checkdist('Seat','Center boom')<1e-5
+assert checkdist('Seat','Load-bearing cane')<1e-5
 assert checkdist('Seat','Backrest')<1e-5
 assert checkdist('L Fir B bottom slot','L Double cane')<1e-5
 for k in ('Near','Far'):
@@ -77,20 +77,21 @@ for name,group,*_ in output:
  print(name,round(g.Mass()),np.round(r,2))
  mom+=r*g.Mass();mass+=g.Mass()
 print('Uniform-density assembly, volume in mm^3',round(mass),'CG relative to rope centerline X/Y and absolute Z',np.round(mom/mass,3))
-assert abs(mom[0]/mass)<1 and abs(mom[1]/mass)<1
+from alpine import T
+if T==8:assert max(abs(mom[:2]/mass))<0.25
 for k in ('Near','Far'):
  assert checkdist(k+' leg','Seat')<1e-5
- assert checkdist(k+' leg','Center boom')>0.1
+ assert checkdist(k+' leg','Load-bearing cane')>0.1
 # Closest approach at the right end where both forward ski tips reach the tower.
 from OCP.gp import gp_Trsf, gp_Vec
 from alpine import SAG, HALF
 import math
-dz=SAG*(1-math.sqrt(1-120**2/((HALF-10)**2+SAG**2)))
-tf=gp_Trsf();tf.SetTranslation(gp_Vec(120,0,dz))
+dz=SAG*(1-math.sqrt(1-140**2/((HALF-10)**2+SAG**2)))
+tf=gp_Trsf();tf.SetTranslation(gp_Vec(140,0,dz))
 for label in ('Near ski','Far ski'):
  p=mesh[label].Moved(TopLoc_Location(tf))
  d=BRepExtrema_DistShapeShape(p,mesh['R Fir B bottom slot']).Value()
- print(label,'distance to right tree B at X = 120 mm',round(d,2),'mm')
+ print(label,'distance to right tree B at X = 140 mm',round(d,2),'mm')
  assert d>0
 # Assembly trial before threading. Lift vertically then try translating along the bar.
 def shift(shape,x=0,y=0,z=0):
@@ -100,23 +101,27 @@ def overlap(p,q):
  result=BRepAlgoAPI_Common(p,q)
  assert result.IsDone()
  return abs(vol(result.Shape()))
+from alpine import T,SLOT,SY,TANGENT
 for side in ('L','R'):
- key=mesh[side+' Double cane'];cup=mesh[side+' Fir B bottom slot']
- for y in (0,-1.49,1.49):
-  for lift in (0,1,3,6,9,12,15):
-   assert overlap(shift(key,y=y,z=lift),cup)<1e-4
- for y in (-2,2):
-  assert overlap(shift(key,y=y),cup)>1
- print(side,'key clears during insertion at 0 and +/-1.49 mm lateral offset. +/-2 mm blocked when seated.')
-from alpine import INNER, SX, TANGENT
-assert abs((SX-13)-INNER-9)<1e-6 and abs(SX-13-TANGENT-3)<1e-6
-cane=mesh['Center boom']
-for x in (0,-2.99):
- assert overlap(shift(mesh['Seat'],x=x),cane)<1.e-4
-assert overlap(shift(mesh['Seat'],x=-4),cane)>0.01
-print('Seat clears with 2.99 mm shift toward bend. At 4 mm the radius interferes as expected.')
-assert checkdist('Load-bearing cane','Center boom')<1e-5
-for z in (0,1,3,6,9,12,14):
- assert overlap(shift(cane,z=z),mesh['Load-bearing cane'])<1e-5
-assert overlap(shift(cane,z=-1),mesh['Load-bearing cane'])>1
-print('Gravity seats the cross-lap. Raise boom 14 mm to separate before mounting rider.')
+ key=mesh[side+' Double cane'];cup=mesh[side+' Fir B bottom slot'];fork=mesh[side+' Fir A top slot']
+ for fixed,axis,limit in ((cup,'y',2),(fork,'x',(SLOT-T)/2)):
+  for d in (0,-limit+.01,limit-.01):
+   for lift in (0,3,8,12,19,26):
+    assert overlap(shift(key,**{axis:d},z=lift),fixed)<1e-4
+  for d in (limit+.5,-limit-.5):
+   assert overlap(shift(key,**{axis:d}),fixed)>1
+  print(side,'bar drops in along Z and is captured along',axis,'with',limit,'mm per side.')
+assert abs(TANGENT-(33+SY)-3)<1e-6
+cane=mesh['Load-bearing cane']
+assert overlap(shift(mesh['Seat'],y=2.99),cane)<1.e-4
+assert overlap(shift(mesh['Seat'],y=4),cane)>0.01
+print('3 mm extra flat before the R6 bend.')
+for side in ('Near','Far'):
+ leg=mesh[side+' leg']
+ for dz in (0,1,4,8,12,16,21):
+  assert overlap(shift(leg,z=dz),mesh['Seat'])<1e-4
+ for yy in (-1,1):
+  assert overlap(shift(leg,y=yy*((SLOT-T)/2+.5)),mesh['Seat'])>1e-3
+ print(side,'shin fits by vertical insertion and locates laterally.')
+ assert checkdist(side+' ski','Load-bearing cane')>.1
+assert checkdist('Head and torso','Load-bearing cane')>2

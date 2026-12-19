@@ -1,10 +1,10 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><title>Alpine E · Geometry review</title>
+<!doctype html><html lang=en><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><title>Alpine F · Geometry review</title>
 <style>
 *{box-sizing:border-box}body{background:#e9eff0;color:#142f39;margin:0;font:14px system-ui;display:flex;flex-direction:column;height:100dvh}header,footer{background:#fffeff;padding:16px 4vw;position:relative}header,nav,.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}h1{font-size:20px;margin:0 auto 0 0;letter-spacing:-.6px}strong{color:#126d60;font-size:11px;letter-spacing:1px}button{font:600 13px system-ui;padding:9px 13px;background:#fff;border:1px solid #b6c5c9;border-radius:6px;color:inherit;cursor:pointer}button.on,#play{background:#164752;color:white;border-color:#164752}button:hover{outline:2px solid #7dbbad}button:disabled{opacity:.4}main{flex:1;position:relative;min-height:240px;background-image:radial-gradient(#bacbcc 0.6px,transparent 0.8px);background-size:18px 18px}canvas{width:100%;height:100%;position:absolute;touch-action:none;cursor:grab}aside{position:absolute;top:16px;left:4vw;right:4vw;pointer-events:none}#detail{margin:4px 0;font-size:13px}#views{position:absolute;bottom:12px;right:4vw;gap:5px}#views button{font-size:12px;padding:6px 11px}.row{flex-wrap:nowrap}input{flex:1;min-width:40px;accent-color:#0f7066}output{font:13px ui-monospace,monospace}small{color:#46626c;display:block;margin-top:10px}#play{min-width:95px}#error{position:absolute;left:4vw;top:38%;color:maroon} @media(max-width:670px){header,footer{padding:10px 3vw}nav{gap:4px}button{font-size:12px;padding:7px 8px}h1{font-size:17px}small{font-size:11px}#detail{font-size:12px}}
 </style>
-<header><h1>Alpine Express &nbsp;<strong>REV E &nbsp; / &nbsp; MM</strong></h1><nav id="modes"><button class=on>Assembly</button><button>Tree joint</button><button>Tower curls</button><button>Chair</button><button>Rider</button><button>Boom joint</button></nav><button class="on" id="icing">Icing on</button></header>
-<main><canvas id=c></canvas><div id=error></div><aside><strong id=title></strong><div id=detail></div></aside><nav id=views><button>ISO</button><button>Front</button><button>Top</button><button>End</button><button>−</button><button>+</button></nav></main>
-<footer><div class=row><button id=play>▶ Shuttle</button><input type=range id=slider aria-label="Chair X position" min="-120" max="120" step="0.1" value="0"><output id=dist></output></div><small>Drag to orbit · Scroll to zoom · Shift-drag to pan · The rider faces +X on both strokes. Switch runs by hand. Motion assumes no slip or swing. Use the sliders to inspect the joints. Icing is a decoration guide only.</small></footer>
+<header><h1>Alpine Express &nbsp;<strong>REV F &nbsp; / &nbsp; CM</strong></h1><nav id="modes"><button class=on>Assembly</button><button>Tree joint</button><button>Tower lock</button><button>Chair</button><button>Rider</button><button>Seat fit</button></nav><button class="on" id="dims">Dimensions</button><button class="on" id="icing">Icing on</button></header>
+<main><canvas id=c></canvas><svg id="scale" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none"></svg><div id=error></div><aside><strong id=title></strong><div id=detail></div></aside><nav id=views><button>ISO</button><button>Front</button><button>Top</button><button>End</button><button>−</button><button>+</button></nav></main>
+<footer><div class=row><button id=play>▶ Shuttle</button><input type=range id=slider aria-label="Chair X position" min="-140" max="140" step="0.1" value="0"><output id=dist></output></div><small>Drag to orbit · Scroll to zoom · Shift-drag to pan · The rider faces +X on both strokes. Switch runs by hand. Motion assumes no slip or swing. Use the sliders to inspect the joints. Icing is a decoration guide only.</small></footer>
 <script>
 const objects=__CAD_DATA__, $=id=>document.getElementById(id),c=$('c'),gl=c.getContext('webgl',{antialias:true,alpha:true,preserveDrawingBuffer:true})
 if(!gl)$('error').textContent='WebGL unavailable. Open the STEP file in a CAD viewer.'
@@ -24,13 +24,13 @@ void main(){
  if(kind>0.5){
  float t=0.;
  if(kind<1.5){
- vec2 d=local.yz-vec2(-72.,208.6355);
+ vec2 d=local.yz-vec2(-72.,178.1993);
  float a=atan(d.y,d.x);
  if(a< -1.57)a+=6.283185;
- t=(d.y>0. || (d.x< -10. && d.y> -20.))?23.*a+.53*(length(d)-23.):d.y+.53*(d.x-23.);
- }else if(kind<2.5){t=local.z-.53*local.x;}
- else{vec2 d=vec2(abs(local.y)-75.,local.z-278.);
- t=d.x>0.?75.+18.5*atan(-d.y,d.x)+29.+.52*(length(d)-18.5):abs(local.y)+.52*(local.z-296.5);}
+ t=(d.y>0. || (d.x< -10. && d.y> -32.))?43.*a+.53*(length(d)-43.):d.y+.53*(d.x-43.);
+ }
+ else{vec2 d=vec2(abs(local.y)-75.,local.z-276.);
+ t=d.x>0.?75.+18.5*atan(-d.y,d.x)+29.+.52*(length(d)-18.5):abs(local.y)+.52*(local.z-294.5);}
  float f=fract((t+4.)/16.);
  if(f<.40 || (f>.52 && f<.59))paint=vec3(1.,.967,.866);
  }
@@ -53,64 +53,98 @@ const items=objects.map(([name,group,bb,vs,fs])=>{
  }}
  let count=buf.length/6;for(let [a,b] of edges.values())buf.push(...a,0,0,0,...b,0,0,0)
  let buffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buffer);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(buf),gl.STATIC_DRAW)
- let hex=/ski/.test(name)?'167893':/Load-bearing|Center boom/.test(name)?'de5244':/torso/.test(name)?'f2b35e':/leg/.test(name)?'d9772d':group==='chair'?'539a87':pal[group]
+ let hex=/ski/.test(name)?'167893':/Load-bearing/.test(name)?'de5244':/torso/.test(name)?'f2b35e':/leg/.test(name)?'d9772d':group==='chair'?'539a87':pal[group]
  return {name,group,buffer,count,lines:buf.length/6-count,col:hex.match(/../g).map(x=>parseInt(x,16)/255)}
 })
 const pi=Math.PI,cos=Math.cos,sin=Math.sin
-let stripes=true,split=1,mode=0,play=false,travel=0,zoom=1,yaw=.57,pitch=.27,pan=[0,0],prev=0,direction=1
-function rise(t){return 43*(1-Math.sqrt(1-t*t/(190*190+43*43)))}
+let dims=true,stripes=true,split=1,mode=0,play=false,travel=0,zoom=1,yaw=.57,pitch=.27,pan=[0,0],prev=0,direction=1
+function rise(t){return 50*(1-Math.sqrt(1-t*t/(220*220+50*50)))}
 function draw(){
  const W=c.clientWidth,H=c.clientHeight,px=Math.min(2,devicePixelRatio||1)
  if(c.width!==Math.round(px*W)||c.height!==Math.round(px*H)){c.width=Math.round(px*W);c.height=Math.round(px*H)}
  gl.viewport(0,0,c.width,c.height);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT)
- let [target,width,height]=[[[0,0,153],680,450],[[-200,0,193],270,466],[[-200,0,274],246,195],[[8,-72,153],162,210],[[14,-73,119],181,165],[[0,-72,161],143,230]][mode]
+ let [target,width,height]=[[[-10,0,150],810,550],[[-230,0,193],270,466],[[-230,0,278],245,198],[[8,-72,148],181,202],[[14,-73,126],172,166],[[0,-72,106],155,130]][mode]
  let mag=zoom*Math.min(W/width,Math.max(H-100,120)/height)
  v3('center',target);v3('rt',[cos(yaw),sin(yaw),0]);v3('up',[-sin(pitch)*sin(yaw),sin(pitch)*cos(yaw),cos(pitch)]);v3('eye',[sin(yaw)*cos(pitch),-cos(yaw)*cos(pitch),sin(pitch)])
  v2('s',[2*mag/W,2*mag/H]);v2('pan',[pan[0],pan[1]-.04])
  for(let {name,group,buffer,count,lines,col} of items){
- let a=0,m=[0,0,0],x=name.startsWith('L ')?-200:200
+ let a=0,m=[0,0,0],x=name.startsWith('L ')?-230:230
  if(mode===1){if(x>0||!['firA','firB','base'].includes(group))continue;if(group==='firB')m[2]=86}
  if(mode===2){
-  if(name!=='L Double cane'&&name!=='L Fir B bottom slot')continue
-  if(group==='bar')m[2]=28*split
+  if(x>0||!['firA','firB','bar'].includes(group))continue
+  if(group==='bar')m[2]=42*split
  }
  if(mode===5){
-  if(name!=='Center boom'&&name!=='Load-bearing cane'&&name!=='Seat'&&name!=='Backrest')continue
-  if(name==='Load-bearing cane')m=[0,35*split,-18*split]
-  if(name==='Seat'||name==='Backrest')m=[34*split,0,8*split]
+  if(!['Seat','Backrest','Near leg','Far leg'].includes(name))continue
+  if(name.endsWith('leg'))m=[0,0,34*split]
+  if(name==='Backrest')m=[-12*split,0,8*split]
  }
  if(mode===3&&group!=='chair'&&group!=='front')continue
  if(mode===4){
-  if(group!=='chair'||name==='Load-bearing cane'||name==='Center boom')continue
+  if(group!=='chair'||name==='Load-bearing cane')continue
   const side=name.startsWith('Near')?-1:1
-  if(name==='Head and torso')m=[0,0,38*split]
-  if(name.endsWith('leg'))m=[20*split,side*12*split,7*split]
-  if(name.endsWith('ski'))m=[20*split,side*12*split,-14*split]
+  if(name==='Head and torso')m=[-8*split,0,40*split]
+  if(name.endsWith('leg'))m=[0,0,26*split]
+  if(name.endsWith('ski'))m=[0,0,-14*split]
  }
  if(mode===0&&group==='chair')m=[travel,0,rise(travel)]
  v3('cord',[travel,rise(travel),mode===0&&group==='front'?1:0])
- gl.uniform1f(loc('kind'),!stripes?0:name==='Load-bearing cane'?1:name==='Center boom'?2:group==='bar'?3:0);v3('move',m);v2('rot',[cos(a),sin(a)]);v3('color',col);gl.bindBuffer(gl.ARRAY_BUFFER,buffer);bind('p',0);bind('n',12)
+ gl.uniform1f(loc('kind'),!stripes?0:name==='Load-bearing cane'?1:group==='bar'?3:0);v3('move',m);v2('rot',[cos(a),sin(a)]);v3('color',col);gl.bindBuffer(gl.ARRAY_BUFFER,buffer);bind('p',0);bind('n',12)
  gl.enable(gl.POLYGON_OFFSET_FILL);gl.polygonOffset(1,1);gl.drawArrays(gl.TRIANGLES,0,count);gl.disable(gl.POLYGON_OFFSET_FILL)
  gl.uniform1f(loc('kind'),0);v3('color',[.12,.21,.235]);gl.drawArrays(gl.LINES,count,lines)
  }
- $('dist').textContent=mode===0?'X '+Math.round(travel)+' mm':[2,4,5].includes(mode)?Math.round(split*100)+'%':'DETAIL'
+ let markup=''
+ if(mode===0&&dims){
+  function project([x,y,z]){
+   x-=target[0];y-=target[1];z-=target[2]
+   return [W*(1+pan[0])/2+mag*(cos(yaw)*x+sin(yaw)*y),H*(1.04-pan[1])/2-mag*(-sin(pitch)*sin(yaw)*x+sin(pitch)*cos(yaw)*y+cos(pitch)*z)]
+  }
+  function segment([x,y],[u,v],dash=false){
+   markup+='<line x1="'+x+'" y1="'+y+'" x2="'+u+'" y2="'+v+'" stroke="#306960" stroke-width="1.2" '+(dash?'stroke-dasharray="3 4" opacity=".7"':'')+'/>'
+  }
+  function dimension(p,q,r,s,label){
+   let A=project(p),B=project(q),dx=B[0]-A[0],dy=B[1]-A[1],l=Math.hypot(dx,dy)
+   if(l<80)return
+   segment(A,B);segment(A,project(r),true);segment(B,project(s),true)
+   dx*=5/l;dy*=5/l
+   for(let [x,y] of [A,B])segment([x+dy,y-dx],[x-dy,y+dx])
+   let x=(A[0]+B[0])/2,y=(A[1]+B[1])/2
+   markup+='<text x="'+x+'" y="'+(y+4)+'" style="font:600 13px system-ui;paint-order:stroke;stroke:#e9eff0;stroke-width:6;stroke-linejoin:round;fill:#13584f;text-anchor:middle">'+label+'</text>'
+  }
+  if(Math.abs(cos(pitch))>.55){
+   if(Math.abs(cos(yaw))>.5){
+    dimension([-230,0,357],[230,0,357],[-230,0,305],[230,0,305],'46 cm')
+    dimension([-305,0,-62],[305,0,-62],[-305,0,3],[305,0,3],'61 cm')
+   }
+   const h=Math.abs(cos(yaw))>.5?[-357,0]:[0,-172]
+   dimension([...h,0],[...h,305],[-230,0,0],[-230,0,305],'30.5 cm')
+  }else{
+   dimension([-305,-160,0],[305,-160,0],[-305,0,0],[305,0,0],'61 cm')
+   dimension([-230,132,0],[230,132,0],[-230,0,0],[230,0,0],'46 cm')
+   dimension([-345,-119.5,0],[-345,100,0],[0,-119.5,0],[-230,100,0],'22 cm')
+  }
+ }
+ $('scale').innerHTML=markup
+ $('dims').hidden=mode!==0
+ $('dist').textContent=mode===0?'X '+(travel/10).toFixed(1)+' cm':[2,4,5].includes(mode)?Math.round(split*100)+'%':'DETAIL'
 }
-function view(i){if(i<4){[yaw,pitch]=[[mode===5?.66:mode>=3?.94:mode===2?1.48:.48,mode===2?.09:mode>=3?.26:.23],[0,0],[0,pi/2],[pi/2,0]][i];zoom=1;pan=[0,0]}else zoom=Math.max(.28,Math.min(10,zoom*(i===4?.81:1.24)));draw()}
+function view(i){if(i<4){[yaw,pitch]=[[mode===5?1.36:mode>=3?1.04:mode===2?1.05:.48,mode===2?.41:mode===5?.76:mode>=3?.26:.22],[0,0],[0,pi/2],[pi/2,0]][i];zoom=1;pan=[0,0]}else zoom=Math.max(.28,Math.min(10,zoom*(i===4?.81:1.24)));draw()}
 function select(i){
  if(mode!==i)split=i===4||i===5?1:0;mode=i;play=false;$('play').textContent='▶ Shuttle';$('play').disabled=$('slider').disabled=i===1
- const slider=$('slider');slider.min=i>=2?0:-120;slider.max=i>=2?100:120;slider.value=i>=2?split*100:travel
+ const slider=$('slider');slider.min=i>=2?0:-140;slider.max=i>=2?100:140;slider.value=i>=2?split*100:travel
  slider.setAttribute('aria-label',i>=2?'Separation of parts':'Chair X position')
  if(i>=2)$('play').textContent=split>0?'Assemble':'Explode'
  ;[...$('modes').children].forEach((x,j)=>x.classList.toggle('on',j===i))
- $('title').textContent=['01   /   SHUTTLE   ·   ONE LOOP','02   /   HALF-LAP   ·   B PARTLY LIFTED','03   /   FIXED DOUBLE CANE','04   /   FORWARD-FACING CHAIR','05   /   THREE-PIECE RIDER','06   /   CENTER BOOM AND HOOK'][i]
- $('detail').textContent=['400 between trees · 307 high · 240 travel','A 248 high · B 280 high · 9.5 slots for 8 thick panels','20 × 12 key · 23 × 14 socket · 17 to 13 taper · Slide to lift','Centered boom · R6 inside bend · 3 flat beyond seat','Slide to assemble · One 6 mm torso · Two identical 7 mm legs · 16 mm between centers','Two 8 thick parts · 11.5 slots · Exploded offsets for inspection'][i];view(0)}
+ $('title').textContent=['01   /   SHUTTLE   ·   ONE LOOP','02   /   HALF-LAP   ·   B PARTLY LIFTED','03   /   TWO-AXIS TOWER LOCK','04   /   ONE-PIECE SIDE CANE','05   /   THREE-PIECE RIDER','06   /   SEAT LOCATORS'][i]
+ $('detail').textContent=['61 × 22 cm overall · 30.5 cm high · Ø15 cm bases · 28 cm travel','29.2 and 28 cm panels · 1.2 cm slots for 0.8 cm cookies','A straddles the bar · B receives the 2 × 1.2 cm key · Slide to lift','15.3 cm from crown to ski · 0.6 cm inner radius · 0.3 cm extra flat','2 cm boot drop · 6.8 cm skis · 0.8 cm thick cookies','6.6 × 3.4 cm bench · 1.2 cm slots · 2.2 cm between centers'][i];view(0)}
 ;[...$('modes').children].forEach((x,i)=>x.onclick=()=>select(i));[...$('views').children].forEach((x,i)=>x.onclick=()=>view(i))
 let drag=null;c.onpointerdown=e=>{drag=e;c.setPointerCapture(e.pointerId)};c.onpointerup=c.onpointercancel=()=>drag=null
 c.onpointermove=e=>{if(!drag)return;let x=e.clientX-drag.clientX,y=e.clientY-drag.clientY;if(e.shiftKey){pan[0]+=2*x/c.clientWidth;pan[1]-=2*y/c.clientHeight}else{yaw-=x*.009;pitch=Math.min(pi/2,Math.max(-pi/2,pitch+y*.009))}drag=e;draw()}
 c.onwheel=e=>{e.preventDefault();zoom=Math.max(.28,Math.min(10,zoom*Math.exp(-e.deltaY*.002)));draw()}
 $('slider').oninput=e=>{if(mode>=2){split=Number(e.target.value)/100;$('play').textContent=split>0?'Assemble':'Explode'}else travel=Number(e.target.value);draw()}
-let frame=0;function tick(t){if(!play)return;travel+=direction*Math.min(60,t-prev)*.046;if(Math.abs(travel)>=120){travel=120*Math.sign(travel);direction=-Math.sign(travel)}prev=t;$('slider').value=travel;draw();frame=requestAnimationFrame(tick)}
+let frame=0;function tick(t){if(!play)return;travel+=direction*Math.min(60,t-prev)*.046;if(Math.abs(travel)>=140){travel=140*Math.sign(travel);direction=-Math.sign(travel)}prev=t;$('slider').value=travel;draw();frame=requestAnimationFrame(tick)}
 $('play').onclick=()=>{if(mode>=2){split=split>0?0:1;select(mode);return}play=!play;$('play').textContent=play?'Ⅱ Pause':'▶ Shuttle';if(play){prev=performance.now();cancelAnimationFrame(frame);frame=requestAnimationFrame(tick)}}
+$('dims').onclick=()=>{dims=!dims;$('dims').classList.toggle('on',dims);draw()}
 $('icing').onclick=()=>{stripes=!stripes;$('icing').textContent=stripes?'Icing on':'Icing off';$('icing').classList.toggle('on',stripes);draw()}
 new ResizeObserver(draw).observe(c);select(0)
 </script></html>

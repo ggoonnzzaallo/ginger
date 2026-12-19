@@ -1,117 +1,101 @@
-"""Rev E. Parallel projections of the same profiles used to extrude STEP parts."""
-from alpine import *
-W=1350;H0=830
-ink='#18333e';teal='#146e69';muted='#4b6870';paper='#f7faf9'
-g=[f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H0}" width="{W}" height="{H0}"><rect width="{W}" height="{H0}" fill="{paper}"/>']
-g.append('<defs><pattern id="stripe" width="46" height="46" patternUnits="userSpaceOnUse" patternTransform="rotate(32)"><rect width="46" height="46" fill="#dd493d"/><path d="M0 0V46M46 0V46" stroke="#fff6e4" stroke-width="16"/><path d="M15 0V46" stroke="#fff6e4" stroke-width="4"/></pattern></defs>')
-def line(x,y,x2,y2,w=1.3,c=muted,d='none'):
- g.append(f'<line x1="{x:.2f}" y1="{y:.2f}" x2="{x2:.2f}" y2="{y2:.2f}" stroke="{c}" stroke-width="{w}" stroke-dasharray="{d}"/>')
-def txt(x,y,t,sz=16,c=ink,b=500,anchor='start'):
- g.append(f'<text x="{x}" y="{y}" fill="{c}" font-family="Helvetica,Arial,sans-serif" font-size="{sz}" font-weight="{b}" text-anchor="{anchor}">{t}</text>')
-def poly(q,col,st=ink,w=1.6):
- pts=' '.join('%.2f,%.2f'%(a,b) for a,b in q)
- g.append(f'<polygon points="{pts}" fill="{col}" stroke="{st}" stroke-width="{w}" stroke-linejoin="round"/>')
-def title(x,y,t):txt(x,y,t,16,teal,700)
-def dotp(x,y):
- g.append(f'<circle cx="{x}" cy="{y}" r="3.5" fill="{ink}"/>')
-def label(p,x,y,t,side='start'):
- e=x+(-9 if side=='start' else 9)
- line(*p,e,y-6,1.5,ink);dotp(*p);txt(x,y,t,16,ink,600,side)
-# View from +X, -Y and above. Local origin is top center of the bench.
-def project(p):
- x,y,z=p
- return ox+k*(cos(a)*x+sin(a)*y),oy+k*(sin(b)*(sin(a)*x-cos(a)*y)-cos(b)*z)
-def solid(q,o,u,v,d,colors):
- p=sample(q);normal=cross(u,v)
- eye=(sin(a)*cos(b),-cos(a)*cos(b),sin(b))
- P=[add(o,add(mul(u,x),mul(v,y))) for x,y in p]
- F=[add(x,mul(normal,d)) for x in P]
- # front-facing edge bands with exact silhouette breaks
- visible=[dot(cross(sub(y,x),normal),eye)>1e-7 for x,y in zip(P,P[1:]+P[:1])]
- start=visible.index(False);run=[]
- for j in range(1,len(P)+1):
-  i=(start+j)%len(P)
-  if visible[i]:
-   if not run:run.append(i)
-   run.append((i+1)%len(P))
-  elif run:
-   poly([project(P[t]) for t in run]+[project(F[t]) for t in run[::-1]],colors[1])
-   run=[]
- poly([project(x) for x in (F if dot(normal,eye)>0 else P)],colors[0])
-cookie=('#f8c477','#b87938');ginger=('#ed914c','#bd632f');mint=('#91cdbb','#4c9a91');cane=('url(#stripe)','#b44b3c');blue=('#559fbe','#245673')
-def skier(separate=False):
- dy=12 if separate else 0;dx=20 if separate else 0
- for side in [1,-1]:
-  yy=side*(8+dy)
-  solid(ski,(23+dx,yy,-26-(14 if separate else 0)),X,Y,4,blue)
- solid(seat,(0,0,-4),Y,(-1,0,0),4,mint)
- solid(seat,(-13,0,13),Y,Z,4,mint)
- solid(torso,(-9,0,38 if separate else 0),Y,Z,6,cookie)
- for side in [1,-1]:
-  solid(leg,(dx,side*(8+dy)+3.5,7 if separate else 0),X,Z,7,ginger)
-def arrow(p,q):
- x,y=p;u,v=q;line(x,y,u,v,2.3,teal)
- for s in [-1,1]:line(u,v,u-13*cos(.32)+s*5*sin(.32),v-13*sin(.32)-s*5*cos(.32),2.3,teal)
-txt(42,55,'Alpine Express',32,ink,700);txt(313,55,'Center boom and keyed crossbar',22)
-txt(1306,53,'REV E    /    mm',16,teal,700,'end')
-line(40,78,1308,78);line(558,100,558,795,1,'#b1c6c7')
-title(40,118,'01    CHAIR   /   CENTER BOOM')
-a=.86;b=.24;ox=253;oy=600;k=3.06
-rope=LEVEL-SAG-SEAT_Z
-def coord(x):return project((x-SX,-SY,rope+max(abs(x)-4,0)*SAG/190))
-line(*coord(-48),*coord(0),5,ink)
-solid(boom,(-SX,4,0),X,Z,8,cane)
-solid(hook,(-4-SX,-SY,0),Y,Z,8,cane)
-line(*coord(0),*coord(4),5,ink);line(*coord(4),*coord(112),5,ink)
-skier()
-label(project((4-SX,-18.8,STEMZ-13)),111,310,'35° curl','end')
-label(project((4-SX,12,72)),356,346,'Cross-lap')
-label(project((-30,-4,44)),121,417,'Boom','end')
-txt(40,766,'The boom runs under the middle of the seat.',18,ink,600)
-txt(40,792,'Both hanger pieces bake flat at 8 mm thick.',16,muted)
-def outline(q,x,y,s,c):
- poly([(x+s*u,y-s*v) for u,v in sample(q)],c)
-def dimension(x0,x1,y,t):
- line(x0,y,x1,y)
- for x in (x0,x1):line(x,y-5,x,y+5)
- txt((x0+x1)/2,y-9,t,16,muted,600,'middle')
-title(596,118,'02    TOWER   /   EXPLODED')
-x=950;y=255;s=3.4
-outline(candy(),x,y,s,'#fa9b85')
-dimension(x-340,x+340,151,'200 overall')
-# Crop panel B in this diagram to show just the crown
-g.append('<defs><clipPath id="crop"><rect x="730" y="285" width="440" height="126"/></clipPath></defs><g clip-path="url(#crop)">')
-outline(fir(False),x,305+H*s,s,'#9ed5c1')
-g.append('</g>')
-for sign in (-1,1):
- u=x+sign*10*s
- line(u,258,u,342,1.2,teal,'4,4')
-label((x+7*s,y-4*s),1054,249,'20 × 12 tongue')
-label((x+11.5*s,329),1090,381,'23 × 14 notch')
-line(891,157,891,214)
-for u in (157,214):line(884,u,898,u)
-txt(879,191,'17',16,ink,700,'end')
-txt(596,448,'4 mm taller over the support. The top slopes down 4.8° to each curl.',17,ink,600)
-line(596,478,1304,478,1,'#b1c6c7')
-title(596,516,'03    SEAT   /   INSIDE BEND')
-x=864;y=671;s=6.25
-g.append('<defs><clipPath id="detail"><rect x="601" y="553" width="415" height="230"/></clipPath></defs><g clip-path="url(#detail)">')
-outline(boom,x-SX*s,y,s,'#fa9b85')
-outline(rect(26,4),x,y+2*s,s,'#98d4c2')
-outline(rect(4,26),x-11*s,y-13*s,s,'#98d4c2')
-g.append('</g>')
-# Horizontal seat runout before the R6 bend
-p=x-16*s;q=x-13*s
-for u in (p,q):line(u,y+4*s,u,607,1,ink,'4,3')
-line(p,619,q,619,1.6,ink)
-line(p,614,p,624,2,ink);line(q,614,q,624,2,ink)
-txt((p+q)/2,601,'3',17,ink,700,'middle')
-label((x-20.24*s,y+2.24*s),649,633,'R6','end')
-txt(1014,594,'3 mm flat beyond seat',19,ink,650)
-txt(1014,627,'A little dough spread can',16,muted)
-txt(1014,650,'fit before the curve starts.',16,muted)
-txt(1014,700,'9 mm to the upright',19,ink,650)
-txt(1014,733,'The bench rests on the flat',16,muted)
-txt(1014,756,'foot of the boom.',16,muted)
-g.append('</svg>')
-Path('Review-E.svg').write_text(''.join(g))
+"""Dimensioned orthographic CAD views from OpenCascade mesh export. Run after occ.py."""
+from pathlib import Path
+import json, base64,io
+from math import *
+import numpy as np
+from PIL import Image
+items=json.load(open('objects.json'))
+ink='#163746';green='#136558';grey='#527079';paper='#f8fbfa'
+W=1440;H=1530
+s=[f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="{W}" height="{H}" viewBox="0 0 {W} {H}"><rect width="100%" height="100%" fill="{paper}"/>']
+def line(x,y,u,v,color=grey,ww=1.5,d='none'):
+ s.append(f'<path d="M{x} {y}L{u} {v}" stroke="{color}" stroke-width="{ww}" stroke-dasharray="{d}"/>')
+def txt(x,y,label,size=22,col=ink,weight=500,anchor='start'):
+ s.append(f'<text x="{x}" y="{y}" fill="{col}" font-family="Helvetica,Arial,sans-serif" font-weight="{weight}" font-size="{size}" text-anchor="{anchor}">{label}</text>')
+def dim(a,b,c,d,label,w=106):
+ x,y=P(a);u,v=P(b)
+ for pt,p0 in (([x,y],c),([u,v],d)):
+  line(*pt,*P(p0),grey,1.5,'5 5')
+  f=7/hypot(u-x,v-y);dx=(y-v)*f;dy=(u-x)*f
+  line(pt[0]-dx,pt[1]-dy,pt[0]+dx,pt[1]+dy,green,2)
+ line(x,y,u,v,green,1.7)
+ X=(x+u)/2;Y=(y+v)/2
+ s.append(f'<rect x="{X-w/2}" y="{Y-17}" width="{w}" height="34" rx="7" fill="{paper}"/>')
+ txt(X,Y+8,label,25,green,700,'middle')
+palette=dict(firA='178371',firB='78c8ab',bar='ed5846',base='d3e3ed',loop='213b4a',front='213b4a',chair='61b7a9')
+def view(mode,x0,y0,w,h,center,scale,a,b):
+ global P
+ R=np.array([[cos(a),sin(a),0],[sin(b)*sin(a),-sin(b)*cos(a),-cos(b)],[sin(a)*cos(b),-cos(a)*cos(b),sin(b)]])
+ def project(p):return ((np.array(p)-center)@R.T)[:2]*scale+[x0+w/2,y0+h/2]
+ P=project
+ aa=2;hh=h*aa;ww=w*aa
+ z=np.full((hh,ww),-1e5,dtype=np.float32)
+ pix=np.zeros((hh,ww,4),np.uint8);part=np.zeros((hh,ww),np.uint8)
+ normals=np.zeros((hh,ww,3),np.float32)
+ for idx,(name,group,box,vertices,triangles) in enumerate(items,1):
+  move=[0,0,0]
+  if mode==1:
+   if not name.startswith('L ') or group not in ('bar','firA','firB'):continue
+   if group=='bar':move=[0,0,39]
+  if mode==2 and group not in ('front','chair'):continue
+  if mode==3:
+   if name not in ('Near leg','Far leg','Seat','Backrest'):continue
+   if name.endswith('leg'):move=[0,0,36]
+  color='e45642' if 'Load-' in name else 'ef9948' if 'leg' in name else '296e91' if 'ski' in name else 'ffc569' if 'torso' in name else palette[group]
+  rgb=np.array(list(bytes.fromhex(color)))
+  V=np.frombuffer(base64.b64decode(vertices),'<f4').reshape(-1,3)
+  F=np.frombuffer(base64.b64decode(triangles),'<u2').reshape(-1,3)
+  A=(V+move-center)@R.T*scale*aa+[ww/2,hh/2,0]
+  T=A[F];N=np.cross(T[:,1]-T[:,0],T[:,2]-T[:,0])
+  keep=np.where(N[:,2]<-1e-7)[0]
+  for j in keep:
+   t=T[j];norm=-N[j]/np.linalg.norm(N[j])
+   x1,y1=np.maximum(0,np.ceil(t[:,:2].min(0)).astype(int))
+   x2,y2=np.minimum([ww,hh],np.floor(t[:,:2].max(0)).astype(int)+1)
+   if x2<=x1 or y2<=y1:continue
+   X0,Y0,Z0=t[0];D,E=t[1:]-t[0]
+   X=np.arange(x1,x2)-X0;Y=np.arange(y1,y2)[:,None]-Y0
+   p=(X*E[1]-Y*E[0])/N[j,2];q=(Y*D[0]-X*D[1])/N[j,2]
+   Z=Z0+p*D[2]+q*E[2]
+   r,c=np.where((p>=-1.e-6)&(q>=-1.e-6)&(p+q<=1.000001)&(Z>z[y1:y2,x1:x2]))
+   if not len(r):continue
+   pts=(r+y1,c+x1);z[pts]=Z[r,c];part[pts]=idx;normals[pts]=norm
+   value=rgb
+   if group=='bar' or name.startswith('Load-'):
+    vec=V[F[j]];U=vec[0]+p[r,c,None]*(vec[1]-vec[0])+q[r,c,None]*(vec[2]-vec[0])
+    phase=(U[:,1]+.58*U[:,2]) if group=='bar' else U[:,2]-.61*U[:,1]
+    f=(phase+1)%17
+    value=np.where(((f<6)|((f>8)&(f<9.4)))[:,None],[255,248,225],rgb)
+   shade=.79+np.dot(norm,[-.12,-.27,.21])
+   pix[pts]=np.column_stack((np.broadcast_to(np.clip(value*shade,0,255),(len(r),3)),np.full(len(r),255)))
+ edge=np.zeros_like(part,bool)
+ for ax in [0,1]:
+  alt=np.roll(part,1,ax)
+  cut=(alt!=part)|((np.sum(np.roll(normals,1,ax)*normals,axis=2)<.85)&(part>0))
+  edge|=cut|np.roll(cut,-1,ax)
+ edge[0,:]=False;edge[-1,:]=False;edge[:,0]=False;edge[:,-1]=False
+ pix[edge]=[25,54,64,255]
+ out=io.BytesIO();Image.fromarray(pix).save(out,format='PNG')
+ s.append(f'<image x="{x0}" y="{y0}" width="{w}" height="{h}" xlink:href="data:image/png;base64,'+base64.b64encode(out.getvalue()).decode()+'"/>')
+txt(52,62,'Alpine Express',40,ink,700)
+txt(386,60,'Gingerbread chairlift',26,grey)
+txt(1388,58,'REV F    /    CENTIMETERS',18,green,700,'end')
+line(52,89,1388,89)
+view(0,105,110,1270,780,[0,0,153],1.84,.44,.21)
+dim([-230,0,341],[230,0,341],[-230,0,305],[230,0,305],'46 cm centers',192)
+dim([-305,0,-42],[305,0,-42],[-305,0,4],[305,0,4],'61 cm overall',183)
+dim([-362,0,0],[-362,0,305],[-230,0,0],[-230,0,305],'30.5 cm',118)
+txt(54,963,'Ø15 cm bases',24,ink,700)
+txt(405,963,'22 cm deep',24,ink,700)
+txt(727,963,'20 cm crossbars',24,ink,700)
+txt(1386,963,'0.8 cm cookie thickness',24,ink,700,'end')
+line(52,994,1388,994)
+for x,title in [(52,'01   /   TWO-AXIS LOCK'),(527,'02   /   SINGLE CANE'),(996,'03   /   LEG LOCATORS')]:txt(x,1038,title,20,green,700)
+view(1,42,1056,440,336,[-230,0,290],1.98,1.02,.35)
+view(2,504,1056,430,336,[4,-76,151],1.82,1.11,.27)
+view(3,970,1056,425,336,[0,-76,121],3.95,1.31,.74)
+for x in [494,956]:line(x,1019,x,1498,'#c0d4d0')
+for x,top,bot in [(52,'The fork traps the bar front to back.','The key stops sideways movement.'),(527,'15.3 cm from hook to skis.','The foot curves under the seat.'),(996,'1.2 cm slots on 2.2 cm centers.','Drop the legs in and ice the hips.')]:
+ txt(x,1444,top,21,ink,600);txt(x,1479,bot,21,grey)
+s.append('</svg>')
+Path('Review-F.svg').write_text(''.join(s))
