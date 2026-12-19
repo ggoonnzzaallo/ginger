@@ -1,8 +1,8 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><title>Alpine H · Geometry review</title>
+<!doctype html><html lang=en><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><title>Alpine I · Geometry review</title>
 <style>
-*{box-sizing:border-box}body{background:#e9eff0;color:#142f39;margin:0;font:14px system-ui;display:flex;flex-direction:column;height:100dvh}header,footer{background:#fffeff;padding:16px 4vw;position:relative}header,nav,.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}h1{font-size:20px;margin:0 auto 0 0;letter-spacing:-.6px}strong{color:#126d60;font-size:11px;letter-spacing:1px}button{font:600 13px system-ui;padding:9px 13px;background:#fff;border:1px solid #b6c5c9;border-radius:6px;color:inherit;cursor:pointer}button.on,#play{background:#164752;color:white;border-color:#164752}button:hover{outline:2px solid #7dbbad}button:disabled{opacity:.4}main{flex:1;position:relative;min-height:240px;background-image:radial-gradient(#bacbcc 0.6px,transparent 0.8px);background-size:18px 18px}canvas{width:100%;height:100%;position:absolute;touch-action:none;cursor:grab}aside{position:absolute;top:16px;left:4vw;right:4vw;pointer-events:none}#detail{margin:4px 0;font-size:13px}#views{position:absolute;bottom:12px;right:4vw;gap:5px}#views button{font-size:12px;padding:6px 11px}.row{flex-wrap:nowrap}input{flex:1;min-width:40px;accent-color:#0f7066}output{font:13px ui-monospace,monospace}small{color:#46626c;display:block;margin-top:10px}#play{min-width:95px}#error{position:absolute;left:4vw;top:38%;color:maroon} @media(max-width:670px){header,footer{padding:10px 3vw}nav{gap:4px}button{font-size:12px;padding:7px 8px}h1{font-size:17px}small{font-size:11px}#detail{font-size:12px}}
+*{box-sizing:border-box}body{background:#e9eff0;color:#142f39;margin:0;font:14px system-ui;display:flex;flex-direction:column;height:100dvh}header,footer{background:#fffeff;padding:16px 4vw;position:relative}header,nav,.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}h1{font-size:20px;margin:0 auto 0 0;letter-spacing:-.6px}strong{color:#126d60;font-size:11px;letter-spacing:1px}button{font:600 13px system-ui;padding:9px 13px;background:#fff;border:1px solid #b6c5c9;border-radius:6px;color:inherit;cursor:pointer}button.on,#play{background:#164752;color:white;border-color:#164752}button:hover{outline:2px solid #7dbbad}button:disabled{opacity:.4}main{flex:1;position:relative;min-height:240px;background-image:radial-gradient(#bacbcc 0.6px,transparent 0.8px);background-size:18px 18px}canvas{width:100%;height:100%;position:absolute;touch-action:none;cursor:grab}aside{position:absolute;top:16px;left:4vw;right:4vw;pointer-events:none}#detail{margin:4px 0;font-size:13px}#views{position:absolute;bottom:12px;right:4vw;gap:5px}#views button{font-size:12px;padding:6px 11px}.row{flex-wrap:nowrap}input{flex:1;min-width:40px;accent-color:#0f7066}output{font:13px ui-monospace,monospace;min-width:100px;text-align:right}small{color:#46626c;display:block;margin-top:10px}#play{min-width:95px}#slider{min-width:45px}#error{position:absolute;left:4vw;top:38%;color:maroon} @media(max-width:670px){header,footer{padding:10px 3vw}nav{gap:4px}button{font-size:12px;padding:7px 8px}h1{font-size:17px}small{font-size:11px}#detail{font-size:12px}}
 </style>
-<header><h1>Alpine Express &nbsp;<strong>REV H &nbsp; / &nbsp; CM</strong></h1><nav id="modes"><button class=on>Assembly</button><button>Tree joint</button><button>Tower lock</button><button>Chair</button><button>Rider</button><button>Seat fit</button></nav><button class="on" id="dims">Dimensions</button><button class="on" id="icing">Icing on</button></header>
+<header><h1>Alpine Express &nbsp;<strong>REV I &nbsp; / &nbsp; CM</strong></h1><nav id="modes"><button class=on>Assembly</button><button>Tree joint</button><button>Tower lock</button><button>Chair</button><button>Rider</button><button>Seat fit</button></nav><button class="on" id="dims">Dimensions</button><button class="on" id="icing">Icing on</button></header>
 <main><canvas id=c></canvas><svg id="scale" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none"></svg><div id=error></div><aside><strong id=title></strong><div id=detail></div></aside><nav id=views><button>ISO</button><button>Front</button><button>Top</button><button>End</button><button>−</button><button>+</button></nav></main>
 <footer><div id="sagPanel" style="display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:10px;font-size:12px"><label for="sag">Midpoint sag</label><input style="max-width:190px;min-width:76px" id="sag" type="range" min="50" max="130" value="50" step="5"><output id="sagLabel"></output><strong id="risk" style="font-size:12px"></strong></div><div class=row><button id=play>▶ Shuttle</button><input type=range id=slider aria-label="Chair X position" min="-140" max="140" step="0.1" value="0"><output id=dist></output></div><small>Drag to orbit · Scroll to zoom · Shift-drag to pan · Reverse before towers. Ratio above 1 predicts tipping of loose bases with two chairs at center. Sag adjusts loop length. Static model omits swing, icing and pulling.</small></footer>
 <script>
@@ -60,11 +60,13 @@ const items=objects.map(([name,group,bb,vs,fs])=>{
  return {name,group,buffer,count,lines:buf.length/6-count,col:hex.match(/../g).map(x=>parseInt(x,16)/255)}
 })
 const pi=Math.PI,cos=Math.cos,sin=Math.sin
+let jointFrame=0
+const liftRange=340
 let dims=true,stripes=true,split=1,mode=0,play=false,travel=-17,zoom=1,yaw=.57,pitch=.27,pan=[0,0],prev=0,direction=1
 let sag=50
 const parkedDrop=50*Math.sqrt(1-75*75/(220*220+50*50))
 function rise(t){return sag*(1-Math.sqrt(1-t*t/(220*220+sag*sag)))}
-function momentRatio(){return (220*265.686)/(sag*(75*477.972/72.416+69))}
+function momentRatio(){return (220*265.686)/(sag*(75.05125*480.096/72.416+69))}
 function showSag(){
  $('sagLabel').textContent=(sag/10).toFixed(1)+' cm'
  let ratio=momentRatio()
@@ -78,12 +80,18 @@ function draw(){
  if(c.width!==Math.round(px*W)||c.height!==Math.round(px*H)){c.width=Math.round(px*W);c.height=Math.round(px*H)}
  gl.viewport(0,0,c.width,c.height);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT)
  let [target,width,height]=[[[-10,0,150],810,660],[[-230,0,193],270,466],[[-230,0,278],245,198],[[-73,-72,173],145,164],[[-65,-78,161],152,146],[[-75,-78,152],131,118]][mode]
+ if(mode===1){
+  const top=Math.max(300,288+liftRange*split)
+  target=[-230,0,top/2]
+  width=196
+  height=top*Math.abs(cos(pitch))+150*Math.abs(sin(pitch))+52
+ }
  let mag=zoom*Math.min(W/width,Math.max(H-100,120)/height)
  v3('center',target);v3('rt',[cos(yaw),sin(yaw),0]);v3('up',[-sin(pitch)*sin(yaw),sin(pitch)*cos(yaw),cos(pitch)]);v3('eye',[sin(yaw)*cos(pitch),-cos(yaw)*cos(pitch),sin(pitch)])
  v2('s',[2*mag/W,2*mag/H]);v2('pan',[pan[0],pan[1]-.04])
  for(let {name,group,buffer,count,lines,col} of items){
  let a=0,m=[0,0,0],x=name.startsWith('L ')?-230:230
- if(mode===1){if(x>0||!['firA','firB','base'].includes(group))continue;if(group==='firB')m[2]=86}
+ if(mode===1){if(x>0||!['firA','firB','base'].includes(group))continue;if(group==='firB')m[2]=liftRange*split}
  if(mode===2){
   if(x>0||!['firA','firB','bar'].includes(group))continue
   if(group==='bar')m[2]=42*split
@@ -142,24 +150,45 @@ function draw(){
  }
  $('scale').innerHTML=markup
  $('dims').hidden=mode!==0;$('sagPanel').style.display=mode===0?'flex':'none'
- $('dist').textContent=mode===0?'Front '+(travel/10).toFixed(1)+' cm':[2,4,5].includes(mode)?Math.round(split*100)+'%':'DETAIL'
+ $('dist').textContent=mode===0?'Front '+(travel/10).toFixed(1)+' cm':[2,4,5].includes(mode)?Math.round(split*100)+'%':mode===1?(split===0?'Seated':(liftRange*split/10).toFixed(1)+' cm up'):'DETAIL'
 }
-function view(i){if(i<4){[yaw,pitch]=[[mode===5?1.36:mode>=3?1.24:mode===2?1.05:pi/4,mode===2?.41:mode===5?.76:mode>=3?.22:Math.asin(1/Math.sqrt(3))],[0,0],[0,pi/2],[pi/2,0]][i];zoom=1;pan=[0,0]}else zoom=Math.max(.28,Math.min(10,zoom*(i===4?.81:1.24)));draw()}
+function view(i){if(i<4){[yaw,pitch]=[[mode===5?1.36:mode>=3?1.24:mode===2?1.05:mode===1?.70:pi/4,mode===1?.28:mode===2?.41:mode===5?.76:mode>=3?.22:Math.asin(1/Math.sqrt(3))],[0,0],[0,pi/2],[pi/2,0]][i];zoom=1;pan=[0,0]}else zoom=Math.max(.28,Math.min(10,zoom*(i===4?.81:1.24)));draw()}
+function stopJoint(){
+ if(jointFrame)cancelAnimationFrame(jointFrame)
+ jointFrame=0
+}
+function moveJoint(){
+ stopJoint()
+ const start=split,end=start>0?0:1
+ const now=performance.now()
+ const duration=1050*Math.max(.28,Math.abs(start-end))
+ function slide(t){
+  const p=Math.max(0,Math.min(1,(t-now)/duration))
+  split=p===1?end:start+(end-start)*p*p*(3-2*p)
+  $('slider').value=split*100
+  draw()
+  jointFrame=p<1?requestAnimationFrame(slide):0
+  $('play').textContent=split>0?'Assemble':'Explode'
+ }
+ jointFrame=requestAnimationFrame(slide)
+}
 function select(i){
- if(mode!==i)split=i===4||i===5?1:0;mode=i;play=false;$('play').textContent='▶ Shuttle';$('play').disabled=$('slider').disabled=i===1
- const slider=$('slider');slider.min=i>=2?0:-140;slider.max=i>=2?100:140;slider.value=i>=2?split*100:travel
- slider.setAttribute('aria-label',i>=2?'Separation of parts':'Chair X position')
- if(i>=2)$('play').textContent=split>0?'Assemble':'Explode'
+ stopJoint()
+ if(i===1)split=0
+ if(mode!==i)split=i===4||i===5?1:0;mode=i;play=false;$('play').textContent='▶ Shuttle';$('play').disabled=$('slider').disabled=false
+ const slider=$('slider');slider.min=i>=1?0:-140;slider.max=i>=1?100:140;slider.value=i>=1?split*100:travel
+ slider.setAttribute('aria-label',i===1?'Vertical lift of panel B':i>=2?'Separation of parts':'Chair X position')
+ if(i>=1)$('play').textContent=split>0?'Assemble':'Explode'
  ;[...$('modes').children].forEach((x,j)=>x.classList.toggle('on',j===i))
- $('title').textContent=['01   /   TWO CHAIRS   ·   ONE LOOP','02   /   HALF-LAP   ·   B PARTLY LIFTED','03   /   TWO-AXIS TOWER LOCK','04   /   OPTION A   ·   CURLED TIP','05   /   THREE-PIECE RIDER','06   /   SEAT LOCATORS'][i]
- $('detail').textContent=['61 × 21.7 cm overall · 30.5 cm high · Ø15 cm bases · 28 cm travel','29.2 and 28 cm panels · 1.2 cm slots for 0.8 cm cookies','A straddles the bar · B receives the 2 × 1.2 cm key · Slide to lift','12.2 cm hook to skis · 1.6 cm stem · 34° extra curl','2 cm boot drop · 5.6 cm skis · 0.8 cm thick cookies','5.4 × 3.4 cm bench · 1.2 cm slots · 2 cm between centers'][i];view(0)}
+ $('title').textContent=['01   /   TWO CHAIRS   ·   ONE LOOP','02   /   TREE JOINT   ·   CROSS LAP','03   /   TWO-AXIS TOWER LOCK','04   /   OPTION A   ·   CURLED TIP','05   /   THREE-PIECE RIDER','06   /   SEAT LOCATORS'][i]
+ $('detail').textContent=['61 × 21.7 cm overall · 30.5 cm high · Ø15 cm bases · 28 cm travel','Slide to lift the light green panel out of the dark green fork. Both slots are 1.2 cm wide.','A straddles the bar · B receives the 2 × 1.2 cm key · Slide to lift','12.2 cm hook to skis · 1.6 cm stem · 34° extra curl','2 cm boot drop · 5.6 cm skis · 0.8 cm thick cookies','5.4 × 3.4 cm bench · 1.2 cm slots · 2 cm between centers'][i];view(0)}
 ;[...$('modes').children].forEach((x,i)=>x.onclick=()=>select(i));[...$('views').children].forEach((x,i)=>x.onclick=()=>view(i))
 let drag=null;c.onpointerdown=e=>{drag=e;c.setPointerCapture(e.pointerId)};c.onpointerup=c.onpointercancel=()=>drag=null
 c.onpointermove=e=>{if(!drag)return;let x=e.clientX-drag.clientX,y=e.clientY-drag.clientY;if(e.shiftKey){pan[0]+=2*x/c.clientWidth;pan[1]-=2*y/c.clientHeight}else{yaw-=x*.009;pitch=Math.min(pi/2,Math.max(-pi/2,pitch+y*.009))}drag=e;draw()}
 c.onwheel=e=>{e.preventDefault();zoom=Math.max(.28,Math.min(10,zoom*Math.exp(-e.deltaY*.002)));draw()}
-$('slider').oninput=e=>{if(mode>=2){split=Number(e.target.value)/100;$('play').textContent=split>0?'Assemble':'Explode'}else travel=Number(e.target.value);draw()}
+$('slider').oninput=e=>{stopJoint();if(mode>=1){split=Number(e.target.value)/100;$('play').textContent=split>0?'Assemble':'Explode'}else travel=Number(e.target.value);draw()}
 let frame=0;function tick(t){if(!play)return;travel+=direction*Math.min(60,t-prev)*.046;if(Math.abs(travel)>=140){travel=140*Math.sign(travel);direction=-Math.sign(travel)}prev=t;$('slider').value=travel;draw();frame=requestAnimationFrame(tick)}
-$('play').onclick=()=>{if(mode>=2){split=split>0?0:1;select(mode);return}play=!play;$('play').textContent=play?'Ⅱ Pause':'▶ Shuttle';if(play){prev=performance.now();cancelAnimationFrame(frame);frame=requestAnimationFrame(tick)}}
+$('play').onclick=()=>{if(mode===1){moveJoint();return}if(mode>=2){split=split>0?0:1;select(mode);return}play=!play;$('play').textContent=play?'Ⅱ Pause':'▶ Shuttle';if(play){prev=performance.now();cancelAnimationFrame(frame);frame=requestAnimationFrame(tick)}}
 $('dims').onclick=()=>{dims=!dims;$('dims').classList.toggle('on',dims);draw()}
 $('icing').onclick=()=>{stripes=!stripes;$('icing').textContent=stripes?'Icing on':'Icing off';$('icing').classList.toggle('on',stripes);draw()}
 new ResizeObserver(draw).observe(c);select(0)

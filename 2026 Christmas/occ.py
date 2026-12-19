@@ -12,7 +12,7 @@ from OCP.BRepMesh import BRepMesh_IncrementalMesh
 from OCP.TopLoc import TopLoc_Location
 from OCP.BRep import BRep_Tool
 import numpy as np,json,base64
-reader=STEPControl_Reader();reader.ReadFile('export/Alpine-H.step');reader.TransferRoots()
+reader=STEPControl_Reader();reader.ReadFile('export/Alpine-I.step');reader.TransferRoots()
 S=reader.OneShape()
 def subs(p,t):
  it=TopExp_Explorer(p,t)
@@ -141,3 +141,12 @@ for n,p in mesh.items():
  g=GProp_GProps();BRepGProp.VolumeProperties_s(p,g)
  values[n]=[g.Mass(),*g.CentreOfMass().Coord()]
 with open('moments.json','w') as f:json.dump(values,f,indent=1)
+# Same vertical path as the interactive Tree joint view, with the bar off.
+for side in ('L','R'):
+ a=mesh[side+' Fir A top slot']; b=mesh[side+' Fir B bottom slot']
+ assert checkdist(side+' Fir A top slot',side+' Snow base')<1e-5
+ assert checkdist(side+' Fir B bottom slot',side+' Snow base')<1e-5
+ for lift in (0,1,4,20,50,85,120,155,190,225,260,292,320,340):
+  assert overlap(a,shift(b,z=lift))<1e-4
+ assert abs(box(shift(b,z=340))[2]-box(a)[5]-48)<1e-5
+ print(side,'panels clear throughout 14 sampled vertical offsets. Full lift gives 48 mm air gap.')

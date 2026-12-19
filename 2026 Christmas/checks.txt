@@ -27,8 +27,8 @@ Return Far ski 0.0 1.0 valid True
 Far ski 0.0 1.0 valid True
 Return Load-bearing cane 0.0 1.0001 valid True
 Load-bearing cane 0.0 1.0001 valid True
-L Cord return to L Fir A top slot 2.9255 mm
-L Cord return to L Fir B bottom slot 15.5031 mm
+L Cord return to L Fir A top slot 7.5049 mm
+L Cord return to L Fir B bottom slot 16.6394 mm
 Front cord to L Double cane 0.0 mm
 Front cord to Load-bearing cane 0.0 mm
 Seat to Load-bearing cane 0.0 mm
@@ -57,8 +57,8 @@ Near leg to Seat 0.0 mm
 Near leg to Load-bearing cane 7.3 mm
 Far leg to Seat 0.0 mm
 Far leg to Load-bearing cane 7.3 mm
-Near ski distance to right tree B at X = 140 mm 58.97 mm
-Far ski distance to right tree B at X = 140 mm 47.78 mm
+Near ski distance to right tree B at X = 140 mm 53.14 mm
+Far ski distance to right tree B at X = 140 mm 45.9 mm
 L bar drops in along Z and is captured along y with 2 mm per side.
 L bar drops in along Z and is captured along x with 2.0 mm per side.
 R bar drops in along Z and is captured along y with 2 mm per side.
@@ -71,6 +71,12 @@ Far ski to Load-bearing cane 3.0 mm
 Head and torso to Load-bearing cane 5.0736 mm
 Uniced hanging volume per pair in cm^3 144.83
 Estimated volume change per chair vs F in percent -16.4
+L Fir A top slot to L Snow base 0.0 mm
+L Fir B bottom slot to L Snow base 0.0 mm
+L panels clear throughout 14 sampled vertical offsets. Full lift gives 48 mm air gap.
+R Fir A top slot to R Snow base 0.0 mm
+R Fir B bottom slot to R Snow base 0.0 mm
+R panels clear throughout 14 sampled vertical offsets. Full lift gives 48 mm air gap.
 01-Base.dxf 1 closed profiles
 02-Tree-A.dxf 1 closed profiles
 03-Tree-B.dxf 1 closed profiles
@@ -82,10 +88,11 @@ Estimated volume change per chair vs F in percent -16.4
 09-Bent-leg.dxf 1 closed profiles
 10-Sleigh-back.dxf 1 closed profiles
 281 paired positions checked, front X = -140 to +140 mm and rear X = -front X.
-Minimum box clearance to fixed parts 32.15 mm (-140, 'Return Load-bearing cane', 'R Fir A top slot')
+Minimum box clearance to fixed parts 27.09 mm (-140, 'Return Load-bearing cane', 'R Fir A top slot')
 Minimum box clearance between chairs 53.14 mm
 Sloped length per run 451.22 mm. Drop at either limit 39.21 mm.
 Translation only. No slip, turns, free swing or force simulation.
+Joint transforms, full extraction, animation, reassembly and clipping checks passed in four views and three viewport sizes.
 Viewer JS travel, sag, clearance and torque ratio OK
 Uniform thickness trial in mm, COOKIE_MM=7
 Uniform-density assembly, volume in mm^3 63364 CG relative to rope centerline X/Y and absolute Z [-6.71000e-01  1.60000e-02  1.53795e+02]
@@ -98,6 +105,8 @@ Near ski to Load-bearing cane 4.0 mm
 Far shin fits by vertical insertion and locates laterally.
 Far ski to Load-bearing cane 4.0 mm
 Head and torso to Load-bearing cane 6.0736 mm
+L panels clear throughout 14 sampled vertical offsets. Full lift gives 48 mm air gap.
+R panels clear throughout 14 sampled vertical offsets. Full lift gives 48 mm air gap.
 Uniform thickness trial in mm, COOKIE_MM=9
 Uniform-density assembly, volume in mm^3 81468 CG relative to rope centerline X/Y and absolute Z [6.84000e-01 1.60000e-02 1.56834e+02]
 L bar drops in along Z and is captured along y with 2 mm per side.
@@ -109,6 +118,8 @@ Near ski to Load-bearing cane 2.0 mm
 Far shin fits by vertical insertion and locates laterally.
 Far ski to Load-bearing cane 2.0 mm
 Head and torso to Load-bearing cane 4.0736 mm
+L panels clear throughout 14 sampled vertical offsets. Full lift gives 48 mm air gap.
+R panels clear throughout 14 sampled vertical offsets. Full lift gives 48 mm air gap.
 Uniform thickness trial in mm, COOKIE_MM=10
 Uniform-density assembly, volume in mm^3 90520 CG relative to rope centerline X/Y and absolute Z [1.36200e+00 1.60000e-02 1.58354e+02]
 L bar drops in along Z and is captured along y with 2 mm per side.
@@ -120,3 +131,5 @@ Near ski to Load-bearing cane 1.0 mm
 Far shin fits by vertical insertion and locates laterally.
 Far ski to Load-bearing cane 1.0 mm
 Head and torso to Load-bearing cane 3.0736 mm
+L panels clear throughout 14 sampled vertical offsets. Full lift gives 48 mm air gap.
+R panels clear throughout 14 sampled vertical offsets. Full lift gives 48 mm air gap.

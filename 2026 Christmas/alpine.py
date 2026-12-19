@@ -1,4 +1,4 @@
-"""Alpine Express H • editable mm model. Run python3 alpine.py. No dependencies."""
+"""Alpine Express I • editable mm model. Run python3 alpine.py. No dependencies."""
 from math import *
 import os, collections, json
 from pathlib import Path
@@ -54,8 +54,8 @@ class Step:
   a=self.e("APPLICATION_CONTEXT('automotive design')")
   self.e("APPLICATION_PROTOCOL_DEFINITION('international standard','automotive_design',2000,"+a+")")
   p=self.e("PRODUCT_CONTEXT('',"+a+",'mechanical')")
-  q=self.e("PRODUCT('Alpine H','Alpine H','',("+p+"))")
-  f=self.e("PRODUCT_DEFINITION_FORMATION('H','',"+q+")")
+  q=self.e("PRODUCT('Alpine I','Alpine I','',("+p+"))")
+  f=self.e("PRODUCT_DEFINITION_FORMATION('I','',"+q+")")
   ctx=self.e("PRODUCT_DEFINITION_CONTEXT('part definition',"+a+",'design')")
   d=self.e("PRODUCT_DEFINITION('design','',"+f+","+ctx+")")
   self.pc,self.dc,self.parent=p,ctx,d
@@ -76,11 +76,11 @@ class Step:
  def write(self,path):
   e=self.e
   loc=self.axis((0,0,0),Z,X)
-  rep=e("SHAPE_REPRESENTATION('Alpine H',("+loc+"),"+self.ctx+")")
+  rep=e("SHAPE_REPRESENTATION('Alpine I',("+loc+"),"+self.ctx+")")
   e("SHAPE_DEFINITION_REPRESENTATION("+self.prod+","+rep+")")
   for i,(solid,key) in enumerate(zip(self.solids,self.names)):
    p=e("PRODUCT('"+key+"','"+key+"','',("+self.pc+"))")
-   f=e("PRODUCT_DEFINITION_FORMATION('H','',"+p+")")
+   f=e("PRODUCT_DEFINITION_FORMATION('I','',"+p+")")
    d=e("PRODUCT_DEFINITION('design','',"+f+","+self.dc+")")
    shape=e("PRODUCT_DEFINITION_SHAPE('','',"+d+")")
    orig=e("AXIS2_PLACEMENT_3D('',"+','.join([self.pt((0,0,0)),self.dr(Z),self.dr(X)])+")")
@@ -91,7 +91,7 @@ class Step:
    tf=e("ITEM_DEFINED_TRANSFORMATION('','',"+orig+","+loc+")")
    link=e("(REPRESENTATION_RELATIONSHIP('','',"+subrep+","+rep+")REPRESENTATION_RELATIONSHIP_WITH_TRANSFORMATION("+tf+")SHAPE_REPRESENTATION_RELATIONSHIP())")
    e("CONTEXT_DEPENDENT_SHAPE_REPRESENTATION("+link+","+rel+")")
-  path.write_text("ISO-10303-21;\nHEADER;\nFILE_DESCRIPTION(('Alpine H'),'2;1');\nFILE_NAME('Alpine-H.step','2026-12-19T12:00:00',('Alpine'),('Workshop'),'Alpine H','Python','');\nFILE_SCHEMA(('AUTOMOTIVE_DESIGN'));\nENDSEC;\nDATA;\n"+'\n'.join(self.lines)+"\nENDSEC;\nEND-ISO-10303-21;\n")
+  path.write_text("ISO-10303-21;\nHEADER;\nFILE_DESCRIPTION(('Alpine I'),'2;1');\nFILE_NAME('Alpine-I.step','2026-12-19T12:00:00',('Alpine'),('Workshop'),'Alpine I','Python','');\nFILE_SCHEMA(('AUTOMOTIVE_DESIGN'));\nENDSEC;\nDATA;\n"+'\n'.join(self.lines)+"\nENDSEC;\nEND-ISO-10303-21;\n")
  def solid(self,name,loops,o,u,v,h):
   # CCW outlines. Optional third coordinate is DXF bulge to next vertex.
   normal=unit(cross(u,v));dz=mul(normal,h);e=self.e;V={};F=[];counts=collections.Counter()
@@ -177,12 +177,25 @@ def fir(top):
  s=SLOT/2
  # The same slot straddles B below and the crossbar above.
  crown=FORK_H if top else H
- side=[(26,0,1),(26,44,5),(65,37,3),(29,123,5),(48,117,3),(24,198,5),(37,194,3),(23 if top else CROWN,crown,1.5)]
+ def flank(side):
+  # Millimetre offsets of branch ends from the trunk. Vary the tier heights
+  # between the two perpendicular panels so the boughs read in depth.
+  v=(1 if top else -1)*side
+  a=(0 if top else 4)+side*2
+  b=(0 if top else -5)-side*3
+  c=(0 if top else 5)+side*2
+  e=(0 if top else -4)-side*2
+  return [(26,0,1),(26,9,5),(20,53+a,7),
+   (43,49+a,20),(82+v,33+a,3.8),(49,67+a,68),(34,109+b,5),
+   (71-v,92+b,3.5),(42,126+b,59),(30,161+c,4.2),
+   (60+v,147+c,3.3),(34,180+c,48),(24,211+e,4),
+   (51-v,198+e,3.1),(26 if top else 29,232+e,52),(23.3 if top else 26.8,258,24),
+   (23 if top else CROWN,crown,1.5)]
  w=KEY/2+PLAY
  d=crown-INSERT-BOTTOM
  notch=[(w,crown,ROOT_R),(w,d,ROOT_R),(-w,d,ROOT_R),(-w,crown,ROOT_R)]
  fork=[(s,crown,2),(s,H/2-2,2),(-s,H/2-2,2),(-s,crown,2)]
- q=side+(fork if top else notch)+[(-x,y,r) for x,y,r in side[::-1]]
+ q=flank(1)+(fork if top else notch)+[(-x,y,r) for x,y,r in flank(-1)[::-1]]
  if not top:q.extend([(-s,0,1),(-s,H/2+2,2),(s,H/2+2,2),(s,0,1)])
  return rounded(q)
 def candy():
@@ -264,8 +277,9 @@ def build():
  for sign,tag in [(-1,'L'),(1,'R')]:
   cx=sign*HALF
   body(tag+' Snow base',[circle(BASE_R)],(cx,0,0),X,Y,T,'base','01-Base')
-  body(tag+' Fir A top slot',[fir(True)],(cx,T/2,T),X,Z,T,'firA','02-Tree-A')
-  body(tag+' Fir B bottom slot',[fir(False)],(cx-T/2,0,T),Y,Z,T,'firB','03-Tree-B')
+  orient=-sign
+  body(tag+' Fir A top slot',[fir(True)],(cx,orient*T/2,T),mul(X,orient),Z,T,'firA','02-Tree-A')
+  body(tag+' Fir B bottom slot',[fir(False)],(cx-orient*T/2,0,T),mul(Y,orient),Z,T,'firB','03-Tree-B')
   body(tag+' Double cane',[candy()],(cx-T/2,0,H+T-12),Y,Z,T,'bar','04-Double-cane')
   body(tag+' Cord return',[end_path()],(0,0,LEVEL-1),mul(X,sign),mul(Y,sign),2,'loop')
  # Four contiguous sections represent one unbroken length, including both turns.
@@ -282,7 +296,7 @@ def build():
   body(label+' leg',[leg],(SX+HIP,yy+LEG_T/2,cz),X,Z,LEG_T,'chair','09-Bent-leg')
   body(label+' ski',[ski],(SX+SKI_CX,yy,cz-20-T),X,Y,T,'chair','07-Ski')
  body('Load-bearing cane',[hook],(-T/2,-RUN,cz+8-T),Y,Z,T,'chair','08-Chair-hook')
- S.write(ROOT/'Alpine-H.step')
+ S.write(ROOT/'Alpine-I.step')
  for key,loops in parts.items():dxf(ROOT/(key+'.dxf'),loops)
  (ROOT/'manifest.json').write_text(json.dumps(bodies,indent=1))
  L=2*(2*(RUN-2)+2*pi)+2*(22+T+2*hypot(HALF-6-T/2,SAG))

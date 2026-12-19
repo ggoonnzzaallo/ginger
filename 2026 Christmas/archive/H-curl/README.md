@@ -1,0 +1,53 @@
+# Alpine Express · Christmas 2026
+
+**Rev H · CAD review**  |  [STEP](export/Alpine-H.step)  |  [Offline viewer](Alpine-H.html)  |  [DXFs](export/)  |  [Decision log](DECISIONS.md)
+
+![Two chairs on one loop with dimensions in centimeters](Review-H.svg)
+
+Allow **61 × 21.7 cm** at rest plus room for your hands. Height is **30.5 cm**, with the trees **46 cm apart** on 15 cm bases. Download the HTML and open it in a WebGL browser. Use **Shuttle** to see both chairs travel. Drag to rotate and scroll to zoom. **Chair** shows one complete assembly. **Rider**, **Seat fit** and **Tower lock** have sliders for inspecting joints.
+
+## Option A with a curled tip
+
+[Isometric preview for review](Isometric-H.svg) · [Unstriped comparison](studies/hangers/Hangers.svg) · [Static calculations](physics.txt)
+
+The straight stem leans 15.5° by design. Both crooks turn 34° past a half circle, leaving about 5 mm between the tip and the rider at 8 mm cookie thickness. The shelf is horizontal. The hanger and shelf bake as one piece. Use the Icing toggle in the viewer to check the silhouette.
+
+![Front view of the hook with the loaded center of mass](Balance-H.svg)
+
+**The chair should hang nearly level. Secure both tower bases before loading.** At 5 cm of sag, two riders at midspan produce about 2.07 times the restoring moment available from the loose bases. Bond both cookies to the same rigid serving surface with royal icing, allow it to harden, then test one chair at a time. This is an untested joint. Stop if it starts to lift or slide. The serving surface is external to the edible model.
+
+Adjust **Midpoint sag** in the viewer to compare the tipping estimate with ski clearance. At 12 cm of sag, the calculated ratio falls to 0.86 and the skis still clear the serving surface by about 4.1 cm. The margin is small. Keep the bases secured even then. Changing sag means adjusting the length of the loop.
+
+The STEP parks the chairs 7.5 cm either side of center. The isometric preview and opening viewer pose use 1.7 cm offsets for visibility. The viewer illustrates travel and keeps both chairs level. The [decision log](DECISIONS.md) explains the separate physics estimate and its limits.
+
+## Cut list for 24 cookies
+
+The ten DXFs and the STEP use millimeters. The viewer uses centimeters. Aim for 8 mm finished thickness, measure a test piece, and allow for spread. Clear slots while warm and keep icing off sliding surfaces. These are review outlines. No production cutters issued.
+
+| Profile | Count | Finished size in cm |
+|---|---:|---|
+| 01 Base | 2 | Ø15 |
+| 02 Tree A | 2 | 29.2 tall, 1.2 wide top slot |
+| 03 Tree B | 2 | 28 tall, 1.2 wide bottom slot |
+| 04 Double cane | 2 | 20 × 5.4 |
+| 05 Seat | 2 | 5.4 × 3.4 |
+| 06 Head and torso | 2 | 4.3 tall |
+| 07 Ski | 4 | 5.6 × 1 |
+| 08 Chair hook | 2 | 7.04 wide × 11.8 tall |
+| 09 Bent leg | 4 | 2.5 × 2.9 |
+| 10 Sleigh back | 2 | About 5.8 × 3.1 |
+
+## Trial build
+
+1. Cross A and B with A parallel to the long runs. The 12 mm slots leave 2 mm per side at nominal thickness. Center the panels, set both feet flush and ice to the bases. Bond both bases to one stiff platter with royal icing before rigging. Let it cure fully.
+2. Lower each crossbar through A's fork and seat its rounded 20 × 12 mm tongue in B's 24 × 15 mm notch. Both shoulders rest on B. Center and ice the joint to restrain lifting and rocking. Let it cure.
+3. Thread one 2 mm cord through all four curls. Take each short return around the outside of A. Allow about 1.5 m for the nominal 1.276 m loop plus a join and adjustment. Keep the join away from the hooks and guides. Leave slack. The STEP shows 5 cm of sag at each midpoint when the chairs pass. Keep the bases anchored. If adding slack, recheck tension and ski clearance. Thread the cord through each crook before joining the loop if the baked tip is close to the rider.
+4. For the front chair, face the seat slots right and keep the sloping stem on the far side. Ice the bench onto the integral shelf. Put the shelf centerline 16.7 mm from the rear edge. Aim for 3 mm of flat between the far seat edge and the start of the R6 bend.
+5. Stand the backrest flush with the rear edge. Center the torso against it. Drop each shin into its slot with the thigh on the bench. Ice at the hips and seat. Space the skis 20 mm apart on center. The heel starts about 24 mm from the tail. Ice the boots to the skis and support the chair until cured.
+6. Test the front chair over a tray. If it holds, make an identical chair and rotate the whole thing 180° on the rear strand. The CAD starts them 7.5 cm either side of midspan. Pull gently, stopping if the line binds or either tower rocks. **Reverse before the towers.** The fixed curls block a full lap. The chair hooks may slip. Remove the cord before serving.
+
+## Verification and rebuild
+
+[Checks](checks.txt) include 28 valid STEP solids, 281 paired positions, joint tests, ten closed profiles and viewer control checks. Uniform 7, 8, 9 and 10 mm builds passed the static fit tests. The 10 mm trial left only 1 mm above the skis. Uneven thickness, warping, icing, free swing and cord friction are outside the model. The two straight runs are idealized as straight slopes on either side of each hook.
+
+Run `python3 alpine.py`, then `python3 occ.py` with NumPy and cadquery-ocp 7.9, then `python3 page.py`. Use `python3 drawing.py` with NumPy and Pillow and `python3 drawing.py --iso` for the isometric view. Run `python3 balance.py` and `python3 physics.py` after the STEP import to reproduce the chair projection and static checks. Run `python3 audit.py`, `python3 motion.py` and `node verify.cjs` for profile, travel and viewer math tests. The viewer test uses a mocked WebGL context. For alternate thicknesses run alpine.py and occ.py from a clean scratch directory with COOKIE_MM set to the same thickness in mm for both commands. Callouts and viewer assume the issued 8 mm design.

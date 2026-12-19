@@ -1,21 +1,17 @@
-# Christmas 2026 · Design decisions
+# Rev I · Swept firs and tree joint
 
-## H · Curled A hanger and balance review
+[Rev H decisions](archive/H-curl/DECISIONS.md) · [Profile comparison](Fir-I.svg) · [Joint positions](Joint-I.svg)
 
-- Keep the [straight-stem A study](studies/hangers/). Replace the 6 mm return with a further 34° of concentric arc and an 8 mm radius tip. The crook and stem keep a 16 mm width and 8 mm thickness. Profile 08 is the only changed cookie since [G](archive/G-side/).
-- Center the hook foot 16.7 mm forward of the rear edge of the bench. Leave 3 mm of extra flat before the inner radius. With both skis and the rider, each uniced chair is 72.4 cm³. The complete tower including the base is 478.0 cm³.
-- Save the isometric camera for the future repository cover. The preview is a CAD projection with equal foreshortening and stripes as a decoration guide. This remains a review revision.
+## Silhouette
 
-### Will the seat tilt?
+Four curved tiers replace three straight ones. Staggering the tips across A and B gives the tree depth from an angle. The lower branches flare out to about 14.1 cm across. Rounded ends keep the tips blunt. Rotate the second assembly 180° around vertical to mirror it with the same two cutouts.
 
-The [static check](physics.py) uses OpenCascade volumes and centroids of each solid. Equal density makes volume proportional to mass. At 8 mm thickness the front chair's center of mass is 0.006 mm ahead of the center of the contact and 0.016 mm off the rope laterally, 63.2 mm below the rope. Treat both offsets as effectively zero given baking tolerances.
+Both 52 mm feet, the 12 mm slots and the two-axis crossbar lock retain their dimensions. Only the two tree DXFs changed. The [CAD checks](checks.txt) include 14 insertion positions for each tree at 7, 8, 9 and 10 mm uniform thickness. Physical fit still depends on spread and warping.
 
-For lateral roll, take the line of reaction through the center of the circular inner hook. Use the arctangent of the lateral offset divided by the distance down from that center to the mass center. For pitch, estimate a point pivot on the cord. The actual 8 mm wide bearing can shift its contact pressure. Perfectly uniform parts give less than 0.1° for both angles. A 2 mm seat group offset predicts about 1.4° of roll or 1.2° of pitch. Putting extra icing equal to 5% of the uniced chair mass on one outside edge gives about 1.6° of roll. Test by hanging low and shifting the bench toward the high side before the icing sets.
+## Viewer
 
-### Will the towers tip?
+The earlier Tree joint view fixed panel B 86 mm above the base and disabled the controls. The new tab starts seated. Panel B moves vertically through 340 mm, leaving 48 mm of air above A at full lift. The view follows both panels. The [viewer test](verify.cjs) checks the controls and projected bounds using a mocked WebGL context.
 
-At midspan each run slopes down 50 mm over a horizontal 220 mm on each side of its chair. For chair weight W, the two vertical components add to W. Each run pulls horizontally with W × 220 / (2 × 50). Both runs together pull each tower inward with 4.4 W at a height of 265.7 mm.
+## Balance
 
-Using the inside rim as a pivot gives about 1,169 W·mm of overturning moment, where W denotes one chair's weight. The opposing moment from the tower and the downward line loads is about 564 W·mm. This includes a 75 mm lever for tower weight and 69 mm for the vertical cord load. The ratio is 2.07. The unbonded tower could tip or slide. At 104 mm of sag the ideal rigid calculation is roughly at break-even. Pulling, binding and icing weight may erase a small margin.
-
-Use a stiff common serving surface and a cured royal-icing bond. The CAD keeps the 5 cm sag reference for comparison. This analysis does not rate the icing bond or cookie strength. It neglects rope weight, friction, pull force, swing and nonuniform warp. The slider varies loop length and assumes two identical loads. A physical test remains necessary.
+The two chairs are unchanged. The [static estimate](physics.txt) accounts for the revised tree mass and mirrored silhouettes. At midspan the overturning moment is 2.06 times the restoring moment at 5 cm sag and 0.86 times at 12 cm sag. Anchor both bases before loading. The model excludes swinging and pulling loads. This revision is for CAD review before making cutters.

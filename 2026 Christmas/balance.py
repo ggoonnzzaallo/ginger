@@ -1,4 +1,4 @@
-"""Rev H front projection and gravity calculation. Run after occ.py."""
+"""Rev I front projection and gravity calculation. Run after occ.py."""
 from alpine import *
 from pathlib import Path
 import json
@@ -20,7 +20,7 @@ def shape(q,o,z,fill):
  pts=' '.join('%.2f,%.2f'%pos(y+o,v+z) for y,v in sample(q))
  g.append(f'<polygon points="{pts}" fill="{fill}" stroke="{ink}" stroke-width="2"/>')
 txt(43,50,'Chair balance',33,ink,700)
-txt(1125,48,'REV H    /    FRONT VIEW',18,green,700,'end')
+txt(1125,48,'REV I    /    FRONT VIEW',18,green,700,'end')
 seg(43,77,1127,77);seg(574,108,574,652,'#bccfca')
 shape(back,SY,0,'#7fbfaa')
 shape(torso,SY,0,'#fac379')
@@ -54,4 +54,4 @@ txt(619,575,'Hang each chair low over a tray first.',22,ink,700)
 txt(619,611,'Adjust the bench before the icing sets.',21)
 txt(619,641,'Rope friction and cookie warp can change the tilt.',18,line)
 g.append('</svg>')
-Path('Balance-H.svg').write_text(''.join(g))
+Path('Balance-I.svg').write_text(''.join(g))

@@ -40,7 +40,11 @@ for n in [7,9,10]:
 # Distance from the tower center to the kink on the entering span is 6.
 # Symmetric opposing equal loads give each tower one chair weight vertically.
 h=HALF-6-T/2
-rest=base/M*BASE_R+(BASE_R-6)
+# The staggered tips move the tree mass center slightly outboard.
+towerX=cent([v for k,v in m.items() if k.startswith('L ') and 'Cord' not in k])[0]
+lever=BASE_R-HALF-towerX
+print('Tower lever to inside rim',round(lever,5),'mm')
+rest=base/M*lever+(BASE_R-6)
 print('At midspan with both chairs. Each run has two supporting slopes.')
 print('Moment about inside base rim in units of one chair weight times mm')
 for f in (50,100,120):
