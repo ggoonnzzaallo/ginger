@@ -1,5 +1,15 @@
 # Alpine Express · Christmas 2026
 
+**[Alpine-J.html](Alpine-J.html) · Latest interactive design**  |  [Cut guide](studies/tree/Slotless-Fir.svg)
+
+Download the HTML and open it locally. Rev J replaces the slotted trees after the first bake puffed unevenly. Each tower uses one solid tree and two shorter braces iced to its faces on a common serving board. The double cane sits on the outer face. The solid bench measures 5.4 × 2.5 cm.
+
+Try **Tree joint → Explode** and vary the main tree from 6 to 15 mm. **Crossbar** uses the same setting. The full assembly shows 8 mm cookies. **Cut guide** shows how to trace the existing Tree A outline and hand-cut the changes. This is an untested design. The viewer illustrates clearance and motion only. Icing strength and stability still need a physical test.
+
+## Rev I archive
+
+The print files, parts list and build notes below describe the original slotted version.
+
 **Rev I · Print release**  |  [STEP](export/Alpine-I.step)  |  [Offline viewer](Alpine-I.html)  |  [DXFs](export/)  |  [Decision log](DECISIONS.md)
 
 [P1S print project](print/Alpine-I-P1S.3mf) · [Baking checklist](print/Alpine-I-BOM.pdf) · [Cutters and setup](print/) · [Dimensioned drawing](Review-I.svg)
