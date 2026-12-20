@@ -11,6 +11,19 @@ The rounded peak, tree and 20 cm double cane bake as one piece. Two tapered brac
 
 CAD checks covered 41 solids and 281 paired chair positions at 5 cm sag with no swing. Nominal return cord clearance above each outer brace is 1.04 cm. The bake, icing strength, friction and stability remain untested.
 
+## Rev L2 cutters for the P1S
+
+[Open the two-plate Bambu Studio project](print/Alpine-L2-P1S.3mf) at 100% scale. Keep the placement and slice both plates. PLA Basic, 0.4 mm nozzle, textured PEI, 0.20 mm layers, no supports or brim. These are the new cutters for the Rev L cookies. All five printed pieces are unique.
+
+| Plate | Tools | Cookies for two towers and two chairs | Bambu Studio estimate |
+| --- | --- | --- | --- |
+| 1 | Keyed crown and trunk | Assemble the cutter, then cut 2 whole trees | 1 h 02 min · 35.57 g |
+| 2 | Brace, 11 cm base and seat nested in the ring | 4 braces, 2 disks and up to 2 replacement seats | 36 min · 22.06 g |
+
+Lay both parts on the flat grips with the cutting edges up. Lower the crown over the two tabs. The flared keys locate the seam in the plane of the cookie. Hold both parts together when turning the tool over. Check both seams on a flat surface before pressing. The back bridges clear 8 mm dough by 1.8 mm. If the fit binds, check the first-layer edges and avoid forcing the blades. The joint still needs a physical fit test.
+
+![Tree cutter and double dovetail](print/Joint-L2.svg)
+
 ## Earlier proposals
 
 [Rev K viewer](Alpine-K.html) · [STEP](export/Alpine-K.step) · Integrated crown without disks
