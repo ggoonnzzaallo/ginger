@@ -1,6 +1,21 @@
 # Alpine Express · Christmas 2026
 
-**[Alpine-J.html](Alpine-J.html) · Latest interactive design**  |  [Cut guide](studies/tree/Slotless-Fir.svg)
+**[Alpine-L.html](Alpine-L.html) · Current design**  |  [STEP assembly](export/Alpine-L.step)
+
+The rounded peak, tree and 20 cm double cane bake as one piece. Two tapered braces meet the faces of each fir with icing. There are no tree slots. The towers stand 46 cm apart and reach about 33.2 cm above the board at the modeled thickness.
+
+- **Both towers** need 2 integrated firs, 4 identical braces and 2 round bases. Flip each 11 cm disk flat side up and level it on three dabs of stiff royal icing. Existing 15 cm disks also work if the extra width is fine.
+- **Both chairs** use 2 seats, 2 backs, 2 single hooks, 2 torsos, 4 bent legs and 4 skis. Only the seat outline changed since Rev I. Keep baked seats if the legs fit freely. Otherwise use plain 5.4 × 2.5 cm seats.
+- **Cut guide** in the downloaded HTML prints four landscape sheets. Print at 100% and check the 5 cm rule. Overlap the first two sheets at the crosses. Trace the whole outline onto parchment and cut on the baking tray. The complete outline is too large for a single P1S cutter. Sheet 3 has the brace and spare seat. Sheet 4 has the base.
+- **Base** shows the icing layers. Let the icing harden before applying tension. Start with a slack cord and one chair. Reverse before the hooks reach the tower curls.
+
+CAD checks covered 41 solids and 281 paired chair positions at 5 cm sag with no swing. Nominal return cord clearance above each outer brace is 1.04 cm. The bake, icing strength, friction and stability remain untested.
+
+## Earlier proposals
+
+[Rev K viewer](Alpine-K.html) · [STEP](export/Alpine-K.step) · Integrated crown without disks
+
+**[Alpine-J.html](Alpine-J.html) · Separate crossbar**  |  [Cut guide](studies/tree/Slotless-Fir.svg)
 
 Download the HTML and open it locally. Rev J replaces the slotted trees after the first bake puffed unevenly. Each tower uses one solid tree and two shorter braces iced to its faces on a common serving board. The double cane sits on the outer face. The solid bench measures 5.4 × 2.5 cm.
 
