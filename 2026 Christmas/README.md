@@ -24,6 +24,16 @@ Lay both parts on the flat grips with the cutting edges up. Lower the crown over
 
 ![Tree cutter and double dovetail](print/Joint-L2.svg)
 
+### Chair assembly jig
+
+Use [Plate 2 with jig](print/Alpine-L2-P2-Jig.3mf) **in place of** the ordinary second plate. It contains the same brace, 11 cm base and seat cutters plus one reusable right-angle stand and a separate ski tray. The P1S estimate is 58 min 56 s and 38.88 g. Print just once for both riders.
+
+Turn the stand onto its long foot. Cover contact surfaces with parchment. Dry-fit the seat, back and rider before icing. The ski tray has two shallow 14 mm channels on 20 mm centers. Shim it from below with folded parchment until the boots just touch the skis. The drawing shows 2.4 mm of packing for nominal 8 mm cookies. If the skis are too thick or too wide, leave the tray out and use parchment directly on the stand.
+
+![Chair assembly sequence](print/Chair-Jig.svg)
+
+Slide the cured chair and tray forward together. Support the seat as you lift it off. The cane shelf occupies the same space as the stand ledge, so attach the cane last. Let that joint harden before hanging the chair. The jig still needs a physical test.
+
 ## Earlier proposals
 
 [Rev K viewer](Alpine-K.html) · [STEP](export/Alpine-K.step) · Integrated crown without disks
