@@ -34,6 +34,13 @@ Turn the stand onto its long foot. Cover contact surfaces with parchment. Dry-fi
 
 Slide the cured chair and tray forward together. Support the seat as you lift it off. The cane shelf occupies the same space as the stand ledge, so attach the cane last. Let that joint harden before hanging the chair. The jig still needs a physical test.
 
+## Next bake · December 20, 2026
+
+These are changes to try next time. The Rev L cut list and L2 print files still match the current build.
+
+- **Stiffen the cutters.** Thick dough firmed up in the fridge and the cutters flexed under pressure. Keep the 0.48 mm cutting edge and inner contour. Try a 1.3 mm wall behind the edge (up from 0.86 mm) and a wider grip along long spans. Test a long section on thick, fridge-cold dough and check that the split stays aligned before printing the full set.
+- **Bake each leg and ski together.** Draw one side profile with the boot flowing into a ski with a raised tip. Use an icing line to separate the boot visually. Repeat the same cut twice per rider. Across two chairs that replaces eight pieces with four and eliminates four icing joints. Test the profile on the solid seat and check that the skis sit parallel and the loaded chair hangs level.
+
 ## Earlier proposals
 
 [Rev K viewer](Alpine-K.html) · [STEP](export/Alpine-K.step) · Integrated crown without disks
